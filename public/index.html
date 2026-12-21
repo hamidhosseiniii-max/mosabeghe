@@ -585,7 +585,7 @@ async function poll() {
 }
 
 /* ================= ADMIN = PROJECTOR (16:9) ================= */
-let atoken = sessionStorage.getItem("quiz_admin");
+const atoken = "";
 let A = { st: null, viewKey: "", table: false, timerEnd: 0, menu: false, lastBoard: "" };
 const STATUS = { lobby: "ثبت نام", raffle: "قرعه کشی", open: "سؤال باز است", reveal: "اعلام پاسخ", board: "رتبه بندی", end: "پایان" };
 
@@ -609,19 +609,14 @@ function trioSub(fa, ar, ro) {
   return `<div class="p-sub">${fa ? esc(fa) + '<span class="dotsep">·</span>' : ""}${esc(ar)}<span class="dotsep">·</span><span class="ro-title">${esc(ro)}</span></div>`;
 }
 
-function adminLogin(err) {
+// shown only when the server cannot be used (for example no database yet)
+function adminNotice(msg) {
+  if (A.notice === msg) return;
+  A.notice = msg; A.viewKey = ""; A.ctrlKey = "";
   const s = stageEl(); s.className = "hero"; $("#ctrl").innerHTML = "";
   s.innerHTML = `<div class="view enter"><div class="login">
     <h2>پنل مجری</h2><p class="muted" style="font-size:20px;margin:0 0 8px">${EVENT.fa}</p>
-    <div class="field"><label style="font-size:18px">نام کاربری</label><input id="au" autocomplete="username"></div>
-    <div class="field"><label style="font-size:18px">رمز عبور</label><input id="ap" type="password" autocomplete="current-password"></div>
-    <div class="err" style="font-size:18px">${err || ""}</div><button class="btn" id="al">ورود</button></div></div>`;
-  const go = async () => {
-    const r = await api("/api/admin/login", { user: $("#au").value, pass: $("#ap").value });
-    if (r.status !== 200) return adminLogin("نام کاربری یا رمز درست نیست.");
-    atoken = r.token; sessionStorage.setItem("quiz_admin", atoken); A.viewKey = ""; adminPoll();
-  };
-  $("#al").onclick = go; $("#ap").onkeydown = e => { if (e.key === "Enter") go(); };
+    <div class="err" style="font-size:20px">${esc(msg)}</div></div></div>`;
 }
 
 function joinUrl(st) {
@@ -898,7 +893,7 @@ function renderCtrl(st) {
     <button id="fs">تمام صفحه<kbd>F</kbd></button>
     <div style="position:relative"><button id="mn">⋯</button>
       <div class="menu ${A.menu ? "" : "hidden"}"><button class="danger" id="rg">صفر کردن پاسخ ها (شرکت کننده ها می مانند)</button>
-      <button class="danger" id="ra">پاک کردن همه چیز</button><button id="lo">خروج از پنل</button></div></div></div>`;
+      <button class="danger" id="ra">پاک کردن همه چیز</button></div></div></div>`;
   $("#nx").onclick = () => act("next");
   $$(".tabs button", c).forEach(b => b.onclick = () => act("tab", { tab: b.dataset.tab }));
   $("#bk").onclick = () => act("back");
@@ -907,7 +902,6 @@ function renderCtrl(st) {
   $("#mn").onclick = () => { A.menu = !A.menu; renderCtrl(A.st); };
   $("#rg").onclick = () => confirm("همه پاسخ ها و امتیازها صفر شود؟ شرکت کننده ها می مانند.") && (A.menu = false, act("reset_game"));
   $("#ra").onclick = () => confirm("همه شرکت کننده ها و پاسخ ها پاک شود؟") && (A.menu = false, act("reset_all"));
-  $("#lo").onclick = () => { sessionStorage.removeItem("quiz_admin"); atoken = null; A.menu = false; adminLogin(); };
   wake();
 }
 function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
@@ -943,12 +937,11 @@ function renderAdmin(st) {
 }
 
 async function adminPoll() {
-  if (!atoken) return adminLogin();
   try {
     const st = await api("/api/admin/state", null, atoken);
-    if (st.status === 401) { sessionStorage.removeItem("quiz_admin"); atoken = null; return adminLogin(); }
-    if (st.status === 503) return adminLogin("پایگاه داده وصل نیست: Upstash Redis را به پروژه Vercel اضافه کنید.");
+    if (st.status === 503) return adminNotice("پایگاه داده وصل نیست: Upstash Redis را به پروژه Vercel اضافه کنید و یک بار Redeploy کنید.");
     if (!st.total) return;
+    if (A.notice) { A.notice = null; $("#stage").innerHTML = ""; }
     syncClock(st.now);
     renderAdmin(st);
   } catch {}
@@ -959,11 +952,11 @@ if (location.hash === "#admin") {
   document.body.classList.add("proj");
   setDoc("fa");
   adminPoll();
-  setInterval(() => { if (atoken && !document.querySelector("input:focus")) adminPoll(); }, 1000);
+  setInterval(adminPoll, 1000);
   setInterval(aTick, 250);
   addEventListener("mousemove", wake);
   addEventListener("keydown", e => {
-    if (!atoken || e.target.tagName === "INPUT") return;
+    if (!A.st || A.notice || e.target.tagName === "INPUT") return;
     if (e.key === " " || e.key === "ArrowLeft" || e.key === "PageDown") { e.preventDefault(); act("next"); }
     else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); act("back"); }
     else if (e.key.toLowerCase() === "t") { A.table = !A.table; renderTable(A.st); renderCtrl(A.st); }

@@ -18,5 +18,4 @@ http.createServer((req, res) => {
 }).listen(PORT, "0.0.0.0", () => {
   const ips = Object.values(os.networkInterfaces()).flat().filter(i => i && i.family === "IPv4" && !i.internal).map(i => i.address);
   for (const ip of ips.length ? ips : ["127.0.0.1"]) console.log(`Players: http://${ip}:${PORT}/    Host: http://${ip}:${PORT}/#admin`);
-  console.log(`Host login: ${process.env.ADMIN_USER || "admin"} / ${process.env.ADMIN_PASS || "1405"}`);
 });
