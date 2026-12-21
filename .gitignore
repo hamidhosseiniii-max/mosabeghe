@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env*
+data.json
+*.tmp
+__pycache__/
+# the old claude.ai artifact build and its test files
+artifact/

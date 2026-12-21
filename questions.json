@@ -1,0 +1,58 @@
+{
+  "duration": 20,
+  "questions": [
+    {
+      "stage": {"fa": "آشنایی با یلدا", "ar": "تعرّف على يلدا", "ro": "Să cunoaștem Yalda"},
+      "text": {"fa": "شب یلدا بلندترین شب سال است.", "ar": "ليلة يلدا هي أطول ليلة في السنة.", "ro": "Noaptea Yalda este cea mai lungă noapte a anului."},
+      "options": [
+        {"fa": "درست", "ar": "صحيح", "ro": "Adevărat"},
+        {"fa": "نادرست", "ar": "خطأ", "ro": "Fals"}
+      ],
+      "answer": 0
+    },
+    {
+      "stage": {"fa": "مسابقه اصلی", "ar": "المسابقة الرئيسية", "ro": "Concursul principal"},
+      "text": {"fa": "امام علی (ع) در کجا به دنیا آمد؟", "ar": "أين وُلد الإمام علي (ع)؟", "ro": "Unde s-a născut Imamul Ali (as)?"},
+      "options": [
+        {"fa": "در کعبه", "ar": "في الكعبة", "ro": "În Kaaba"},
+        {"fa": "در مدینه", "ar": "في المدينة", "ro": "La Medina"},
+        {"fa": "در طائف", "ar": "في الطائف", "ro": "La Taif"},
+        {"fa": "در کوفه", "ar": "في الكوفة", "ro": "La Kufa"}
+      ],
+      "answer": 0
+    },
+    {
+      "stage": {"fa": "مسابقه اصلی", "ar": "المسابقة الرئيسية", "ro": "Concursul principal"},
+      "text": {"fa": "میلاد امام علی (ع) در چندم ماه رجب است؟", "ar": "في أي يوم من شهر رجب وُلد الإمام علي (ع)؟", "ro": "În ce zi a lunii Rajab s-a născut Imamul Ali (as)?"},
+      "options": [
+        {"fa": "اول رجب", "ar": "الأول من رجب", "ro": "1 Rajab"},
+        {"fa": "سیزدهم رجب", "ar": "الثالث عشر من رجب", "ro": "13 Rajab"},
+        {"fa": "پانزدهم رجب", "ar": "الخامس عشر من رجب", "ro": "15 Rajab"},
+        {"fa": "بیست و هفتم رجب", "ar": "السابع والعشرون من رجب", "ro": "27 Rajab"}
+      ],
+      "answer": 1
+    },
+    {
+      "stage": {"fa": "مسابقه اصلی", "ar": "المسابقة الرئيسية", "ro": "Concursul principal"},
+      "text": {"fa": "کتاب نهج البلاغه را چه کسی گردآوری کرد؟", "ar": "من جمع كتاب نهج البلاغة؟", "ro": "Cine a alcătuit cartea Nahj al-Balagha?"},
+      "options": [
+        {"fa": "شیخ صدوق", "ar": "الشيخ الصدوق", "ro": "Șeikh al-Saduq"},
+        {"fa": "کلینی", "ar": "الكليني", "ro": "Al-Kulayni"},
+        {"fa": "سید رضی", "ar": "الشريف الرضي", "ro": "Al-Sharif al-Radi"},
+        {"fa": "شیخ مفید", "ar": "الشيخ المفيد", "ro": "Șeikh al-Mufid"}
+      ],
+      "answer": 2
+    },
+    {
+      "stage": {"fa": "مسابقه اصلی", "ar": "المسابقة الرئيسية", "ro": "Concursul principal"},
+      "text": {"fa": "لقب «ابوتراب» را چه کسی به امام علی (ع) داد؟", "ar": "من لقّب الإمام علي (ع) بـ«أبي تراب»؟", "ro": "Cine i-a dat Imamului Ali (as) numele „Abu Turab”?"},
+      "options": [
+        {"fa": "پیامبر اکرم (ص)", "ar": "النبي محمد (ص)", "ro": "Profetul Muhammad (s)"},
+        {"fa": "حضرت فاطمه (س)", "ar": "السيدة فاطمة (ع)", "ro": "Fatima (as)"},
+        {"fa": "ابوطالب", "ar": "أبو طالب", "ro": "Abu Talib"},
+        {"fa": "سلمان فارسی", "ar": "سلمان الفارسي", "ro": "Salman Farsi"}
+      ],
+      "answer": 0
+    }
+  ]
+}
