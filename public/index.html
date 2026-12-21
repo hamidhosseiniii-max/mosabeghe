@@ -703,7 +703,7 @@ async function poll() {
 
 /* ================= ADMIN = PROJECTOR (16:9) ================= */
 const atoken = "";
-let A = { st: null, viewKey: "", table: false, timerEnd: 0, menu: false, lastBoard: "" };
+let A = { autoDone: new Set(), st: null, viewKey: "", table: false, timerEnd: 0, menu: false, lastBoard: "" };
 const STATUS = { lobby: "ثبت‌نام", raffle: "قرعه‌کشی", open: "سؤال باز است", reveal: "اعلام پاسخ", board: "رتبه‌بندی", end: "پایان" };
 
 function stageEl() {
@@ -792,8 +792,33 @@ const SFX = {
   sting() { if (!this.ok("sting", 500)) return;   // a new question
     this.whoosh(); [392, 523.3, 659.3, 784].forEach((f, i) => this.tone(f, .35, { type: "triangle", v: .17, at: .12 + i * .07 }));
     this.tone(98, .6, { type: "sine", v: .35, at: .1, to: 60 }); },
-  tick(hi) { if (!this.ok("tick", 150)) return; this.tone(hi ? 1500 : 1100, .06, { type: "square", v: .09, lp: 3000 }); this.noise(.04, { v: .1, f: 4000, q: 3 }); },
-  timeUp() { if (!this.ok("timeup", 1000)) return; this.tone(180, .7, { type: "sawtooth", v: .22, lp: 900 }); this.tone(120, .75, { type: "square", v: .12, lp: 600 }); },
+  // the question clock: a soft tick-tock every second, then the last 5 seconds get loud and tense
+  clock(sec) { if (!this.ok("clock", 400)) return;
+    const tock = sec % 2 === 0;
+    this.tone(tock ? 880 : 1250, .045, { type: "triangle", v: .09 }); this.noise(.025, { v: .07, f: tock ? 2200 : 3800, q: 4 }); },
+  urgent(sec) { if (!this.ok("urgent", 400)) return;
+    const k = 5 - sec, f = 1150 + k * 170, beats = sec <= 2 ? [0, .25, .5, .75] : sec <= 3 ? [0, .33, .66] : [0, .5];
+    beats.forEach((at, i) => { this.tone(i ? f * .8 : f, .07, { type: "square", v: i ? .08 : .16, at, lp: 3500 }); this.noise(.035, { v: i ? .07 : .14, at, f: 4500, q: 3 }); });
+    this.tone(75, .32, { v: .55, to: 42 }); this.tone(70, .25, { v: .35, at: .2, to: 40 });   // heartbeat
+    if (sec === 5) this.tension(); },
+  tension() {   // a rising drone under the last 5 seconds
+    this.stopTension();
+    const c = this.ctx, t = c.currentTime, o = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+    o.type = "sawtooth"; o2.type = "sawtooth"; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(330, t + 5);
+    o2.frequency.setValueAtTime(111.5, t); o2.frequency.exponentialRampToValueAtTime(334, t + 5);
+    f.type = "lowpass"; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(2400, t + 5);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + 4.8); g.gain.linearRampToValueAtTime(0, t + 5.2);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(this.out); o.start(t); o2.start(t); o.stop(t + 5.3); o2.stop(t + 5.3);
+    this.drone = { g, o, o2 };
+  },
+  stopTension() { const d = this.drone; if (!d || !this.ctx) return; this.drone = null;
+    const t = this.ctx.currentTime; d.g.gain.cancelScheduledValues(t); d.g.gain.setValueAtTime(d.g.gain.value, t); d.g.gain.linearRampToValueAtTime(0, t + .15);
+    try { d.o.stop(t + .2); d.o2.stop(t + .2); } catch {} },
+  timeUp() { if (!this.ok("timeup", 1000)) return; this.stopTension();
+    this.tone(180, .9, { type: "sawtooth", v: .25, lp: 900 }); this.tone(120, .95, { type: "square", v: .14, lp: 600 });
+    this.tone(60, 1, { v: .5, to: 35 }); this.noise(.5, { v: .25, f: 600, type: "lowpass" }); },
+  allIn() { if (!this.ok("allin", 1500)) return; this.stopTension();   // everyone has answered
+    [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, .3, { type: "triangle", v: .14, at: i * .05 })); },
   correct() { if (!this.ok("correct", 800)) return;
     [523.3, 659.3, 784, 1046.5].forEach((f, i) => { this.tone(f, .5, { type: "triangle", v: .2, at: i * .09 }); this.tone(f * 2, .3, { v: .05, at: i * .09 + .02 }); });
     this.chord([1046.5, 1318.5, 1568], 1.2, { v: .07, at: .4 }); },
@@ -1120,6 +1145,12 @@ function vQuestion(st, mount) {
   qv.classList.toggle("reveal", reveal);
   $("#ring").classList.toggle("hidden", reveal);
   if (!reveal && !mount && q.answered > (+$("#ans").textContent || 0)) SFX.blip(q.answered);
+  // everyone has answered: show the results by itself, once per question per match
+  const autoKey = st.matchNo + ":" + q.index;
+  if (!reveal && st.players > 0 && q.answered >= st.players && !A.autoDone.has(autoKey)) {
+    A.autoDone.add(autoKey); SFX.allIn();
+    setTimeout(() => { if (A.st && A.st.status === "open" && A.st.q === q.index) act("auto_reveal", { q: q.index }); }, 1300);
+  }
   $("#ans").textContent = q.answered; $("#tot").textContent = st.players;
   if (!reveal) A.timerEnd = Date.now() + q.remaining * 1000, A.qDur = q.duration;
   const total = Math.max(1, q.answered);
@@ -1141,11 +1172,11 @@ function aTick() {
   if (A.st?.status === "open") {
     const sec = Math.ceil(Math.max(0, (A.timerEnd - Date.now()) / 1000));
     if (sec !== A.lastSec) {
-      if (A.lastSec != null && sec <= 5 && sec > 0) SFX.tick(sec <= 3);
+      if (A.lastSec != null && sec > 0) sec <= 5 ? SFX.urgent(sec) : SFX.clock(sec);
       if (A.lastSec > 0 && sec === 0) SFX.timeUp();
       A.lastSec = sec;
     }
-  } else A.lastSec = null;
+  } else { if (A.lastSec) SFX.stopTension(); A.lastSec = null; }
   const rn = $("#rn"); if (!rn || A.st?.status !== "open") return;
   const left = Math.max(0, (A.timerEnd - Date.now()) / 1000);
   rn.textContent = Math.ceil(left);
@@ -1389,7 +1420,7 @@ if (location.hash === "#admin") {
   setDoc("fa");
   adminPoll();
   setInterval(adminPoll, 1000);
-  setInterval(aTick, 250);
+  setInterval(aTick, 100);
   addEventListener("mousemove", wake);
   addEventListener("keydown", e => {
     if (!A.st || A.notice || e.target.tagName === "INPUT") return;
