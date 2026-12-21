@@ -23,7 +23,10 @@ def call(p, body=None, tok=""):
         with urllib.request.urlopen(r, timeout=5) as f:
             return f.status, json.loads(f.read())
     except urllib.error.HTTPError as e:
-        return e.code, {}
+        try:
+            return e.code, json.loads(e.read())
+        except Exception:
+            return e.code, {}
 
 
 pool = [(l, n) for l in NAMES for n in NAMES[l]]
@@ -49,6 +52,43 @@ def answer(bot, q, n_opts, dur, correct_hint):
     call("/api/answer", {"q": q, "choice": choice}, bot["tok"])
 
 
+def report(t, res):
+    if res[0] != 200:
+        print("  a", t, "answer was refused:", res[0], res[1].get("error", ""))
+
+
+def until(ms_server):
+    """Sleep until a moment on the server's clock."""
+    time.sleep(max(0, (ms_server - SKEW[0] - time.time() * 1000) / 1000))
+
+
+SKEW = [0]   # server clock minus this computer's clock, in ms (0 until the first reading)
+
+
+def play_game(bot, q):
+    """Game rounds: wait for the flashing or the announcement, then play roughly like a person."""
+    if random.random() < .08:
+        return
+    t, show, dur = q["type"], q.get("show", 0) / 1000, q["duration"] - 2
+    start = q["openedAt"] + q.get("show", 0)   # answering opens after the flashing or the announcement
+    until(start + 300)
+    if t == "memory":
+        seq = list(q["seq"])
+        if random.random() > bot["skill"]:   # a slip somewhere
+            k = random.randrange(len(seq)); seq = seq[:k] + [(seq[k] + 1) % len(q["colors"])]
+        time.sleep(1 + random.random() * dur * bot["speed"] * .6)
+        report(t, call("/api/answer", {"q": q["index"], "choice": seq}, bot["tok"]))
+    elif t == "reflex":
+        # the bot does not compute the color list: it taps a random early slot, so it is sometimes right
+        k, react = random.randrange(3, 12), random.randint(200, 600)
+        until(start + k * q["step"] + min(react, q["step"] - 50))
+        report(t, call("/api/answer", {"q": q["index"], "choice": k, "react": react}, bot["tok"]))
+    elif t == "timing":
+        ms = int(random.gauss(q["target"] * 1000, 900 * (1.5 - bot["skill"])))
+        time.sleep(max(.1, ms / 1000))
+        report(t, call("/api/answer", {"q": q["index"], "choice": max(100, ms)}, bot["tok"]))
+
+
 seen = set()
 epoch = None
 while True:
@@ -57,12 +97,21 @@ while True:
         time.sleep(1)
         continue
     epoch = epoch or st.get("epoch")
+    # a cached copy of the state is up to a second old, so its clock reads behind: keep the largest reading
+    sk = st.get("now", time.time() * 1000) - time.time() * 1000
+    SKEW[0] = sk if SKEW[0] == 0 else max(SKEW[0], sk)
     if st.get("epoch") != epoch:
         print("the host cleared everything; exiting")
         break
     q = st.get("question")
     if st.get("status") == "open" and q and (q["index"], q["openedAt"]) not in seen:
         seen.add((q["index"], q["openedAt"]))
+        if q.get("type", "choice") != "choice":
+            for b in bots:
+                threading.Thread(target=play_game, args=(b, q), daemon=True).start()
+            print("playing game round", q["index"] + 1, q["type"])
+            time.sleep(1)
+            continue
         # only for simulation: read the key from the local questions file
         key = json.load(open(os.path.join(HERE, "questions.json"), encoding="utf-8"))["questions"][q["index"]]["answer"]
         for b in bots:

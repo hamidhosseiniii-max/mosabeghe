@@ -238,6 +238,74 @@ table.full td .s { display:block; font-size:11px; color:var(--muted); font-weigh
 /* ---- host tabs ---- */
 .tabs { display:flex; gap:4px; background:rgba(255,255,255,.06); padding:4px; border-radius:16px; }
 .tabs button { padding:10px 16px; }
+/* game rounds: phone */
+.pads { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.pads.six { grid-template-columns:1fr 1fr 1fr; }
+.pad { aspect-ratio:1; border-radius:22px; border:0; background:var(--c); opacity:.4; transition:opacity .12s, transform .12s, box-shadow .12s; box-shadow:inset 0 -6px 0 rgba(0,0,0,.18); -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.pad.lit { opacity:1; transform:scale(1.05); box-shadow:0 0 0 4px #fff, 0 0 30px var(--c); }
+.pads.go .pad { opacity:.9; cursor:pointer; }
+.pads.off { pointer-events:none; }
+.gstat { text-align:center; font-weight:800; font-size:18px; margin:8px 0 4px; min-height:26px; color:var(--ink); }
+.gdots { display:flex; justify-content:center; gap:7px; margin-top:12px; }
+.gdots i { width:15px; height:15px; border-radius:50%; background:rgba(0,0,0,.12); }
+.cdots { display:flex; justify-content:center; gap:6px; margin:8px 0; flex-wrap:wrap; }
+.cdots i { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-style:normal; color:#fff; font-size:13px; font-weight:800; }
+.swatch { width:110px; height:110px; border-radius:50%; margin:12px auto; background:var(--c); box-shadow:0 0 0 6px #fff, 0 10px 26px rgba(0,0,0,.25); }
+.rfx { position:fixed; inset:0; z-index:15; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:12vh; color:#fff; font-weight:900; font-size:22px; text-align:center; text-shadow:0 2px 8px rgba(0,0,0,.4); user-select:none; -webkit-user-select:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.rfx .tg { display:flex; align-items:center; gap:10px; background:rgba(0,0,0,.28); padding:10px 18px; border-radius:40px; }
+.rfx .tg i { width:26px; height:26px; border-radius:50%; background:var(--t); box-shadow:0 0 0 3px #fff; }
+.tbtn { width:190px; height:190px; border-radius:50%; border:0; margin:16px auto 6px; display:block; font-size:30px; font-weight:900; color:#fff; font-family:inherit; background:linear-gradient(180deg,#1b6b4f,#0f4231); box-shadow:0 10px 30px rgba(0,0,0,.3), inset 0 -8px 0 rgba(0,0,0,.2); touch-action:manipulation; }
+.tbtn:disabled { opacity:.45; }
+.tbtn.run { background:linear-gradient(180deg,#c0394b,#8e1f30); animation:tpulse 1.1s ease-in-out infinite; }
+@keyframes tpulse { 50% { transform:scale(1.06); box-shadow:0 0 0 18px rgba(192,57,75,.18), 0 10px 30px rgba(0,0,0,.3); } }
+.tbig { font-size:58px; font-weight:900; text-align:center; color:var(--gold-3); line-height:1.1; }
+.tbig small { font-size:20px; }
+.fbeyt { margin:12px 0; line-height:1.95; font-size:18px; font-weight:600; color:var(--ink); }
+.fbeyt span { display:block; }
+.falread { margin-top:14px; padding-top:12px; border-top:1px dashed rgba(184,137,42,.5); text-align:start; color:var(--ink); line-height:1.8; }
+/* game rounds: projector */
+.gv { position:absolute; left:0; right:0; top:215px; bottom:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; }
+.gcap { text-align:center; } .gcap .fa { font-size:46px; font-weight:800; color:#fdf8ec; } .gcap .o { font-size:24px; color:#efe6cb; opacity:.8; margin-top:6px; }
+.gphase { font-size:34px; font-weight:800; color:var(--gold-2); min-height:46px; text-align:center; }
+.ppads { display:flex; gap:30px; margin-top:6px; }
+.ppad { width:190px; height:190px; border-radius:38px; background:var(--c); opacity:.3; transition:opacity .12s, transform .12s, box-shadow .12s; }
+.ppad.lit { opacity:1; transform:scale(1.1); box-shadow:0 0 0 7px #fff, 0 0 70px var(--c); }
+.pseq { display:flex; gap:20px; }
+.pseq i { width:110px; height:110px; border-radius:28px; background:var(--c); display:grid; place-items:center; font-style:normal; font-size:44px; font-weight:900; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.35); animation:gfin .5s both; }
+.pflash { width:980px; height:400px; border-radius:44px; background:var(--c); display:grid; place-items:center; font-size:58px; font-weight:900; color:#fff; text-shadow:0 3px 10px rgba(0,0,0,.35); box-shadow:0 20px 60px rgba(0,0,0,.4); }
+.pflash.hit { box-shadow:0 0 0 12px #fff, 0 0 140px var(--c); }
+.pflash.over { background:#2a3a33; }
+.pres { display:flex; gap:40px; }
+.pres div { background:rgba(255,255,255,.08); border:1px solid rgba(243,210,122,.25); border-radius:30px; padding:22px 50px; text-align:center; font-size:30px; color:#efe6cb; }
+.pres b { display:block; font-size:80px; color:#fdf8ec; }
+.pres .c b { color:#7fe0a8; } .pres .w b { color:#ff9a9a; }
+.tbig2 { font-size:180px; font-weight:900; color:var(--gold-2); line-height:1; text-align:center; text-shadow:0 10px 40px rgba(0,0,0,.4); }
+.tbig2 small { font-size:56px; }
+.tpulse { width:170px; height:170px; border-radius:50%; background:radial-gradient(circle, #f3d27a, #b8892a); animation:tpulse 1.1s ease-in-out infinite; }
+.ptop { width:1240px; display:flex; flex-direction:column; gap:10px; }
+.ptop .r { display:grid; grid-template-columns:70px 1fr 200px 200px 130px; align-items:center; background:rgba(255,255,255,.07); border-radius:20px; padding:12px 26px; font-size:32px; color:#fdf8ec; animation:gfin .5s both; }
+.ptop .r:first-child { background:rgba(243,210,122,.2); box-shadow:inset 0 0 0 2px rgba(243,210,122,.5); }
+.ptop .d { color:#efe6cb; opacity:.8; } .ptop .p { color:var(--gold-2); font-weight:900; text-align:end; }
+@keyframes gfin { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+.falv { position:absolute; left:230px; right:230px; top:190px; bottom:110px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.falv h2 { font-size:96px; color:var(--gold-2); margin:10px 0; }
+.falbook { font-size:150px; animation:tpulse 2.4s ease-in-out infinite; border-radius:50%; }
+.falno { font-size:30px; color:var(--gold-2); letter-spacing:.04em; margin-bottom:16px; }
+.beyt { display:grid; grid-template-columns:1fr 1fr; gap:70px; width:100%; font-size:42px; line-height:1.75; color:#fdf8ec; font-weight:600; animation:gfin .9s both; }
+.beyt span:first-child { text-align:right; } .beyt span:last-child { text-align:left; }
+.falv .read { margin-top:30px; padding-top:22px; border-top:1px solid rgba(243,210,122,.35); font-size:30px; line-height:1.7; color:#efe6cb; animation:gfin .9s both; }
+.falv .read .o { font-size:22px; opacity:.8; margin-top:6px; }
+/* host bar: two rows, tabs grouped */
+.ctrl.two { flex-direction:column; align-items:stretch; gap:8px; padding:8px 10px 10px; }
+.crow { display:flex; gap:10px; align-items:center; justify-content:center; }
+.tg { display:flex; flex-direction:column; gap:3px; }
+.tgl { font-size:11.5px; opacity:.6; padding-inline-start:10px; letter-spacing:.02em; }
+.tabs button { position:relative; }
+.tabs button .ic { margin-inline-end:6px; }
+.tabs button kbd { margin-inline-start:6px; }
+.ctrl.two { max-width:calc(100vw - 20px); }
+@media (max-width:1700px) { .ctrl.two button { padding:9px 12px; font-size:14px; } .ctrl.two button.main { padding:10px 20px; font-size:16px; } .ctrl.two .st { font-size:13px; padding:0 4px; } }
+@media (max-width:1400px) { .ctrl.two kbd { display:none; } .ctrl.two .tabs button .ic { margin-inline-end:3px; } .ctrl.two button { padding:8px 9px; font-size:13px; } .crow { gap:6px; } }
 .tabs button.on { background:rgba(243,210,122,.22); color:var(--gold-2); box-shadow:inset 0 0 0 1.5px rgba(243,210,122,.55); }
 .ctrl button:disabled { opacity:.45; cursor:default; }
 
@@ -395,21 +463,33 @@ const RT = {
     forRight:"پاسخ درست", forSpeed:"امتیاز سرعت",
     final:"قرعه‌کشی پایانی", finalWait:"قرعه‌کشی ویژه میان شرکت‌کنندگان مسابقه. هرچه امتیاز بیشتری گرفته باشید، شانس بیشتری دارید.",
     yourChance:"شانس شما", tickets:"سهم", finalHow:"هر نفر ۱۰ سهم دارد و به ازای هر امتیاز، یک سهم بیشتر.",
-    finalOut:"این قرعه‌کشی میان کسانی است که به سؤال‌های مسابقه پاسخ داده‌اند.", finalWinnerIs:"برنده قرعه‌کشی پایانی" },
+    finalOut:"این قرعه‌کشی میان کسانی است که به سؤال‌های مسابقه پاسخ داده‌اند.", finalWinnerIs:"برنده قرعه‌کشی پایانی",
+    gReady:"آماده باشید…", gWatch:"رنگ‌ها را به خاطر بسپارید", gTurn:"حالا به همان ترتیب لمس کنید", gHit:"روی رنگ {c} بزنید",
+    gStart:"شروع", gStop:"توقف", gFeel:"بدون ساعت، زمان را حس کنید", gYourTime:"زمان شما", gOff:"اختلاف",
+    gGood:"🎯 درست زدید!", gBad:"رنگ اشتباه بود", gSeqBad:"ترتیب درست نبود", gSeq:"ترتیب درست", gWhen:"وقتی رنگ {c} آمد، هر جای صفحه را لمس کنید",
+    falTitle:"فال حافظ", falWait:"نیت کنید؛ مجری به‌زودی فال می‌گیرد.", falRead:"تعبیر فال" },
   ar: { raffle:"القرعة", raffleWait:"ستبدأ القرعة قريبا. جميع المسجّلين مشاركون فيها.",
     drawing:"جارٍ إجراء القرعة…", winnerIs:"الفائز بالقرعة", youWon:"مبروك! لقد فزت بالقرعة",
     youWonSub:"يرجى استلام جائزتك من مقدّم الحفل.", nextTime:"ربما في المرة القادمة! ستبدأ المسابقة قريبا.",
     forRight:"إجابة صحيحة", forSpeed:"نقاط السرعة",
     final:"القرعة الختامية", finalWait:"قرعة خاصة بين المشاركين في المسابقة. كلما زادت نقاطك زادت فرصتك في الفوز.",
     yourChance:"فرصتك", tickets:"سهم", finalHow:"لكل مشارك 10 أسهم، وسهم إضافي عن كل نقطة.",
-    finalOut:"هذه القرعة بين من أجابوا عن أسئلة المسابقة.", finalWinnerIs:"الفائز بالقرعة الختامية" },
+    finalOut:"هذه القرعة بين من أجابوا عن أسئلة المسابقة.", finalWinnerIs:"الفائز بالقرعة الختامية",
+    gReady:"استعدّوا…", gWatch:"احفظوا الألوان", gTurn:"الآن المسوها بالترتيب نفسه", gHit:"اضغطوا على اللون {c}",
+    gStart:"ابدأ", gStop:"توقّف", gFeel:"دون ساعة، أحسّوا بالوقت", gYourTime:"وقتك", gOff:"الفارق",
+    gGood:"🎯 أصبت!", gBad:"اللون كان خطأ", gSeqBad:"الترتيب غير صحيح", gSeq:"الترتيب الصحيح", gWhen:"عندما يظهر اللون {c} المسوا أي مكان في الشاشة",
+    falTitle:"فأل حافظ", falWait:"انووا في قلوبكم؛ سيأخذ المقدّم الفأل قريبا.", falRead:"تفسير الفأل" },
   ro: { raffle:"Tombola", raffleWait:"Tombola începe în curând. Toți cei înregistrați participă.",
     drawing:"Se face tragerea la sorți…", winnerIs:"Câștigătorul tombolei", youWon:"Felicitări! Ați câștigat la tombolă",
     youWonSub:"Vă rugăm să vă ridicați premiul de la prezentator.", nextTime:"Poate data viitoare! Concursul începe în curând.",
     forRight:"răspuns corect", forSpeed:"bonus de viteză",
     final:"Tombola finală", finalWait:"Tombolă specială între participanții la concurs. Cu cât aveți mai multe puncte, cu atât șansa este mai mare.",
     yourChance:"Șansa dvs.", tickets:"bilete", finalHow:"Fiecare are 10 bilete, plus câte un bilet pentru fiecare punct.",
-    finalOut:"Această tombolă este între cei care au răspuns la întrebările concursului.", finalWinnerIs:"Câștigătorul tombolei finale" }
+    finalOut:"Această tombolă este între cei care au răspuns la întrebările concursului.", finalWinnerIs:"Câștigătorul tombolei finale",
+    gReady:"Pregătiți-vă…", gWatch:"Memorați culorile", gTurn:"Acum atingeți-le în aceeași ordine", gHit:"Apăsați pe {c}",
+    gStart:"Start", gStop:"Stop", gFeel:"Fără ceas: simțiți timpul", gYourTime:"Timpul dvs.", gOff:"diferență",
+    gGood:"🎯 Ați nimerit!", gBad:"Culoare greșită", gSeqBad:"Ordinea nu a fost corectă", gSeq:"Ordinea corectă", gWhen:"Când apare culoarea {c}, atingeți oriunde pe ecran",
+    falTitle:"Oracolul lui Hafez", falWait:"Gândiți-vă la o dorință; prezentatorul deschide în curând cartea lui Hafez.", falRead:"Tâlcul" }
 };
 for (const l in RT) Object.assign(T[l], RT[l]);
 // server clock: off = server time minus this device's time (smoothed, so one slow answer does not jump it)
@@ -438,6 +518,27 @@ function countUp(el, from, to, ms = 1200) {
   };
   requestAnimationFrame(step);
 }
+
+/* ================= GAME ROUNDS: memory, reflex (target color), timing ================= */
+const GCOL = { red:"#e23b3b", blue:"#2c7be5", green:"#22a861", yellow:"#f6c416", purple:"#8b4fd8", orange:"#f2821c" };
+const GFREQ = [329.6, 392, 493.9, 587.3, 659.3, 784];
+// the colors of a reflex round, slot by slot: the very same list the server checks taps against
+function reflexSched(seed, n, nColors, target) {
+  let a = seed >>> 0;
+  const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const out = []; let next = 4 + Math.floor(rnd() * 4), prev = -1;
+  for (let k = 0; k < n; k++) {
+    if (k === next) { out.push(target); prev = target; next = k + 5 + Math.floor(rnd() * 5); continue; }
+    let c; do { c = Math.floor(rnd() * nColors); } while (c === target || c === prev);
+    out.push(c); prev = c;
+  }
+  return out;
+}
+const reflexSeed = (openedAt, i) => (openedAt + i * 7919) % 4294967296;
+// ms since answering opened (below zero while the colors flash or the target is announced)
+const gElapsed = q => serverNow() - q.openedAt - q.show;
+const isGame = q => !!(q && q.type && q.type !== "choice");
+const secs = ms => (ms / 1000).toFixed(2);
 
 /* ================= PLAYER (phone) ================= */
 let lang = localStorage.getItem("quiz_lang");
@@ -531,7 +632,7 @@ function renderPlayer(st) {
   if (q && st.status === "open") { timerEnd = Date.now() + q.remaining * 1000; qDur = q.duration; }
   const r = st.status === "final" ? (st.final && st.final.draw) : st.raffle, spin = rfSpinning(r);
   const fp = st.status === "final" && st.final ? (st.final.pool.find(x => x[0] === ME.id) || null) : null;
-  const key = JSON.stringify([st.status, q && q.index, q && q.mine, q && q.answer, q && q.points, m.score, m.rank, m.players, lang, m.gap,
+  const key = JSON.stringify([st.status, q && q.index, q && q.mine, q && q.answer, q && q.points, m.score, m.rank, isGame(q) && st.status === "open" ? 0 : m.players, lang, m.gap, st.fal && st.fal.at,
     ["raffle", "final"].includes(st.status) ? [r && r.at, spin, fp, st.final && st.final.total] : 0]);
   if (key === pKey) return;
   const prev = pKey; pKey = key;
@@ -578,6 +679,16 @@ function renderPlayer(st) {
     return;
   }
 
+  if (st.status === "fal") {
+    const f = st.fal;
+    const body = !f ? `<h2>📜 ${t.falTitle}</h2><p class="muted">${t.falWait}</p><div class="wait-dots"><i></i><i></i><i></i></div>`
+      : `<div class="chip" style="display:inline-block">📜 ${t.falTitle}</div>
+        <div dir="rtl" lang="fa">${f.g.b.map(b => `<div class="fbeyt"><span>${esc(b[0])}</span><span>${esc(b[1])}</span></div>`).join("")}</div>
+        <div class="falread"><b>${t.falRead}</b><div>${esc(f.g[lang] || f.g.fa)}</div></div>`;
+    phone(`${head(m.name)}<div class="card" style="text-align:center">${body}</div><div class="spacer"></div>${logoutLink()}`, true);
+    return bindLogout();
+  }
+
   if (st.status === "lobby") {
     phone(`${head(m.name)}<div class="card" style="text-align:center">
         <h2>${t.welcome}${lang === "ro" ? "," : "،"} ${esc(m.name)}</h2><p class="muted">${t.wait}</p>
@@ -610,6 +721,7 @@ function renderPlayer(st) {
 
   // open / reveal
   const reveal = st.status === "reveal";
+  if (isGame(q)) return renderGamePhone(st, reveal);
   let opts = q.options.map((o, i) => {
     let c = "opt";
     if (reveal) c += i === q.answer ? " right" : i === q.mine ? " wrong" : " dim";
@@ -652,6 +764,145 @@ function renderPlayer(st) {
   }
 }
 
+// one round's progress on this phone, kept across redraws
+let GS = { key: null };
+let PAC = null;
+function pBeep(f, d = .14, v = .2) {
+  try {
+    PAC = PAC || new (window.AudioContext || window.webkitAudioContext)();
+    if (PAC.state === "suspended") PAC.resume();
+    const o = PAC.createOscillator(), g = PAC.createGain(), t = PAC.currentTime;
+    o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g); g.connect(PAC.destination); o.start(t); o.stop(t + d + .02);
+  } catch {}
+}
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+function colorDots(colors, list, numbered) {
+  return `<div class="cdots">${list.map((ci, k) => `<i style="background:${GCOL[colors[ci]]}">${numbered ? k + 1 : ""}</i>`).join("")}</div>`;
+}
+function renderGamePhone(st, reveal) {
+  const t = T[lang], q = st.question, m = st.me, gk = q.openedAt + ":" + q.index;
+  if (GS.key !== gk) GS = { key: gk, taps: [], start: 0, sent: false };
+  const C = q.colors || [], my = q.mine;
+  const top = `<div class="qmeta"><span class="chip">${esc(q.stage)}</span><span class="muted small">${t.q} ${q.index + 1} ${t.of} ${st.total}</span></div>`;
+  let body;
+  if (reveal || my != null) {
+    // what this guest did, then (on reveal) the points
+    let what = "";
+    if (q.type === "memory") what = my == null ? `<p style="font-weight:800">${t.noans}</p>` : colorDots(C, my) +
+      (reveal ? `<p style="font-weight:800">${q.points ? t.right : t.gSeqBad}</p>` : "") + (reveal && !q.points ? `<div class="small muted">${t.gSeq}</div>${colorDots(C, q.seq, true)}` : "");
+    if (q.type === "reflex") what = my == null ? `<p style="font-weight:800">${t.noans}</p>` :
+      `<div class="swatch" style="--c:${GCOL[C[my.c]]};width:64px;height:64px"></div><p style="font-weight:800">${my.c === q.target ? t.gGood : t.gBad}</p>`;
+    if (q.type === "timing") what = my == null ? `<p style="font-weight:800">${t.noans}</p>` :
+      `<div class="small muted">${t.gYourTime}</div><div class="tbig"><bdi>${secs(my)}</bdi> <small>${t.sec}</small></div>
+       <div class="small muted" style="margin-top:4px">${t.gOff}: <bdi>${secs(Math.abs(my - q.target * 1000))}</bdi> ${t.sec}</div>`;
+    let foot = "";
+    if (reveal) {
+      const bonus = q.points > 10 && q.type !== "timing" ? `<div class="bonus"><bdi>10</bdi> ${t.forRight} + <bdi>${q.points - 10}</bdi> ${t.forSpeed}</div>` : "";
+      foot = `<div class="result"><div class="badge ${q.points ? "ok" : "no"}">+${q.points} ${t.pts}</div>${bonus}</div>
+        <div class="stats"><div class="stat"><div class="v">${m.score}</div><div class="l">${t.score}</div></div>
+        <div class="stat"><div class="v">${m.rank}</div><div class="l">${t.rank} (${t.of} ${m.players})</div></div></div><div style="text-align:center">${gapLine(m)}</div>`;
+    } else foot = `<div class="result"><p style="font-weight:800;margin:6px 0 0">✓ ${t.sent}</p><p class="muted small" style="margin:2px">${t.sentSub}</p></div>`;
+    body = `<div style="text-align:center">${what}</div>${foot}`;
+  } else if (q.type === "memory") {
+    body = `<div class="qtext" style="text-align:center">${esc(q.text)}</div><div class="tbar"><i id="gbar"></i></div><div class="gstat" id="gst"></div>
+      <div class="pads ${C.length > 4 ? "six" : ""} off" id="pads">${C.map((c, i) => `<button class="pad" style="--c:${GCOL[c]}" data-i="${i}" aria-label="${esc(q.options[i])}"></button>`).join("")}</div>
+      <div class="gdots" id="gdots">${q.seq.map(() => "<i></i>").join("")}</div>`;
+  } else if (q.type === "reflex") {
+    const tc = GCOL[C[q.target]];
+    body = `<div class="qtext" style="text-align:center">${esc(t.gWhen.replace("{c}", q.options[q.target]))}</div><div class="swatch" style="--c:${tc}"></div><div class="gstat" id="gst"></div>
+      <div class="rfx hidden" id="rfx" style="--t:${tc}"><div class="tg"><i></i>${esc(t.gHit.replace("{c}", q.options[q.target]))}</div></div>`;
+  } else {
+    body = `<div class="qtext" style="text-align:center">${esc(q.text)}</div><div class="tbig"><bdi>${q.target}</bdi> <small>${t.sec}</small></div>
+      <button class="tbtn" id="tbtn" disabled>${t.gStart}</button><div class="gstat" id="gst"></div><div class="tbar"><i id="gbar"></i></div>`;
+  }
+  phone(`${head(m.name)}<div class="card" id="gcard">${top}${body}</div><div class="spacer"></div>${logoutLink()}`, false);
+  bindLogout();
+  if (!reveal && my == null) gamePlay(q);
+}
+async function gameSend(q, choice, extra, mine) {
+  if (GS.sent) return; GS.sent = true;
+  let r = { status: 0 };
+  for (let k = 0; k < 3 && r.status === 0; k++) {
+    try { r = await api("/api/answer", { q: q.index, choice, ...extra }, ptoken); } catch { r = { status: 0 }; await new Promise(z => setTimeout(z, 500)); }
+  }
+  if (r.status === 401) { forget(); return renderName(); }
+  if (r.status === 200 || r.error === "already") { MYANS[q.openedAt + ":" + q.index] = mine; saveAns(); }
+  else { GS.fail = r.error || "net"; }
+  pKey = ""; if (lastG) renderPlayer(playerView(lastG));
+}
+function gamePlay(q) {
+  const t = T[lang], gk = GS.key, card = $("#gcard"), st = $("#gst"), bar = $("#gbar");
+  const C = q.colors || [], durMs = q.duration * 1000;
+  let sched = null, lastLit = -2;
+  if (q.type === "memory") {
+    const pads = $$(".pad");
+    const paint = () => $$("#gdots i").forEach((d, k) => d.style.background = GS.taps[k] != null ? GCOL[C[GS.taps[k]]] : "");
+    paint();
+    pads.forEach(b => b.onpointerdown = e => {
+      e.preventDefault();
+      if (gElapsed(q) < 0 || GS.sent || gElapsed(q) > durMs) return;
+      const i = +b.dataset.i; GS.taps.push(i);
+      pBeep(GFREQ[i]); buzz(25);
+      b._fl = performance.now() + 220; paint();
+      const k = GS.taps.length - 1;
+      if (GS.taps[k] !== q.seq[k] || GS.taps.length === q.seq.length) gameSend(q, GS.taps.slice(), {}, GS.taps.slice());
+    });
+  }
+  if (q.type === "reflex") {
+    sched = reflexSched(reflexSeed(q.openedAt, q.index), q.slots, C.length, q.target);
+    const rf = $("#rfx");
+    rf.onpointerdown = e => {
+      e.preventDefault();
+      const el = gElapsed(q); if (el < 0 || GS.sent || el > durMs) return;
+      const k = Math.min(sched.length - 1, Math.floor(el / q.step));
+      buzz(40); pBeep(sched[k] === q.target ? 988 : 196, .2);
+      gameSend(q, k, { react: Math.round(el - k * q.step) }, { k, c: sched[k] });
+    };
+  }
+  if (q.type === "timing") {
+    const b = $("#tbtn");
+    const setRun = () => { b.classList.add("run"); b.textContent = t.gStop; };
+    if (GS.start) setRun();
+    b.onclick = () => {
+      if (GS.sent || gElapsed(q) < 0) return;
+      if (!GS.start) { GS.start = performance.now(); setRun(); buzz(30); pBeep(660); return; }
+      const ms = Math.round(performance.now() - GS.start);
+      buzz(30); pBeep(880);
+      gameSend(q, ms, {}, ms);
+    };
+  }
+  const frame = () => {
+    if (GS.key !== gk || !document.body.contains(card) || GS.sent) return;
+    const e = gElapsed(q), over = e > durMs;
+    if (bar) bar.style.width = (e < 0 ? 100 : Math.max(0, 100 - e / durMs * 100)) + "%";
+    if (q.type === "memory") {
+      const tt = e + q.show; let lit = -1;
+      if (tt >= 1500 && e < 0 && (tt - 1500) % 1000 < 650) lit = q.seq[Math.floor((tt - 1500) / 1000)];
+      const now = performance.now();
+      $$(".pad").forEach((p, i) => p.classList.toggle("lit", i === lit || (p._fl || 0) > now));
+      $("#pads").classList.toggle("off", e < 0 || over); $("#pads").classList.toggle("go", e >= 0 && !over);
+      st.textContent = over ? t.timeup : tt < 1500 ? t.gReady : e < 0 ? t.gWatch : t.gTurn;
+    } else if (q.type === "reflex") {
+      const rf = $("#rfx");
+      if (e < 0) { st.textContent = t.gReady + " " + Math.ceil(-e / 1000); rf.classList.add("hidden"); }
+      else if (over) { rf.classList.add("hidden"); st.textContent = t.timeup; }
+      else {
+        rf.classList.remove("hidden");
+        const k = Math.min(sched.length - 1, Math.floor(e / q.step));
+        if (k !== lastLit) { lastLit = k; rf.style.background = GCOL[C[sched[k]]]; }
+      }
+    } else {
+      const b = $("#tbtn");
+      b.disabled = e < 0 || over;
+      st.textContent = over ? t.timeup : e < 0 ? t.gReady : GS.start ? t.gFeel : "";
+      if (over && GS.start) return gameSend(q, Math.round(performance.now() - GS.start), {}, Math.round(performance.now() - GS.start));
+    }
+    requestAnimationFrame(frame);
+  };
+  frame();
+}
+
 function tick() {
   const bar = $("#tbar"); if (!bar) return;
   const left = Math.max(0, (timerEnd - Date.now()) / 1000);
@@ -670,15 +921,15 @@ function playerView(g) {
     if (above) gap = { first: false, n: above[2] - mine[2] };
     else if (mine[1] === 1 && second) gap = { first: true, n: mine[2] - second[2] };
   }
-  const st = { status: g.status, total: g.total, raffle: g.raffle, final: g.final,
+  const st = { status: g.status, total: g.total, raffle: g.raffle, final: g.final, fal: g.fal,
     me: { name: ME.name, lang, score: mine ? mine[2] : 0, rank: mine ? mine[1] : Math.max(1, g.players), players: Math.max(g.players, rows.length),
       prevRank: mine ? mine[3] : undefined, gap } };
   if (g.question) {
     const q = g.question, a = MYANS[q.openedAt + ":" + q.index];
     st.question = { index: q.index, text: q.text[lang] || q.text.fa, options: q.options.map(o => o[lang] || o.fa),
       stage: (q.stage || {})[lang] || (q.stage || {}).fa || "", duration: q.duration, openedAt: q.openedAt,
-      remaining: g.status === "open" ? Math.max(0, q.duration - (serverNow() - q.openedAt) / 1000) : 0,
-      mine: a == null ? null : a };
+      remaining: g.status === "open" ? Math.max(0, Math.min(q.duration, q.duration - (serverNow() - q.openedAt - (q.show || 0)) / 1000)) : 0,
+      mine: a == null ? null : a, type: q.type || "choice", colors: q.colors, seq: q.seq, target: q.target, step: q.step, slots: q.slots, show: q.show || 0 };
     // this question's points (10 + seconds left) come from the board: score now minus score before it
     if (g.status !== "open") { st.question.answer = q.answer; st.question.points = mine ? Math.max(0, mine[2] - mine[4]) : a != null && a === q.answer ? 10 : 0; }
   }
@@ -704,7 +955,7 @@ async function poll() {
 /* ================= ADMIN = PROJECTOR (16:9) ================= */
 const atoken = "";
 let A = { autoDone: new Set(), st: null, viewKey: "", table: false, timerEnd: 0, menu: false, lastBoard: "" };
-const STATUS = { lobby: "ثبت‌نام", raffle: "قرعه‌کشی", open: "سؤال باز است", reveal: "اعلام پاسخ", board: "رتبه‌بندی", end: "پایان" };
+const STATUS = { fal: "فال حافظ", lobby: "ثبت‌نام", raffle: "قرعه‌کشی", open: "سؤال باز است", reveal: "اعلام پاسخ", board: "رتبه‌بندی", end: "پایان" };
 
 function stageEl() {
   if (!$("#stage")) {
@@ -817,6 +1068,9 @@ const SFX = {
   timeUp() { if (!this.ok("timeup", 1000)) return; this.stopTension();
     this.tone(180, .9, { type: "sawtooth", v: .25, lp: 900 }); this.tone(120, .95, { type: "square", v: .14, lp: 600 });
     this.tone(60, 1, { v: .5, to: 35 }); this.noise(.5, { v: .25, f: 600, type: "lowpass" }); },
+  note(f, big) { if (!this.ok("note", 90)) return; this.tone(f, big ? .5 : .38, { type: "triangle", v: big ? .3 : .22 }); this.tone(f * 2, .25, { v: .06 }); },
+  fal() { if (!this.ok("fal", 800)) return; this.swoosh && this.swoosh();
+    [523.3, 659.3, 784, 1046.5, 1318.5].forEach((f, i) => { this.tone(f, 1.2, { v: .1, at: .15 + i * .14 }); this.tone(f * 1.5, .5, { type: "triangle", v: .03, at: .15 + i * .14 }); }); },
   allIn() { if (!this.ok("allin", 1500)) return; this.stopTension();   // everyone has answered
     [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, .3, { type: "triangle", v: .14, at: i * .05 })); },
   correct() { if (!this.ok("correct", 800)) return;
@@ -1019,8 +1273,17 @@ function showFinalWinner(d) {
 
 /* ---- archive of every match ---- */
 const fmtAt = t => new Date(t).toLocaleString("fa-IR", { timeZone: "Europe/Bucharest", year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
-const ARS = { lobby: "ثبت‌نام", raffle: "قرعه‌کشی", open: "سؤال باز", reveal: "اعلام پاسخ", board: "رتبه‌بندی", end: "پایان مسابقه", final: "قرعه‌کشی پایانی" };
-const apts = (q, a) => a && a[0] === q.a ? 10 + Math.max(0, Math.ceil(q.d - a[1] / 1000 - 1e-6)) : 0;
+const ARS = { fal: "فال حافظ", lobby: "ثبت‌نام", raffle: "قرعه‌کشی", open: "سؤال باز", reveal: "اعلام پاسخ", board: "رتبه‌بندی", end: "پایان مسابقه", final: "قرعه‌کشی پایانی" };
+// an archived answer is [choice, ms, right (1/0), points of a game round]; older records have only the first two
+const aok = (q, a) => a[2] != null ? !!a[2] : a[0] === q.a;
+const apts = (q, a) => !a ? 0 : a[3] != null ? a[3] : aok(q, a) ? 10 + Math.max(0, Math.ceil(q.d - a[1] / 1000 - 1e-6)) : 0;
+const archDot = col => `<i style="display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:middle;margin:0 2px;background:${GCOL[col] || "#999"}"></i>`;
+function archChoice(q, a) {
+  if (q.y === "memory") return a[0].map(x => archDot(q.c[x])).join("");
+  if (q.y === "reflex") return archDot(q.c[a[0]]) + " " + esc(q.o[a[0]]);
+  if (q.y === "timing") return secs(a[0]) + " ثانیه";
+  return KEYS[a[0]] + ". " + esc(q.o[a[0]]);
+}
 async function openArchive(id) {
   A.arch = { open: true, list: null, rec: null, view: "all" };
   renderArchive();
@@ -1055,19 +1318,20 @@ function renderArchive() {
       }).sort((a, b) => b.sc - a.sc || a.ms - b.ms);
       body = nav + `<div class="scroll"><table class="full"><thead><tr><th>رتبه</th><th>نام</th>${Q.map((q, i) => `<th title="${esc(q.t)}">س${i + 1}</th>`).join("")}<th>امتیاز</th><th>زمان (ث)</th></tr></thead><tbody>
         ${rows.map((r, k) => `<tr><td><b>${k + 1}</b></td><td class="nm">${esc(r.name)}</td>${r.cells.map(c => !c ? `<td>·</td>` :
-          `<td class="${c.p ? "c" : "w"}">${KEYS[c.a[0]]} · ${c.p}<span class="s">${(c.a[1] / 1000).toFixed(1)}s</span></td>`).join("")}
+          `<td class="${c.p ? "c" : "w"}">${Q[r.cells.indexOf(c)].y && Q[r.cells.indexOf(c)].y !== "choice" ? (c.p ? "✓" : "✗") : KEYS[c.a[0]]} · ${c.p}<span class="s">${(c.a[1] / 1000).toFixed(1)}s</span></td>`).join("")}
           <td><b>${r.sc}</b></td><td>${(r.ms / 1000).toFixed(1)}</td></tr>`).join("")}</tbody></table></div>`;
     } else {
       const i = ar.view, q = Q[i], LN = { fa: "فارسی", ar: "العربية", ro: "Română" };
       const got = ids.filter(id => R.ans[i + ":" + id]).map(id => ({ id, a: R.ans[i + ":" + id] })).sort((x, y) => x.a[1] - y.a[1]);
       const miss = ids.filter(id => !R.ans[i + ":" + id]);
-      const cnt = q.o.map((_, j) => got.filter(g => g.a[0] === j).length);
+      const cnt = q.o.map((_, j) => got.filter(g => g.a[0] === j).length), game = q.y && q.y !== "choice";
+      const head = q.y === "memory" ? `ترتیب درست: ${q.a.map(x => archDot(q.c[x])).join("")}` : q.y === "reflex" ? `رنگ هدف: ${archDot(q.c[q.a])} ${esc(q.o[q.a])}` : q.y === "timing" ? `هدف: ${q.a} ثانیه` : "";
       body = nav + `<div class="aq"><div class="muted small">${esc(q.s)} · سؤال ${i + 1} از ${Q.length} · ${q.d} ثانیه</div><div class="qt">${esc(q.t)}</div>
-        <div class="op">${q.o.map((o, j) => `<span class="${j === q.a ? "ok" : ""}">${KEYS[j]}. ${esc(o)} · ${cnt[j]} نفر</span>`).join("")}</div></div>
+        <div class="op">${game ? `<span class="ok">${head} · ${got.filter(g => aok(q, g.a)).length} نفر درست از ${got.length}</span>` : q.o.map((o, j) => `<span class="${j === q.a ? "ok" : ""}">${KEYS[j]}. ${esc(o)} · ${cnt[j]} نفر</span>`).join("")}</div></div>
         <div class="scroll"><table class="full plain"><thead><tr><th>#</th><th>نام</th><th>زبان</th><th>گزینه انتخاب‌شده</th><th>درست؟</th><th>ثانیه پاسخ</th><th>ثانیه باقی‌مانده</th><th>امتیاز</th></tr></thead><tbody>
-        ${got.map((g, k) => { const ok = g.a[0] === q.a, p = apts(q, g.a), pl = R.players[g.id];
-          return `<tr><td>${k + 1}</td><td class="nm">${esc(pl[0])}</td><td class="muted">${LN[pl[1]] || ""}</td><td class="ch">${KEYS[g.a[0]]}. ${esc(q.o[g.a[0]])}</td>
-          <td class="${ok ? "c" : "w"}">${ok ? "✓" : "✗"}</td><td>${(g.a[1] / 1000).toFixed(1)}</td><td>${Math.max(0, q.d - g.a[1] / 1000).toFixed(1)}</td><td><b>${p}</b></td></tr>`; }).join("")}
+        ${got.map((g, k) => { const ok = aok(q, g.a), p = apts(q, g.a), pl = R.players[g.id];
+          return `<tr><td>${k + 1}</td><td class="nm">${esc(pl[0])}</td><td class="muted">${LN[pl[1]] || ""}</td><td class="ch">${archChoice(q, g.a)}</td>
+          <td class="${ok ? "c" : "w"}">${ok ? "✓" : "✗"}</td><td>${q.y === "timing" ? "±" + secs(g.a[1]) : (g.a[1] / 1000).toFixed(1)}</td><td>${q.y === "timing" ? "·" : Math.max(0, q.d - g.a[1] / 1000).toFixed(1)}</td><td><b>${p}</b></td></tr>`; }).join("")}
         ${miss.map(id => `<tr><td></td><td class="nm">${esc(R.players[id][0])}</td><td class="muted">${LN[R.players[id][1]] || ""}</td><td class="h" colspan="5">پاسخ نداد</td></tr>`).join("")}
         </tbody></table></div>`;
     }
@@ -1113,7 +1377,84 @@ function vLobby(st, mount) {
   }
 }
 
+function autoReveal(st, q, reveal) {
+  // everyone has answered: show the results by itself, once per question per match
+  const autoKey = st.matchNo + ":" + q.index;
+  if (!reveal && st.players > 0 && q.answered >= st.players && !A.autoDone.has(autoKey)) {
+    A.autoDone.add(autoKey); SFX.allIn();
+    setTimeout(() => { if (A.st && A.st.status === "open" && A.st.q === q.index) act("auto_reveal", { q: q.index }); }, 1300);
+  }
+}
+const ringHtml = hidden => `<div class="ring ${hidden ? "hidden" : ""}" id="ring"><svg width="92" height="92"><circle cx="46" cy="46" r="40" stroke="rgba(255,255,255,.15)" stroke-width="8" fill="none"/>
+  <circle id="arc" cx="46" cy="46" r="40" stroke="#f3d27a" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="0"/></svg><div class="n" id="rn"></div></div>`;
+function vGame(st, mount) {
+  const s = $("#stage"), q = st.question, reveal = st.status === "reveal", C = q.colors || [];
+  if (mount || A.gMode !== reveal) {
+    A.gMode = reveal;
+    s.className = "quiet";
+    const cap = `<div class="gcap"><div class="fa">${esc(q.text.fa)}</div><div class="o">${esc(q.text.ar)} · <span dir="ltr">${esc(q.text.ro)}</span></div></div>`;
+    const pres = `<div class="pres"><div class="c"><b>${q.counts[0]}</b>درست · صحيح · <span dir="ltr">corect</span></div><div class="w"><b>${q.counts[1]}</b>نادرست · خطأ · <span dir="ltr">greșit</span></div></div>`;
+    let body;
+    if (q.type === "memory") body = reveal
+      ? `<div class="gcap"><div class="fa">ترتیب درست</div><div class="o">الترتيب الصحيح · <span dir="ltr">Ordinea corectă</span></div></div>
+         <div class="pseq">${q.seq.map((ci, k) => `<i style="--c:${GCOL[C[ci]]};animation-delay:${k * .18}s">${k + 1}</i>`).join("")}</div>${pres}`
+      : `${cap}<div class="ppads">${C.map(c => `<div class="ppad" style="--c:${GCOL[c]}"></div>`).join("")}</div><div class="gphase" id="gph"></div>`;
+    else if (q.type === "reflex") {
+      const o = q.options[q.target];
+      body = reveal
+        ? `<div class="gcap"><div class="fa">رنگ هدف: ${esc(o.fa)}</div><div class="o">${esc(o.ar)} · <span dir="ltr">${esc(o.ro)}</span></div></div>
+           <div class="swatch" style="--c:${GCOL[C[q.target]]};width:150px;height:150px"></div>${pres}`
+        : `${cap}<div class="pflash" id="pf" style="--c:${GCOL[C[q.target]]}"><span id="pft"></span></div><div class="gphase" id="gph"></div>`;
+    } else body = reveal
+      ? `<div class="gcap"><div class="fa">نزدیک‌ترین‌ها به ${q.target} ثانیه</div><div class="o">الأقرب إلى ${q.target} ثوانٍ · <span dir="ltr">Cei mai aproape de ${q.target} secunde</span></div></div>
+         <div class="ptop">${(q.top || []).map((r, k) => `<div class="r" style="animation-delay:${k * .12}s"><b>${k + 1}</b><span>${esc(r.name)}</span><span>${secs(r.t)} ث</span><span class="d">± ${secs(r.diff)}</span><span class="p">+${r.p}</span></div>`).join("") || `<div class="gphase">کسی پاسخ نداد</div>`}</div>`
+      : `${cap}<div class="tbig2"><b>${q.target}</b> <small>ثانیه · ثوانٍ · <span dir="ltr">sec</span></small></div><div class="gphase" id="gph"></div>`;
+    s.innerHTML = `<div class="view enter" id="qv">${headBar()}
+      <div class="qtop"><div class="stage-l"><span>${esc(q.stage.fa)}</span><span class="dotsep">·</span><span>${q.index + 1} / ${st.total}</span></div>
+        <div class="nums"><div class="answered">✍ <b id="ans">${q.answered}</b> / <span id="tot">${st.players}</span></div>${ringHtml(reveal)}</div></div>
+      <div class="gv">${body}</div></div>`;
+  }
+  if (!reveal && !mount && q.answered > (+$("#ans").textContent || 0)) SFX.blip(q.answered);
+  autoReveal(st, q, reveal);
+  $("#ans").textContent = q.answered; $("#tot").textContent = st.players;
+  if (!reveal) A.timerEnd = Date.now() + q.remaining * 1000, A.qDur = q.duration;
+  const lk = q.openedAt + ":" + q.index;
+  if (!reveal && A.gLoopKey !== lk) { A.gLoopKey = lk; A.gLit = -2; A.gK = -1; A.gSched = reflexSched(reflexSeed(q.openedAt, q.index), q.slots || 1, C.length || 1, q.target || 0); requestAnimationFrame(projLoop); }
+  aTick();
+}
+// the projector plays the round in step with the phones: flashing colors, the changing color, the go signal
+function projLoop() {
+  const st = A.st, q = st && st.question;
+  if (!q || st.status !== "open" || !isGame(q) || A.gLoopKey !== q.openedAt + ":" + q.index || !$("#gph")) { A.gLoopKey = null; return; }
+  const e = serverNow() - q.openedAt - q.show, ph = $("#gph"), C = q.colors || [], over = e > q.duration * 1000;
+  if (q.type === "memory") {
+    const tt = e + q.show; let lit = -1;
+    if (tt >= 1500 && e < 0 && (tt - 1500) % 1000 < 650) lit = q.seq[Math.floor((tt - 1500) / 1000)];
+    $$(".ppad").forEach((p, i) => p.classList.toggle("lit", i === lit));
+    if (lit !== A.gLit) { A.gLit = lit; if (lit >= 0) SFX.note(GFREQ[lit]); }
+    ph.textContent = over ? "زمان تمام شد" : tt < 1500 ? "آماده باشید…" : e < 0 ? "به خاطر بسپارید!" : "حالا روی گوشی‌ها به همان ترتیب لمس کنید";
+  } else if (q.type === "reflex") {
+    const pf = $("#pf"), o = q.options[q.target];
+    if (e < 0) { pf.style.setProperty("--c", GCOL[C[q.target]]); $("#pft").textContent = `${o.fa} · ${o.ar}`; ph.textContent = "وقتی این رنگ آمد، گوشی را لمس کنید · " + Math.ceil(-e / 1000); }
+    else if (over) { pf.classList.add("over"); pf.classList.remove("hit"); $("#pft").textContent = "زمان تمام شد"; ph.textContent = ""; }
+    else {
+      const k = Math.min(A.gSched.length - 1, Math.floor(e / q.step)), c = A.gSched[k];
+      if (k !== A.gK) { A.gK = k; pf.style.setProperty("--c", GCOL[C[c]]); pf.classList.toggle("hit", c === q.target); $("#pft").textContent = c === q.target ? "!" : ""; if (c === q.target) SFX.note(987.8, true); }
+      ph.textContent = "بزنید وقتی " + o.fa + " آمد!";
+    }
+  } else ph.innerHTML = over ? "زمان تمام شد" : e < 0 ? "آماده باشید… " + Math.ceil(-e / 1000) : `<div style="display:flex;align-items:center;gap:30px;justify-content:center"><div class="tpulse"></div><span>شروع کنید! بدون نگاه به ساعت</span></div>`;
+  requestAnimationFrame(projLoop);
+}
+function vFal(st, mount) {
+  if (!mount) return;
+  const s = $("#stage"), f = st.fal; s.className = "quiet";
+  s.innerHTML = `<div class="view enter">${headBar()}<div class="falv">${!f
+    ? `<div class="falbook">📜</div><h2>فال حافظ</h2><div class="gcap"><div class="fa" style="font-size:38px">نیت کنید…</div><div class="o">انووا في قلوبكم · <span dir="ltr">Gândiți-vă la o dorință</span></div></div>`
+    : `<div class="falno">فال حافظ${f.n > 1 ? " · " + f.n : ""}</div>${f.g.b.map((b, k) => `<div class="beyt" style="animation-delay:${.3 + k * .8}s"><span>${esc(b[0])}</span><span>${esc(b[1])}</span></div>`).join("")}
+       <div class="read" style="animation-delay:${.6 + f.g.b.length * .8}s"><div>${esc(f.g.fa)}</div><div class="o">${esc(f.g.ar)}</div><div class="o" dir="ltr">${esc(f.g.ro)}</div></div>`}</div></div>`;
+}
 function vQuestion(st, mount) {
+  if (isGame(st.question)) return vGame(st, mount);
   const s = $("#stage"), q = st.question, reveal = st.status === "reveal";
   if (mount) {
     s.className = "quiet";
@@ -1145,12 +1486,7 @@ function vQuestion(st, mount) {
   qv.classList.toggle("reveal", reveal);
   $("#ring").classList.toggle("hidden", reveal);
   if (!reveal && !mount && q.answered > (+$("#ans").textContent || 0)) SFX.blip(q.answered);
-  // everyone has answered: show the results by itself, once per question per match
-  const autoKey = st.matchNo + ":" + q.index;
-  if (!reveal && st.players > 0 && q.answered >= st.players && !A.autoDone.has(autoKey)) {
-    A.autoDone.add(autoKey); SFX.allIn();
-    setTimeout(() => { if (A.st && A.st.status === "open" && A.st.q === q.index) act("auto_reveal", { q: q.index }); }, 1300);
-  }
+  autoReveal(st, q, reveal);
   $("#ans").textContent = q.answered; $("#tot").textContent = st.players;
   if (!reveal) A.timerEnd = Date.now() + q.remaining * 1000, A.qDur = q.duration;
   const total = Math.max(1, q.answered);
@@ -1281,9 +1617,10 @@ function nextLabel(st) {
     if (!st.eligible) return "کسی برای قرعه‌کشی نمانده";
     return st.raffle ? "قرعه‌کشی دوباره" : "شروع قرعه‌کشی";
   }
-  if (s === "open") return "اعلام پاسخ";
+  if (s === "fal") return st.fal ? "فال دیگر" : "گرفتن فال";
+  if (s === "open") return isGame(st.question) ? "اعلام نتیجه" : "اعلام پاسخ";
   if (s === "reveal") return "نمایش رتبه‌بندی";
-  if (s === "board") return st.q + 1 < st.total ? `سؤال ${st.q + 2}` : "برندگان نهایی";
+  if (s === "board") { const nt = (st.types || [])[st.q + 1]; return st.q + 1 >= st.total ? "برندگان نهایی" : nt && nt !== "choice" ? `${TABN[nt]} (${st.q + 2})` : `سؤال ${st.q + 2}`; }
   if (s === "end") return "رفتن به قرعه‌کشی پایانی";
   if (s === "final") {
     const f = st.final || {};
@@ -1293,18 +1630,28 @@ function nextLabel(st) {
   }
   return "پایان";
 }
+// the host's tabs, in groups; keys 1 to 8 switch to them
+const TABS = [["reg", "ثبت‌نام", "📝"], ["quiz", "پرسش‌ها", "❓"], ["memory", "حافظه رنگ‌ها", "🎨"], ["reflex", "شکار رنگ", "🎯"],
+  ["timing", "حس زمان", "⏱"], ["raffle", "قرعه‌کشی", "🎁"], ["fal", "فال حافظ", "📜"], ["final", "قرعه‌کشی پایانی", "🏆"]];
+const TABN = Object.fromEntries(TABS.map(x => [x[0], x[1]]));
+const TGROUPS = [["شروع", ["reg"]], ["مسابقه و بازی‌ها", ["quiz", "memory", "reflex", "timing"]], ["جایزه و سرگرمی", ["raffle", "fal", "final"]]];
+function curTab(st) {
+  const s = st.status;
+  if (["lobby", "raffle", "final", "fal"].includes(s)) return { lobby: "reg", raffle: "raffle", final: "final", fal: "fal" }[s];
+  const ty = (st.types || [])[st.q];
+  return s !== "end" && ty && ty !== "choice" ? ty : "quiz";
+}
 function renderCtrl(st) {
   const c = $("#ctrl");
-  const grp = st.status === "lobby" ? "reg" : st.status === "raffle" ? "raffle" : st.status === "final" ? "final" : "quiz";
-  const quizPart = grp === "quiz" && st.q >= 0 ? ` · سؤال ${st.q + 1}/${st.total}` : "";
+  const grp = curTab(st), inQ = ["open", "reveal", "board"].includes(st.status);
+  const quizPart = inQ ? ` · ${grp === "quiz" ? "سؤال" : TABN[grp]} ${st.q + 1}/${st.total}` : st.status === "end" ? " · پایان" : "";
   const f = st.final || {};
   const nxOff = (st.status === "raffle" && (rfSpinning(st.raffle) || !st.eligible)) || (st.status === "final" && (rfSpinning(f.draw) || !(f.pool || []).length));
-  c.innerHTML = `<div class="ctrl" id="cbar">
-    <div class="tabs">
-      <button data-tab="reg" class="${grp === "reg" ? "on" : ""}">ثبت‌نام</button>
-      <button data-tab="raffle" class="${grp === "raffle" ? "on" : ""}">قرعه‌کشی</button>
-      <button data-tab="quiz" class="${grp === "quiz" ? "on" : ""}">${st.resume ? "ادامه مسابقه" : "مسابقه"}</button>
-      <button data-tab="final" class="${grp === "final" ? "on" : ""}">قرعه‌کشی پایانی</button></div>
+  const tabBtn = id => { const k = TABS.findIndex(x => x[0] === id), [, name, ic] = TABS[k];
+    return `<button data-tab="${id}" class="${grp === id ? "on" : ""}"><span class="ic">${ic}</span>${id === "quiz" && st.resume ? "ادامه پرسش‌ها" : name}<kbd>${k + 1}</kbd></button>`; };
+  c.innerHTML = `<div class="ctrl two" id="cbar">
+    <div class="crow">${TGROUPS.map(([lbl, ids]) => `<div class="tg"><span class="tgl">${lbl}</span><div class="tabs">${ids.map(tabBtn).join("")}</div></div>`).join("")}</div>
+    <div class="crow">
     <span class="st">${st.matchNo ? `مسابقه ${st.matchNo} · ` : ""}${st.players} نفر${quizPart}</span>
     <button id="bk">مرحله قبل<kbd>←</kbd></button>
     <button class="main" id="nx" ${nxOff ? "disabled" : ""}>${nextLabel(st)}<kbd>Space</kbd></button>
@@ -1312,7 +1659,7 @@ function renderCtrl(st) {
     <button id="ab">بایگانی<kbd>B</kbd></button>
     <button id="snd" title="افکت‌های صوتی">${SFX.on ? "🔊 صدا" : "🔇 بی‌صدا"}<kbd>M</kbd></button>
     <button id="fs">تمام‌صفحه<kbd>F</kbd></button>
-    <button id="nm">✦ مسابقه جدید<kbd>N</kbd></button></div>`;
+    <button id="nm">✦ مسابقه جدید<kbd>N</kbd></button></div></div>`;
   $("#nx").onclick = () => act("next");
   $$(".tabs button", c).forEach(b => b.onclick = () => act("tab", { tab: b.dataset.tab }));
   $("#bk").onclick = () => act("back");
@@ -1364,14 +1711,16 @@ function stageSound(st, prev) {
 }
 function renderAdmin(st) {
   stageSound(st, A.st);
+  if (A.st && st.status === "fal" && st.fal && (!A.st.fal || A.st.fal.at !== st.fal.at)) SFX.fal();
   A.st = st;
   stageEl();
-  const vk = st.status + ":" + st.q;
+  const vk = st.status + ":" + st.q + ":" + (st.fal ? st.fal.at : "");
   const mount = vk !== A.viewKey;
   if (mount) A.viewKey = vk;
   if (st.status === "lobby") vLobby(st, mount);
   else if (st.status === "raffle") vRaffle(st, mount);
   else if (st.status === "final") vFinal(st, mount);
+  else if (st.status === "fal") vFal(st, mount);
   else if (st.status === "open" || st.status === "reveal") {
     // reveal keeps the same question view (so bars animate in place)
     const sameQ = A.qView === st.q && $("#qv");
@@ -1381,7 +1730,7 @@ function renderAdmin(st) {
   else if (st.status === "end") { if (mount) vEnd(st); }
   if (st.status !== "open" && st.status !== "reveal") A.qView = null;
   const fd = st.final && st.final.draw;
-  const ck = JSON.stringify([st.status, st.q, st.players, st.matchNo, A.table, A.menu, st.raffle && st.raffle.at, rfSpinning(st.raffle), !!st.resume, st.eligible,
+  const ck = JSON.stringify([st.status, st.q, st.players, st.fal && st.fal.at, st.matchNo, A.table, A.menu, st.raffle && st.raffle.at, rfSpinning(st.raffle), !!st.resume, st.eligible,
     fd && fd.at, rfSpinning(fd), st.final && (st.final.pool || []).length]);
   if (ck !== A.ctrlKey) { A.ctrlKey = ck; renderCtrl(st); }
   if (A.table) renderTable(st);
@@ -1430,6 +1779,7 @@ if (location.hash === "#admin") {
     if (e.key.toLowerCase() === "b") { SFX.whoosh(); return openArchive(); }
     if (e.key === " " || e.key === "ArrowLeft" || e.key === "PageDown") { e.preventDefault(); act("next"); }
     else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); act("back"); }
+    else if (/^[1-8]$/.test(e.key)) { SFX.click(); act("tab", { tab: TABS[+e.key - 1][0] }); }
     else if (e.key.toLowerCase() === "t") { A.table = !A.table; renderTable(A.st); renderCtrl(A.st); }
     else if (e.key.toLowerCase() === "f") toggleFs();
     else if (e.key.toLowerCase() === "m") { SFX.toggle(); renderCtrl(A.st); }
