@@ -1217,6 +1217,22 @@ async function adminPoll() {
   } catch {}
 }
 
+/* ================= NEW VERSION ================= */
+// A page left open from before a deploy reloads itself once the site has a new version,
+// so the host's projector and the guests' phones never keep running old code.
+let PAGE_TAG = null;
+async function checkVersion() {
+  try {
+    const r = await fetch("/", { method: "HEAD", cache: "no-store" });
+    const tag = r.ok && r.headers.get("etag");
+    if (!tag) return;
+    if (PAGE_TAG == null) PAGE_TAG = tag;
+    else if (tag !== PAGE_TAG) location.reload();
+  } catch {}
+}
+checkVersion();
+setInterval(checkVersion, 30000);
+
 /* ================= START ================= */
 if (location.hash === "#admin") {
   document.body.classList.add("proj");

@@ -13,7 +13,10 @@ http.createServer((req, res) => {
   if (p.startsWith("/api/")) return api(req, res);
   const file = path.normalize(path.join(PUB, p === "/" ? "index.html" : p));
   if (!file.startsWith(PUB + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.statusCode = 404; return res.end("not found"); }
+  const st = fs.statSync(file);
   res.setHeader("Content-Type", TYPES[path.extname(file)] || "application/octet-stream");
+  res.setHeader("ETag", `"${st.size}-${st.mtimeMs}"`);   // like Vercel: open pages notice a new version
+  if (req.method === "HEAD") return res.end();
   fs.createReadStream(file).pipe(res);
 }).listen(PORT, "0.0.0.0", () => {
   const ips = Object.values(os.networkInterfaces()).flat().filter(i => i && i.family === "IPv4" && !i.internal).map(i => i.address);
