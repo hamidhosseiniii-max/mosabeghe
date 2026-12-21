@@ -34,7 +34,7 @@
     },
     {
       "stage": {"fa": "مسابقه اصلی", "ar": "المسابقة الرئيسية", "ro": "Concursul principal"},
-      "text": {"fa": "کتاب نهج البلاغه را چه کسی گردآوری کرد؟", "ar": "من جمع كتاب نهج البلاغة؟", "ro": "Cine a alcătuit cartea Nahj al-Balagha?"},
+      "text": {"fa": "کتاب نهج‌البلاغه را چه کسی گردآوری کرد؟", "ar": "من جمع كتاب نهج البلاغة؟", "ro": "Cine a alcătuit cartea Nahj al-Balagha?"},
       "options": [
         {"fa": "شیخ صدوق", "ar": "الشيخ الصدوق", "ro": "Șeikh al-Saduq"},
         {"fa": "کلینی", "ar": "الكليني", "ro": "Al-Kulayni"},

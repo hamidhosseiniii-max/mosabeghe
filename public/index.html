@@ -126,7 +126,7 @@ body.proj { background:#020d09; overflow:hidden; }
 /* lobby */
 .lobby { position:absolute; top:150px; left:400px; right:400px; display:flex; gap:56px; align-items:center; }
 .lobby .txt { flex:1; }
-.lobby .txt .p-title { text-align:start; font-size:58px; line-height:1.45; }
+.lobby .txt .p-title { text-align:start; font-size:38px; line-height:1.5; white-space:nowrap; margin-bottom:6px; }
 .lobby .txt .p-sub { text-align:start; font-size:28px; line-height:1.7; }
 .qrbox { flex:none; width:330px; background:var(--cream); border-radius:28px; padding:22px; box-shadow:0 20px 50px rgba(0,0,0,.45), 0 0 0 3px rgba(243,210,122,.55); text-align:center; }
 .qrbox svg { width:286px; height:286px; display:block; }
@@ -292,14 +292,14 @@ const EVENT = {
 };
 const T = {
   fa: { dir:"rtl", first:"نام", last:"نام خانوادگی", father:"نام پدر", join:"ورود به مسابقه", change:"تغییر زبان",
-    hello:"لطفا نام خود را بنویسید", dup:"این نام قبلا ثبت شده است. لطفا نام پدر خود را هم بنویسید.",
-    empty:"لطفا نام و نام خانوادگی را بنویسید.", net:"اتصال برقرار نشد. دوباره تلاش کنید.",
-    welcome:"خوش آمدید", wait:"ثبت نام شما انجام شد. همین صفحه را باز نگه دارید؛ مسابقه به زودی شروع می شود.",
+    hello:"لطفاً نام خود را بنویسید", dup:"این نام قبلاً ثبت شده است. لطفاً نام پدر خود را هم بنویسید.",
+    empty:"لطفاً نام و نام خانوادگی را بنویسید.", net:"اتصال برقرار نشد. دوباره تلاش کنید.",
+    welcome:"خوش آمدید", wait:"ثبت‌نام شما انجام شد. همین صفحه را باز نگه دارید؛ مسابقه به‌زودی شروع می‌شود.",
     q:"سؤال", of:"از", sec:"ثانیه", sent:"پاسخ شما ثبت شد", sentSub:"منتظر اعلام پاسخ درست باشید.",
     timeup:"زمان تمام شد", right:"آفرین! پاسخ درست بود", wrong:"پاسخ درست نبود", noans:"به این سؤال پاسخ ندادید",
     pts:"امتیاز", score:"امتیاز کل", rank:"رتبه", yourRank:"رتبه شما", among:"در میان", people:"نفر",
     up:"بالا رفتید", down:"پایین آمدید", same:"بدون تغییر",
-    end:"مسابقه به پایان رسید", thanks:"از همراهی شما سپاسگزاریم.", logout:"خروج و ثبت نام دوباره", yalda:"" },
+    end:"مسابقه به پایان رسید", thanks:"از همراهی شما سپاسگزاریم.", logout:"خروج و ثبت‌نام دوباره", yalda:"" },
   ar: { dir:"rtl", first:"الاسم", last:"اسم العائلة", father:"اسم الأب", join:"الدخول إلى المسابقة", change:"تغيير اللغة",
     hello:"يرجى كتابة اسمك", dup:"هذا الاسم مسجّل من قبل. يرجى إضافة اسم الأب.",
     empty:"يرجى كتابة الاسم واسم العائلة.", net:"تعذّر الاتصال. حاول مرة أخرى.",
@@ -322,9 +322,9 @@ const T = {
     yalda:"Yalda este cea mai lungă noapte a anului, pe care iranienii o sărbătoresc în familie, cu rodii și poezia lui Hafez. În seara aceasta sărbătorim nașterea luminii." }
 };
 const RT = {
-  fa: { raffle:"قرعه کشی", raffleWait:"قرعه کشی به زودی شروع می شود. همه ثبت نام شدگان در قرعه کشی شرکت دارند.",
-    drawing:"در حال قرعه کشی…", winnerIs:"برنده قرعه کشی", youWon:"تبریک! شما برنده قرعه کشی شدید",
-    youWonSub:"لطفا جایزه خود را از مجری دریافت کنید.", nextTime:"شاید دفعه بعد! مسابقه به زودی شروع می شود." },
+  fa: { raffle:"قرعه‌کشی", raffleWait:"قرعه‌کشی به‌زودی شروع می‌شود. همه ثبت‌نام‌شدگان در قرعه‌کشی شرکت دارند.",
+    drawing:"در حال قرعه‌کشی…", winnerIs:"برنده قرعه‌کشی", youWon:"تبریک! شما برنده قرعه‌کشی شدید",
+    youWonSub:"لطفاً جایزه خود را از مجری دریافت کنید.", nextTime:"شاید دفعه بعد! مسابقه به‌زودی شروع می‌شود." },
   ar: { raffle:"القرعة", raffleWait:"ستبدأ القرعة قريبا. جميع المسجّلين مشاركون فيها.",
     drawing:"جارٍ إجراء القرعة…", winnerIs:"الفائز بالقرعة", youWon:"مبروك! لقد فزت بالقرعة",
     youWonSub:"يرجى استلام جائزتك من مقدّم الحفل.", nextTime:"ربما في المرة القادمة! ستبدأ المسابقة قريبا." },
@@ -439,7 +439,7 @@ function renderName(err) {
 function logoutLink() { return `<div class="out"><a href="#" id="out">${T[lang].logout}</a></div>`; }
 function bindLogout() {
   const a = $("#out"); if (!a) return;
-  a.onclick = e => { e.preventDefault(); if (confirm(T[lang].logout + "?")) { forget(); renderName(); } };
+  a.onclick = e => { e.preventDefault(); if (confirm(T[lang].logout + (lang === "ro" ? "?" : "؟"))) { forget(); renderName(); } };
 }
 
 function renderPlayer(st) {
@@ -587,7 +587,7 @@ async function poll() {
 /* ================= ADMIN = PROJECTOR (16:9) ================= */
 const atoken = "";
 let A = { st: null, viewKey: "", table: false, timerEnd: 0, menu: false, lastBoard: "" };
-const STATUS = { lobby: "ثبت نام", raffle: "قرعه کشی", open: "سؤال باز است", reveal: "اعلام پاسخ", board: "رتبه بندی", end: "پایان" };
+const STATUS = { lobby: "ثبت‌نام", raffle: "قرعه‌کشی", open: "سؤال باز است", reveal: "اعلام پاسخ", board: "رتبه‌بندی", end: "پایان" };
 
 function stageEl() {
   if (!$("#stage")) {
@@ -633,8 +633,8 @@ function vRaffle(st, mount) {
     A.rfKey = key; A.rfShown = false;
     s.className = "quiet";
     s.innerHTML = `<div class="view enter" id="rfv">${headBar()}
-      <div class="rf-title"><h1 class="p-title">قرعه کشی</h1>${trioSub("", "القرعة بين المشاركين", "Tombola între participanți")}</div>
-      <div class="rf-count"><b id="rfc">0</b>نفر در قرعه کشی · مشاركا · participanți</div>
+      <div class="rf-title"><h1 class="p-title">قرعه‌کشی</h1>${trioSub("", "القرعة بين المشاركين", "Tombola între participanți")}</div>
+      <div class="rf-count"><b id="rfc">0</b>نفر در قرعه‌کشی · مشاركا · participanți</div>
       <div class="reel" id="reel">${Array.from({ length: RROWS }, () => '<div class="row"></div>').join("")}</div>
       <div class="reel-frame"></div>
       <div class="rf-past" id="rfp"></div>
@@ -684,7 +684,7 @@ function showWinner(r) {
   const d = document.createElement("div");
   d.className = "rf-win";
   d.innerHTML = `<div class="rays"></div><div class="rf-card"><img src="/assets/emblem.png" alt="">
-    <div class="lab">برنده قرعه کشی<small>الفائز بالقرعة · <span class="ro-title">Câștigătorul tombolei</span></small></div>
+    <div class="lab">برنده قرعه‌کشی<small>الفائز بالقرعة · <span class="ro-title">Câștigătorul tombolei</span></small></div>
     <div class="nm">${esc(r.winnerName)}</div></div>`;
   v.insertBefore(d, $("#fx"));
   confetti($("#fx"));
@@ -786,7 +786,7 @@ function vBoard(st) {
   const show = [...nowTop, ...prevTop];
   const max = Math.max(1, ...rows.map(r => r.score));
   s.innerHTML = `<div class="view enter">${headBar()}
-    <div class="board-title"><h1 class="p-title">رتبه بندی</h1>${trioSub("", "الترتيب بعد السؤال " + (q.index + 1), "Clasamentul după întrebarea " + (q.index + 1))}</div>
+    <div class="board-title"><h1 class="p-title">رتبه‌بندی</h1>${trioSub("", "الترتيب بعد السؤال " + (q.index + 1), "Clasamentul după întrebarea " + (q.index + 1))}</div>
     <div class="board" id="bd">${show.map(r => {
       const d = r.prevRank - r.rank, gain = r.score - r.prevScore;
       return `<div class="brow ${r.rank <= 3 ? "g" + r.rank : ""}" data-id="${r.id}" style="transform:translateY(${Math.min(r.prevRank - 1, N) * H}px);${r.prevRank > N ? "opacity:0" : ""}">
@@ -847,7 +847,7 @@ function renderTable(st) {
   const scroll = $(".scroll", o)?.scrollTop || 0;
   const LN = { fa: "فارسی", ar: "العربية", ro: "Română" };
   o.innerHTML = `<div class="overlay" style="animation:${$(".overlay", o) ? "none" : ""}"><div class="tpanel">
-    <header><h3>نتایج کامل و زنده <span class="muted" style="font-size:14px;font-weight:500">(${st.players} نفر · هر ثانیه به روز می شود)</span></h3><button class="xbtn" id="tclose">بستن ✕</button></header>
+    <header><h3>نتایج کامل و زنده <span class="muted" style="font-size:14px;font-weight:500">(${st.players} نفر · هر ثانیه به‌روز می‌شود)</span></h3><button class="xbtn" id="tclose">بستن ✕</button></header>
     <div class="scroll"><table class="full"><thead><tr><th>رتبه</th><th>نام</th><th>زبان</th>
     ${st.questionsShort.map((t, i) => `<th title="${esc(t)}">س${i + 1}</th>`).join("")}<th>امتیاز</th><th>زمان (ث)</th><th></th></tr></thead><tbody>
     ${st.ranking.map(r => `<tr><td><b>${r.rank}</b></td><td class="nm">${esc(r.name)}</td><td class="muted">${LN[r.lang]}</td>
@@ -859,20 +859,20 @@ function renderTable(st) {
     </tbody></table></div></div></div>`;
   $(".scroll", o).scrollTop = scroll;
   $("#tclose").onclick = () => { A.table = false; renderTable(st); renderCtrl(st); };
-  $$("[data-rm]", o).forEach(b => b.onclick = () => confirm("این شرکت کننده حذف شود؟") && act("remove", { id: b.dataset.rm }));
+  $$("[data-rm]", o).forEach(b => b.onclick = () => confirm("این شرکت‌کننده حذف شود؟") && act("remove", { id: b.dataset.rm }));
 }
 
 /* ---- control bar ---- */
 function nextLabel(st) {
   const s = st.status;
-  if (s === "lobby") return "رفتن به قرعه کشی";
+  if (s === "lobby") return "رفتن به قرعه‌کشی";
   if (s === "raffle") {
-    if (rfSpinning(st.raffle)) return "در حال قرعه کشی…";
-    if (!st.eligible) return "کسی برای قرعه کشی نمانده";
-    return st.raffle ? "قرعه کشی دوباره" : "شروع قرعه کشی";
+    if (rfSpinning(st.raffle)) return "در حال قرعه‌کشی…";
+    if (!st.eligible) return "کسی برای قرعه‌کشی نمانده";
+    return st.raffle ? "قرعه‌کشی دوباره" : "شروع قرعه‌کشی";
   }
   if (s === "open") return "اعلام پاسخ";
-  if (s === "reveal") return "نمایش رتبه بندی";
+  if (s === "reveal") return "نمایش رتبه‌بندی";
   if (s === "board") return st.q + 1 < st.total ? `سؤال ${st.q + 2}` : "برندگان نهایی";
   return "پایان";
 }
@@ -883,16 +883,16 @@ function renderCtrl(st) {
   const nxOff = st.status === "end" || (st.status === "raffle" && (rfSpinning(st.raffle) || !st.eligible));
   c.innerHTML = `<div class="ctrl" id="cbar">
     <div class="tabs">
-      <button data-tab="reg" class="${grp === "reg" ? "on" : ""}">ثبت نام</button>
-      <button data-tab="raffle" class="${grp === "raffle" ? "on" : ""}">قرعه کشی</button>
+      <button data-tab="reg" class="${grp === "reg" ? "on" : ""}">ثبت‌نام</button>
+      <button data-tab="raffle" class="${grp === "raffle" ? "on" : ""}">قرعه‌کشی</button>
       <button data-tab="quiz" class="${grp === "quiz" ? "on" : ""}">${st.resume ? "ادامه مسابقه" : "مسابقه"}</button></div>
     <span class="st">${st.players} نفر${quizPart}</span>
     <button id="bk">مرحله قبل<kbd>←</kbd></button>
     <button class="main" id="nx" ${nxOff ? "disabled" : ""}>${nextLabel(st)}<kbd>Space</kbd></button>
     <button id="tb">${A.table ? "بستن جدول" : "جدول نتایج"}<kbd>T</kbd></button>
-    <button id="fs">تمام صفحه<kbd>F</kbd></button>
+    <button id="fs">تمام‌صفحه<kbd>F</kbd></button>
     <div style="position:relative"><button id="mn">⋯</button>
-      <div class="menu ${A.menu ? "" : "hidden"}"><button class="danger" id="rg">صفر کردن پاسخ ها (شرکت کننده ها می مانند)</button>
+      <div class="menu ${A.menu ? "" : "hidden"}"><button class="danger" id="rg">صفر کردن پاسخ‌ها (شرکت‌کننده‌ها می‌مانند)</button>
       <button class="danger" id="ra">پاک کردن همه چیز</button></div></div></div>`;
   $("#nx").onclick = () => act("next");
   $$(".tabs button", c).forEach(b => b.onclick = () => act("tab", { tab: b.dataset.tab }));
@@ -900,8 +900,8 @@ function renderCtrl(st) {
   $("#tb").onclick = () => { A.table = !A.table; renderTable(A.st); renderCtrl(A.st); };
   $("#fs").onclick = toggleFs;
   $("#mn").onclick = () => { A.menu = !A.menu; renderCtrl(A.st); };
-  $("#rg").onclick = () => confirm("همه پاسخ ها و امتیازها صفر شود؟ شرکت کننده ها می مانند.") && (A.menu = false, act("reset_game"));
-  $("#ra").onclick = () => confirm("همه شرکت کننده ها و پاسخ ها پاک شود؟") && (A.menu = false, act("reset_all"));
+  $("#rg").onclick = () => confirm("همه پاسخ‌ها و امتیازها صفر شود؟ شرکت‌کننده‌ها می‌مانند.") && (A.menu = false, act("reset_game"));
+  $("#ra").onclick = () => confirm("همه شرکت‌کننده‌ها و پاسخ‌ها پاک شود؟") && (A.menu = false, act("reset_all"));
   wake();
 }
 function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
