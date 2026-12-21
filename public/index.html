@@ -333,6 +333,11 @@ table.full td .s { display:block; font-size:11px; color:var(--muted); font-weigh
 .aq .op span.ok { background:var(--ok-bg); color:var(--ok); font-weight:800; box-shadow:inset 0 0 0 1.5px var(--ok); }
 table.full td.ch { text-align:start; }
 table.full.plain tr td { background:transparent !important; }
+.nm-dlg { width:min(720px, 100%); }
+.nm-body { padding:20px 24px 24px; display:grid; gap:12px; }
+.nm-body p { margin:0 0 6px; font-size:17px; line-height:1.8; color:var(--ink); }
+.abtn.big { padding:16px 20px; font-size:19px; text-align:start; display:grid; gap:4px; }
+.abtn.big small { font-size:14px; font-weight:500; opacity:.8; }
 </style>
 </head>
 <body>
@@ -703,7 +708,7 @@ const STATUS = { lobby: "ثبت‌نام", raffle: "قرعه‌کشی", open: "�
 
 function stageEl() {
   if (!$("#stage")) {
-    app.innerHTML = `<div id="stage" class="hero"></div><div id="ovl"></div><div id="arch"></div><div id="ctrl"></div>`;
+    app.innerHTML = `<div id="stage" class="hero"></div><div id="ovl"></div><div id="arch"></div><div id="dlg"></div><div id="ctrl"></div>`;
     fit(); window.addEventListener("resize", fit);
   }
   return $("#stage");
@@ -1010,7 +1015,7 @@ function renderArchive() {
   let body = "";
   if (!ar.rec) {
     body = ar.list == null ? `<p class="muted" style="padding:22px">در حال بارگیری…</p>` : !ar.list.length ? `<p class="muted" style="padding:22px">هنوز مسابقه‌ای ذخیره نشده است. هر مسابقه از لحظه شروع سؤال اول ذخیره می‌شود.</p>` :
-      `<div class="arch-list">${ar.list.map(m => `<div class="arch-item"><div class="t"><b>مسابقه ${esc(fmtAt(m.at))}</b>
+      `<div class="arch-list">${ar.list.map(m => `<div class="arch-item"><div class="t"><b>مسابقه ${m.no ? m.no + "، " : ""}${esc(fmtAt(m.at))}</b>
         <span>${m.players} شرکت‌کننده · ${m.answers} پاسخ · آخرین مرحله: ${ARS[m.status] || m.status}${m.q >= 0 && ["open", "reveal", "board"].includes(m.status) ? " سؤال " + (m.q + 1) : ""} · ذخیره: ${esc(fmtAt(m.updated))}</span></div>
         <button class="abtn" data-open="${m.id}">نمایش</button><button class="abtn red" data-del="${m.id}">حذف</button></div>`).join("")}</div>`;
   } else {
@@ -1042,7 +1047,7 @@ function renderArchive() {
         </tbody></table></div>`;
     }
   }
-  const title = ar.rec ? `مسابقه ${esc(fmtAt(ar.rec.at))} <span class="muted" style="font-size:14px;font-weight:500">(${Object.keys(ar.rec.players).length} نفر${ar.rec.winners.length ? " · قرعه‌کشی: " + ar.rec.winners.map(esc).join("، ") : ""}${(ar.rec.finalWinners || []).length ? " · قرعه‌کشی پایانی: " + ar.rec.finalWinners.map(esc).join("، ") : ""})</span>` : "بایگانی مسابقه‌ها";
+  const title = ar.rec ? `مسابقه ${ar.rec.no ? ar.rec.no + "، " : ""}${esc(fmtAt(ar.rec.at))} <span class="muted" style="font-size:14px;font-weight:500">(${Object.keys(ar.rec.players).length} نفر${ar.rec.winners.length ? " · قرعه‌کشی: " + ar.rec.winners.map(esc).join("، ") : ""}${(ar.rec.finalWinners || []).length ? " · قرعه‌کشی پایانی: " + ar.rec.finalWinners.map(esc).join("، ") : ""})</span>` : "بایگانی مسابقه‌ها";
   o.innerHTML = `<div class="overlay" style="z-index:45"><div class="tpanel"><header><h3>${title}</h3><button class="xbtn" id="aclose">بستن ✕</button></header>${body}</div></div>`;
   $("#aclose").onclick = () => { A.arch = null; renderArchive(); renderCtrl(A.st); };
   $$("[data-open]", o).forEach(b => b.onclick = () => showArch(b.dataset.open));
@@ -1269,16 +1274,14 @@ function renderCtrl(st) {
       <button data-tab="raffle" class="${grp === "raffle" ? "on" : ""}">قرعه‌کشی</button>
       <button data-tab="quiz" class="${grp === "quiz" ? "on" : ""}">${st.resume ? "ادامه مسابقه" : "مسابقه"}</button>
       <button data-tab="final" class="${grp === "final" ? "on" : ""}">قرعه‌کشی پایانی</button></div>
-    <span class="st">${st.players} نفر${quizPart}</span>
+    <span class="st">${st.matchNo ? `مسابقه ${st.matchNo} · ` : ""}${st.players} نفر${quizPart}</span>
     <button id="bk">مرحله قبل<kbd>←</kbd></button>
     <button class="main" id="nx" ${nxOff ? "disabled" : ""}>${nextLabel(st)}<kbd>Space</kbd></button>
     <button id="tb">${A.table ? "بستن جدول" : "جدول نتایج"}<kbd>T</kbd></button>
     <button id="ab">بایگانی<kbd>B</kbd></button>
     <button id="snd" title="افکت‌های صوتی">${SFX.on ? "🔊 صدا" : "🔇 بی‌صدا"}<kbd>M</kbd></button>
     <button id="fs">تمام‌صفحه<kbd>F</kbd></button>
-    <div style="position:relative"><button id="mn">⋯</button>
-      <div class="menu ${A.menu ? "" : "hidden"}"><button class="danger" id="rg">صفر کردن پاسخ‌ها (شرکت‌کننده‌ها می‌مانند)</button>
-      <button class="danger" id="ra">پاک کردن همه چیز</button></div></div></div>`;
+    <button id="nm">✦ مسابقه جدید<kbd>N</kbd></button></div>`;
   $("#nx").onclick = () => act("next");
   $$(".tabs button", c).forEach(b => b.onclick = () => act("tab", { tab: b.dataset.tab }));
   $("#bk").onclick = () => act("back");
@@ -1287,14 +1290,29 @@ function renderCtrl(st) {
   $("#snd").onclick = () => { SFX.toggle(); renderCtrl(A.st); };
   c.onpointerdown = e => { if (e.target.closest("button") && e.target.id !== "snd") { SFX.init(); SFX.click(); } };
   $("#ab").onclick = () => A.arch ? (A.arch = null, renderArchive()) : openArchive();
-  $("#mn").onclick = () => { A.menu = !A.menu; renderCtrl(A.st); };
-  $("#rg").onclick = () => confirm("همه پاسخ‌ها و امتیازها صفر شود؟ شرکت‌کننده‌ها می‌مانند. این مسابقه در بایگانی می‌ماند.") && (A.menu = false, act("reset_game"));
-  $("#ra").onclick = () => confirm("همه شرکت‌کننده‌ها و پاسخ‌ها پاک شود؟ این مسابقه در بایگانی می‌ماند.") && (A.menu = false, act("reset_all"));
+  $("#nm").onclick = () => newMatchDialog();
   wake();
+}
+/* ---- start a new match: the current one is saved in the archive first ---- */
+function newMatchDialog(open = true) {
+  A.dlg = open;
+  const o = $("#dlg"); if (!o) return;
+  if (!open) { o.innerHTML = ""; return; }
+  const st = A.st || {}, no = st.matchNo;
+  o.innerHTML = `<div class="overlay" style="z-index:46"><div class="tpanel nm-dlg">
+    <header><h3>شروع مسابقه جدید</h3><button class="xbtn" id="nmx">انصراف ✕</button></header>
+    <div class="nm-body">
+      <p>${no ? `<b>مسابقه ${no}</b> با همه پاسخ‌ها و برنده‌هایش در بایگانی ذخیره می‌شود.` : "هنوز مسابقه‌ای شروع نشده است."} بعد امتیازها، پاسخ‌ها و برنده‌های قرعه‌کشی صفر می‌شوند و صفحه به ثبت‌نام برمی‌گردد.</p>
+      <button class="abtn big" id="nmkeep">با همین ${st.players || 0} شرکت‌کننده<small>مهمان‌ها روی گوشی می‌مانند و لازم نیست دوباره ثبت‌نام کنند</small></button>
+      <button class="abtn big red" id="nmfresh">ثبت‌نام از اول<small>همه از گوشی‌ها خارج می‌شوند و باید دوباره کد را اسکن کنند</small></button>
+    </div></div></div>`;
+  $("#nmx").onclick = () => newMatchDialog(false);
+  $("#nmkeep").onclick = () => { newMatchDialog(false); act("new_match", { fresh: false }); };
+  $("#nmfresh").onclick = () => { if (confirm("همه شرکت‌کننده‌ها پاک شوند و از اول ثبت‌نام کنند؟")) { newMatchDialog(false); act("new_match", { fresh: true }); } };
 }
 function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
 let idleT;
-function wake() { const b = $("#cbar"); if (!b) return; b.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => !A.menu && b.classList.add("idle"), 3500); }
+function wake() { const b = $("#cbar"); if (!b) return; b.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => !A.menu && !A.dlg && b.classList.add("idle"), 3500); }
 
 let busy = false;
 async function act(action, extra) {
@@ -1332,7 +1350,7 @@ function renderAdmin(st) {
   else if (st.status === "end") { if (mount) vEnd(st); }
   if (st.status !== "open" && st.status !== "reveal") A.qView = null;
   const fd = st.final && st.final.draw;
-  const ck = JSON.stringify([st.status, st.q, st.players, A.table, A.menu, st.raffle && st.raffle.at, rfSpinning(st.raffle), !!st.resume, st.eligible,
+  const ck = JSON.stringify([st.status, st.q, st.players, st.matchNo, A.table, A.menu, st.raffle && st.raffle.at, rfSpinning(st.raffle), !!st.resume, st.eligible,
     fd && fd.at, rfSpinning(fd), st.final && (st.final.pool || []).length]);
   if (ck !== A.ctrlKey) { A.ctrlKey = ck; renderCtrl(st); }
   if (A.table) renderTable(st);
@@ -1375,6 +1393,8 @@ if (location.hash === "#admin") {
   addEventListener("mousemove", wake);
   addEventListener("keydown", e => {
     if (!A.st || A.notice || e.target.tagName === "INPUT") return;
+    if (A.dlg) { if (e.key === "Escape") newMatchDialog(false); return; }
+    if (e.key.toLowerCase() === "n") { SFX.whoosh(); return newMatchDialog(); }
     if (A.arch) { if (e.key === "Escape" || e.key.toLowerCase() === "b") { A.arch = null; renderArchive(); } return; }   // the archive is open: no game keys
     if (e.key.toLowerCase() === "b") { SFX.whoosh(); return openArchive(); }
     if (e.key === " " || e.key === "ArrowLeft" || e.key === "PageDown") { e.preventDefault(); act("next"); }
