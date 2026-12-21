@@ -278,6 +278,8 @@ table.full td .s { display:block; font-size:11px; color:var(--muted); font-weigh
 .won { animation:winIn .9s cubic-bezier(.2,1.6,.4,1) both; }
 .won .trophy { font-size:64px; line-height:1; margin:6px 0; }
 .bonus { font-size:13px; color:var(--muted); margin-top:6px; }
+.gap { display:inline-block; margin-top:10px; padding:7px 14px; border-radius:999px; background:#fff4cf; color:var(--gold-ink); font-weight:800; font-size:14px; box-shadow:inset 0 0 0 1.5px var(--gold); animation:pop .55s .3s cubic-bezier(.2,1.6,.4,1) both; }
+.gap.first { background:linear-gradient(180deg, var(--gold-2), var(--gold)); }
 .chance { margin:10px 0 4px; }
 .chance .v { font-size:64px; font-weight:900; line-height:1.15; background:linear-gradient(180deg, var(--gold-2), var(--gold-3)); -webkit-background-clip:text; background-clip:text; color:transparent; direction:ltr; }
 .chance .meter { height:12px; background:var(--cream-2); border-radius:8px; overflow:hidden; margin:8px 0 4px; }
@@ -353,6 +355,8 @@ const T = {
     timeup:"زمان تمام شد", right:"آفرین! پاسخ درست بود", wrong:"پاسخ درست نبود", noans:"به این سؤال پاسخ ندادید",
     pts:"امتیاز", score:"امتیاز کل", rank:"رتبه", yourRank:"رتبه شما", among:"در میان", people:"نفر",
     up:"بالا رفتید", down:"پایین آمدید", same:"بدون تغییر",
+    gapUp:"{n} امتیاز تا نفر بالایی فاصله دارید", gapTie:"با نفر بالایی هم‌امتیازید؛ او سریع‌تر پاسخ داده است",
+    gapFirst:"شما نفر اول هستید! {n} امتیاز جلوتر از نفر دوم", gapFirstTie:"شما نفر اول هستید! نفر دوم هم‌امتیاز است، ولی شما سریع‌تر بودید",
     end:"مسابقه به پایان رسید", thanks:"از همراهی شما سپاسگزاریم.", logout:"خروج و ثبت‌نام دوباره", yalda:"" },
   ar: { dir:"rtl", first:"الاسم", last:"اسم العائلة", father:"اسم الأب", join:"الدخول إلى المسابقة", change:"تغيير اللغة",
     hello:"يرجى كتابة اسمك", dup:"هذا الاسم مسجّل من قبل. يرجى إضافة اسم الأب.",
@@ -362,6 +366,8 @@ const T = {
     timeup:"انتهى الوقت", right:"أحسنت! إجابة صحيحة", wrong:"الإجابة غير صحيحة", noans:"لم تُجب عن هذا السؤال",
     pts:"نقاط", score:"مجموع النقاط", rank:"الترتيب", yourRank:"ترتيبك", among:"من بين", people:"مشاركا",
     up:"تقدّمت", down:"تراجعت", same:"بلا تغيير",
+    gapUp:"تفصلك {n} نقطة عن المركز الذي فوقك", gapTie:"نقاطك تساوي نقاط من فوقك، لكنه أجاب أسرع",
+    gapFirst:"أنت في المركز الأول! متقدّم بـ {n} نقطة على الثاني", gapFirstTie:"أنت في المركز الأول! الثاني يساويك في النقاط، لكنك كنت أسرع",
     end:"انتهت المسابقة", thanks:"شكرا لمشاركتكم.", logout:"خروج وتسجيل جديد",
     yalda:"يلدا هي أطول ليلة في السنة، يحتفل بها الإيرانيون مع العائلة والرمان وشعر حافظ. الليلة نحتفل بميلاد النور." },
   ro: { dir:"ltr", first:"Prenume", last:"Nume de familie", father:"Numele tatălui", join:"Intră în concurs", change:"Schimbă limba",
@@ -372,6 +378,8 @@ const T = {
     timeup:"Timpul a expirat", right:"Bravo! Răspuns corect", wrong:"Răspuns greșit", noans:"Nu ați răspuns la această întrebare",
     pts:"puncte", score:"Punctaj total", rank:"Loc", yourRank:"Locul dvs.", among:"din", people:"participanți",
     up:"ați urcat", down:"ați coborât", same:"fără schimbare",
+    gapUp:"Sunteți la {n} puncte de locul de deasupra", gapTie:"Aveți tot atâtea puncte ca locul de deasupra, dar acesta a răspuns mai repede",
+    gapFirst:"Sunteți pe primul loc! Cu {n} puncte înaintea locului doi", gapFirstTie:"Sunteți pe primul loc! Locul doi are aceleași puncte, dar ați fost mai rapid",
     end:"Concursul s-a încheiat", thanks:"Vă mulțumim pentru participare.", logout:"Ieșire și înregistrare nouă",
     yalda:"Yalda este cea mai lungă noapte a anului, pe care iranienii o sărbătoresc în familie, cu rodii și poezia lui Hafez. În seara aceasta sărbătorim nașterea luminii." }
 };
@@ -502,6 +510,11 @@ function renderName(err) {
   };
 }
 
+function gapLine(m) {
+  const g = m.gap, t = T[lang]; if (!g) return "";
+  const txt = g.first ? (g.n ? t.gapFirst : t.gapFirstTie) : (g.n ? t.gapUp : t.gapTie);
+  return `<div class="gap ${g.first ? "first" : ""}">${g.first ? "🏆 " : "▲ "}${txt.replace("{n}", `<bdi>${g.n}</bdi>`)}</div>`;
+}
 function logoutLink() { return `<div class="out"><a href="#" id="out">${T[lang].logout}</a></div>`; }
 function bindLogout() {
   const a = $("#out"); if (!a) return;
@@ -513,7 +526,7 @@ function renderPlayer(st) {
   if (q && st.status === "open") { timerEnd = Date.now() + q.remaining * 1000; qDur = q.duration; }
   const r = st.status === "final" ? (st.final && st.final.draw) : st.raffle, spin = rfSpinning(r);
   const fp = st.status === "final" && st.final ? (st.final.pool.find(x => x[0] === ME.id) || null) : null;
-  const key = JSON.stringify([st.status, q && q.index, q && q.mine, q && q.answer, q && q.points, m.score, m.rank, m.players, lang,
+  const key = JSON.stringify([st.status, q && q.index, q && q.mine, q && q.answer, q && q.points, m.score, m.rank, m.players, lang, m.gap,
     ["raffle", "final"].includes(st.status) ? [r && r.at, spin, fp, st.final && st.final.total] : 0]);
   if (key === pKey) return;
   const prev = pKey; pKey = key;
@@ -583,7 +596,7 @@ function renderPlayer(st) {
     phone(`${head(m.name)}<div class="card" style="text-align:center">
         <div class="chip" style="display:inline-block">${esc(q.stage)}</div>
         <div class="bigrank"><div class="small muted" style="margin-top:8px">${t.yourRank}</div><div class="v" id="rk">${m.prevRank || m.rank}</div>
-        <div class="small muted">${t.among} ${m.players} ${t.people}</div><div style="margin-top:6px">${dl}</div></div>
+        <div class="small muted">${t.among} ${m.players} ${t.people}</div><div style="margin-top:6px">${dl}</div>${gapLine(m)}</div>
         <div class="stats"><div class="stat" style="grid-column:span 2"><div class="v" id="sc">${m.score - (q.points || 0)}</div><div class="l">${t.score}</div></div></div>
       </div><div class="spacer"></div>${logoutLink()}`, true);
     setTimeout(() => { countUp($("#rk"), m.prevRank || m.rank, m.rank, 1000); countUp($("#sc"), m.score - (q.points || 0), m.score, 1000); }, 500);
@@ -605,7 +618,7 @@ function renderPlayer(st) {
     foot = `<div class="result"><div class="badge ${q.points ? "ok" : "no"}">+${q.points} ${t.pts}</div>${bonus}
       <p style="font-weight:800;margin-top:10px">${msg}</p></div>
       <div class="stats"><div class="stat"><div class="v">${m.score}</div><div class="l">${t.score}</div></div>
-      <div class="stat"><div class="v">${m.rank}</div><div class="l">${t.rank} (${t.of} ${m.players})</div></div></div>`;
+      <div class="stat"><div class="v">${m.rank}</div><div class="l">${t.rank} (${t.of} ${m.players})</div></div></div><div style="text-align:center">${gapLine(m)}</div>`;
   } else if (q.mine != null) {
     foot = `<div class="result"><p style="font-weight:800;margin:6px 0 0">✓ ${t.sent}</p><p class="muted small" style="margin:2px">${t.sentSub}</p></div>`;
   }
@@ -645,9 +658,16 @@ function tick() {
 // Turns the shared state (the same for every phone) into this phone's view.
 function playerView(g) {
   const rows = g.board || [], mine = rows.find(r => r[0] === ME.id);
+  // the gap to the person one place above (or, for first place, the lead over second)
+  let gap = null;
+  if (mine && rows.length > 1) {
+    const above = rows.find(r => r[1] === mine[1] - 1), second = rows.find(r => r[1] === 2);
+    if (above) gap = { first: false, n: above[2] - mine[2] };
+    else if (mine[1] === 1 && second) gap = { first: true, n: mine[2] - second[2] };
+  }
   const st = { status: g.status, total: g.total, raffle: g.raffle, final: g.final,
     me: { name: ME.name, lang, score: mine ? mine[2] : 0, rank: mine ? mine[1] : Math.max(1, g.players), players: Math.max(g.players, rows.length),
-      prevRank: mine ? mine[3] : undefined } };
+      prevRank: mine ? mine[3] : undefined, gap } };
   if (g.question) {
     const q = g.question, a = MYANS[q.openedAt + ":" + q.index];
     st.question = { index: q.index, text: q.text[lang] || q.text.fa, options: q.options.map(o => o[lang] || o.fa),
@@ -717,6 +737,80 @@ function joinUrl(st) {
   return location.origin + "/";
 }
 
+/* ---- sound effects (host page only), made live with Web Audio: no files to load ---- */
+const SFX = {
+  on: localStorage.getItem("quiz_sfx") !== "0", ctx: null, out: null, last: {},
+  init() {
+    if (this.ctx) { if (this.ctx.state === "suspended") this.ctx.resume(); return true; }
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return false;
+    this.ctx = new C();
+    const comp = this.ctx.createDynamicsCompressor(); comp.connect(this.ctx.destination);
+    this.out = this.ctx.createGain(); this.out.gain.value = .7; this.out.connect(comp);
+    // a short room echo makes the synth sounds feel bigger in a hall
+    const dl = this.ctx.createDelay(), fb = this.ctx.createGain(), wet = this.ctx.createGain();
+    dl.delayTime.value = .13; fb.gain.value = .28; wet.gain.value = .22;
+    this.out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(comp);
+    return true;
+  },
+  ok(name, gap = 0) {   // ready to play, and not the same sound again within `gap` ms
+    if (!this.on || !this.ctx || this.ctx.state !== "running") return false;
+    const now = performance.now();
+    if (gap && this.last[name] && now - this.last[name] < gap) return false;
+    this.last[name] = now; return true;
+  },
+  tone(f, d, { type = "sine", v = .3, at = 0, to = null, a = .005, lp = null } = {}) {
+    const c = this.ctx, t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+    let n = o;
+    if (lp) { const f2 = c.createBiquadFilter(); f2.type = "lowpass"; f2.frequency.value = lp; o.connect(f2); n = f2; }
+    n.connect(g); g.connect(this.out); o.start(t); o.stop(t + d + .05);
+  },
+  noise(d, { v = .3, at = 0, f = 1200, f2 = null, q = 1, type = "bandpass", a = .01 } = {}) {
+    const c = this.ctx, t = c.currentTime + at, len = Math.ceil(c.sampleRate * d), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0);
+    for (let i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+    const src = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = b; fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f, t);
+    if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+    src.connect(fl); fl.connect(g); g.connect(this.out); src.start(t); src.stop(t + d + .05);
+  },
+  chord(fs, d, o = {}) { fs.forEach(f => this.tone(f, d, o)); },
+
+  // ---- the sounds ----
+  click() { if (!this.ok("click", 40)) return; this.tone(1800, .05, { type: "triangle", v: .12 }); this.tone(900, .04, { v: .08, at: .01 }); },
+  whoosh() { if (!this.ok("whoosh", 300)) return; this.noise(.55, { v: .35, f: 300, f2: 3200, q: .8 }); this.tone(220, .5, { type: "sine", v: .08, to: 660 }); },
+  swoosh() { if (!this.ok("swoosh", 300)) return; this.noise(.7, { v: .3, f: 2600, f2: 300, q: .7 }); },
+  pop() { if (!this.ok("pop", 70)) return; const f = 520 + Math.random() * 260; this.tone(f, .14, { v: .25, to: f * 2.2, a: .002 }); this.tone(f * 3, .06, { type: "triangle", v: .06, at: .03 }); },
+  blip(i = 0) { if (!this.ok("blip", 60)) return; this.tone(660 * Math.pow(1.06, i % 12), .09, { type: "triangle", v: .13 }); },
+  sting() { if (!this.ok("sting", 500)) return;   // a new question
+    this.whoosh(); [392, 523.3, 659.3, 784].forEach((f, i) => this.tone(f, .35, { type: "triangle", v: .17, at: .12 + i * .07 }));
+    this.tone(98, .6, { type: "sine", v: .35, at: .1, to: 60 }); },
+  tick(hi) { if (!this.ok("tick", 150)) return; this.tone(hi ? 1500 : 1100, .06, { type: "square", v: .09, lp: 3000 }); this.noise(.04, { v: .1, f: 4000, q: 3 }); },
+  timeUp() { if (!this.ok("timeup", 1000)) return; this.tone(180, .7, { type: "sawtooth", v: .22, lp: 900 }); this.tone(120, .75, { type: "square", v: .12, lp: 600 }); },
+  correct() { if (!this.ok("correct", 800)) return;
+    [523.3, 659.3, 784, 1046.5].forEach((f, i) => { this.tone(f, .5, { type: "triangle", v: .2, at: i * .09 }); this.tone(f * 2, .3, { v: .05, at: i * .09 + .02 }); });
+    this.chord([1046.5, 1318.5, 1568], 1.2, { v: .07, at: .4 }); },
+  drumroll(d = 1.6) { if (!this.ok("roll", 500)) return; for (let t = 0; t < d; t += .045) this.noise(.06, { v: .08 + .22 * t / d, at: t, f: 900, q: 1.2 }); },
+  reelTick(k) { if (!this.ok("rtick", 30)) return; this.tone(900 + 700 * (1 - k), .04, { type: "triangle", v: .14 }); this.noise(.025, { v: .1, f: 5000, q: 4 }); },
+  wheelTick(k) { if (!this.ok("wtick", 25)) return; this.tone(2200 - 900 * k, .03, { type: "square", v: .07, lp: 4000 }); this.noise(.03, { v: .14, f: 2500, q: 5 }); },
+  spinStart() { if (!this.ok("spin", 800)) return; this.noise(1.2, { v: .25, f: 200, f2: 2400, q: .6 }); this.tone(110, 1.2, { type: "sawtooth", v: .1, to: 440, lp: 1200 }); },
+  fanfare() { if (!this.ok("fanfare", 1500)) return;
+    const N = [[392, 0, .16], [392, .16, .16], [392, .32, .16], [523.3, .5, .9]];   // ta-ta-ta-taaa
+    N.forEach(([f, at, d]) => { this.chord([f, f * 1.26, f * 1.5], d + .15, { type: "sawtooth", v: .07, at, lp: 2600, a: .02 }); this.tone(f / 2, d + .2, { type: "triangle", v: .2, at }); });
+    this.chord([523.3, 659.3, 784, 1046.5], 1.8, { type: "sawtooth", v: .05, at: 1.4, lp: 3000, a: .05 });
+    this.tone(65.4, 1.2, { v: .4, at: .5, to: 50 });
+    for (let i = 0; i < 14; i++) this.tone(1800 + Math.random() * 2400, .25, { v: .05, at: 1 + i * .09 });   // sparkle
+    this.applause(1.1); },
+  applause(at = 0, d = 3.2) { for (let i = 0; i < 260; i++) { const t = at + Math.random() * d * (Math.random() < .7 ? .7 : 1); this.noise(.035, { v: .05 + Math.random() * .08, at: t, f: 1500 + Math.random() * 2500, q: 1.5 }); } },
+  rankUp() { if (!this.ok("rankup", 400)) return; [659.3, 784, 987.8, 1318.5].forEach((f, i) => this.tone(f, .22, { type: "triangle", v: .12, at: i * .06 })); },
+  podium() { if (!this.ok("podium", 2000)) return; this.drumroll(1.1); [.2, .6, 1.1].forEach((at, i) => { this.tone(130 - i * 20, .5, { v: .45, at: at + .05, to: 50 }); this.noise(.3, { v: .3, at: at + .05, f: 400, type: "lowpass" }); }); setTimeout(() => { this.last.fanfare = 0; this.fanfare(); }, 1300); },
+  toggle() { this.on = !this.on; localStorage.setItem("quiz_sfx", this.on ? "1" : "0"); if (this.on) { this.init(); this.correct(); } }
+};
+// the browser lets a page make sound only after a click or key press on it
+["pointerdown", "keydown"].forEach(ev => addEventListener(ev, () => SFX.init(), true));
+
 /* ---- raffle ---- */
 const RH = 84, RROWS = 9;
 function vRaffle(st, mount) {
@@ -757,6 +851,7 @@ function reelLoop() {
     const k = Math.min(1, Math.max(0, (serverNow() - r.at) / RAFFLE_MS));
     pos = A.rfFrom + (A.rfTarget - A.rfFrom) * (1 - Math.pow(1 - k, 4));
     $("#rfv").classList.toggle("spinning", k < 1);
+    if (k < 1 && Math.floor(pos) !== A.rfTick) { if (A.rfTick == null) SFX.spinStart(); A.rfTick = Math.floor(pos); SFX.reelTick(k); }
     if (k >= 1 && !A.rfShown) showWinner(r);
   } else pos = A.rfIdle = performance.now() / 1100;
   const N = names.length, rows = reel.children, base = Math.floor(pos) - 4;
@@ -771,7 +866,8 @@ function reelLoop() {
   requestAnimationFrame(reelLoop);
 }
 function showWinner(r) {
-  A.rfShown = true; A.rfPast = null;
+  A.rfShown = true; A.rfPast = null; A.rfTick = null;
+  SFX.fanfare();
   const v = $("#rfv"); if (!v) return;
   const d = document.createElement("div");
   d.className = "rf-win";
@@ -847,6 +943,7 @@ function vFinal(st, mount) {
       </div>
       <canvas class="fx" id="fx" width="1920" height="1080"></canvas></div>`;
     drawWheel($("#wheel"), pool);
+    { const tot = pool.reduce((t, x) => t + x[2], 0) || 1; let acc = 0; A.whEdges = pool.map(x => (acc += x[2]) / tot * 360); }
     A.whRot = keepRot;
     if (d && d.winnerId) { A.whFrom = keepRot; A.whTarget = wheelTarget(pool, d, keepRot); }
     if (!A.whLoop) { A.whLoop = true; A.whT = performance.now(); requestAnimationFrame(wheelLoop); }
@@ -863,6 +960,12 @@ function wheelLoop(now) {
     const k = Math.min(1, Math.max(0, (serverNow() - d.at) / RAFFLE_MS));
     A.whRot = A.whFrom + (A.whTarget - A.whFrom) * (1 - Math.pow(1 - k, 4));
     $("#whv").classList.toggle("spinning", k < 1);
+    if (k < 1) {
+      const at = ((-A.whRot % 360) + 360) % 360, edges = A.whEdges || [];
+      let i = 0; while (i < edges.length && edges[i] <= at) i++;
+      const lap = Math.floor(-A.whRot / 360) * 1000 + i;
+      if (lap !== A.whTick) { if (A.whTick == null) SFX.spinStart(); A.whTick = lap; SFX.wheelTick(k); }
+    }
     if (k >= 1 && !A.whShown) showFinalWinner(d);
   } else { A.whRot = (A.whRot || 0) + (now - (A.whT || now)) * .006; }
   A.whT = now;
@@ -870,7 +973,8 @@ function wheelLoop(now) {
   requestAnimationFrame(wheelLoop);
 }
 function showFinalWinner(d) {
-  A.whShown = true; A.whPast = null;
+  A.whShown = true; A.whPast = null; A.whTick = null;
+  SFX.fanfare();
   const v = $("#whv"); if (!v) return;
   const el = document.createElement("div");
   el.className = "rf-win";
@@ -972,6 +1076,8 @@ function vLobby(st, mount) {
     if (list.join("|") !== A.namesKey) {
       A.namesKey = list.join("|");
       box.innerHTML = list.map(n => `<span style="${A.names.has(n) ? "animation:none" : ""}">${esc(n)}</span>`).join("");
+      const fresh = list.filter(n => !A.names.has(n)).length;
+      if (!mount && fresh) for (let i = 0; i < Math.min(fresh, 5); i++) setTimeout(() => { SFX.last.pop = 0; SFX.pop(); }, i * 110);
       list.forEach(n => A.names.add(n));
     }
   }
@@ -1008,6 +1114,7 @@ function vQuestion(st, mount) {
   const qv = $("#qv");
   qv.classList.toggle("reveal", reveal);
   $("#ring").classList.toggle("hidden", reveal);
+  if (!reveal && !mount && q.answered > (+$("#ans").textContent || 0)) SFX.blip(q.answered);
   $("#ans").textContent = q.answered; $("#tot").textContent = st.players;
   if (!reveal) A.timerEnd = Date.now() + q.remaining * 1000, A.qDur = q.duration;
   const total = Math.max(1, q.answered);
@@ -1026,6 +1133,14 @@ function vQuestion(st, mount) {
 }
 
 function aTick() {
+  if (A.st?.status === "open") {
+    const sec = Math.ceil(Math.max(0, (A.timerEnd - Date.now()) / 1000));
+    if (sec !== A.lastSec) {
+      if (A.lastSec != null && sec <= 5 && sec > 0) SFX.tick(sec <= 3);
+      if (A.lastSec > 0 && sec === 0) SFX.timeUp();
+      A.lastSec = sec;
+    }
+  } else A.lastSec = null;
   const rn = $("#rn"); if (!rn || A.st?.status !== "open") return;
   const left = Math.max(0, (A.timerEnd - Date.now()) / 1000);
   rn.textContent = Math.ceil(left);
@@ -1051,7 +1166,9 @@ function vBoard(st) {
         <div class="gain">${gain ? "+" + gain : ""}</div>
         <div class="dl ${d > 0 ? "up" : d < 0 ? "down" : "same"}" dir="ltr" style="opacity:0">${d > 0 ? "▲ " + d : d < 0 ? "▼ " + (-d) : "●"}</div>
         <div class="sc">${r.prevScore}</div></div>`; }).join("")}</div></div>`;
+  A.bdUp = false;
   setTimeout(() => {
+    SFX.swoosh();
     show.forEach(r => {
       const el = $(`.brow[data-id="${r.id}"]`); if (!el) return;
       const out = r.rank > N;
@@ -1061,6 +1178,7 @@ function vBoard(st) {
       $(".bar i", el).style.width = (r.score / max * 100) + "%";
       if (r.score !== r.prevScore) { $(".gain", el).classList.add("show"); countUp($(".sc", el), r.prevScore, r.score, 1300); }
       if (r.prevRank !== r.rank && !out) el.classList.add("flash");
+      if (r.prevRank > r.rank && !out && !A.bdUp) { A.bdUp = true; setTimeout(() => SFX.rankUp(), 700); }
       $(".dl", el).style.opacity = 1; $(".dl", el).style.transition = "opacity .5s 1.2s";
     });
   }, 900);
@@ -1156,6 +1274,7 @@ function renderCtrl(st) {
     <button class="main" id="nx" ${nxOff ? "disabled" : ""}>${nextLabel(st)}<kbd>Space</kbd></button>
     <button id="tb">${A.table ? "بستن جدول" : "جدول نتایج"}<kbd>T</kbd></button>
     <button id="ab">بایگانی<kbd>B</kbd></button>
+    <button id="snd" title="افکت‌های صوتی">${SFX.on ? "🔊 صدا" : "🔇 بی‌صدا"}<kbd>M</kbd></button>
     <button id="fs">تمام‌صفحه<kbd>F</kbd></button>
     <div style="position:relative"><button id="mn">⋯</button>
       <div class="menu ${A.menu ? "" : "hidden"}"><button class="danger" id="rg">صفر کردن پاسخ‌ها (شرکت‌کننده‌ها می‌مانند)</button>
@@ -1165,6 +1284,8 @@ function renderCtrl(st) {
   $("#bk").onclick = () => act("back");
   $("#tb").onclick = () => { A.table = !A.table; renderTable(A.st); renderCtrl(A.st); };
   $("#fs").onclick = toggleFs;
+  $("#snd").onclick = () => { SFX.toggle(); renderCtrl(A.st); };
+  c.onpointerdown = e => { if (e.target.closest("button") && e.target.id !== "snd") { SFX.init(); SFX.click(); } };
   $("#ab").onclick = () => A.arch ? (A.arch = null, renderArchive()) : openArchive();
   $("#mn").onclick = () => { A.menu = !A.menu; renderCtrl(A.st); };
   $("#rg").onclick = () => confirm("همه پاسخ‌ها و امتیازها صفر شود؟ شرکت‌کننده‌ها می‌مانند. این مسابقه در بایگانی می‌ماند.") && (A.menu = false, act("reset_game"));
@@ -1182,7 +1303,18 @@ async function act(action, extra) {
   busy = false; adminPoll();
 }
 
+function stageSound(st, prev) {
+  if (!prev) return;   // first load of the page: no sound
+  if (st.status === prev.status && st.q === prev.q) return;
+  const s = st.status;
+  if (s === "open") SFX.sting();
+  else if (s === "reveal") SFX.correct();
+  else if (s === "board") SFX.drumroll(.8);
+  else if (s === "end") SFX.podium();
+  else SFX.whoosh();
+}
 function renderAdmin(st) {
+  stageSound(st, A.st);
   A.st = st;
   stageEl();
   const vk = st.status + ":" + st.q;
@@ -1244,11 +1376,12 @@ if (location.hash === "#admin") {
   addEventListener("keydown", e => {
     if (!A.st || A.notice || e.target.tagName === "INPUT") return;
     if (A.arch) { if (e.key === "Escape" || e.key.toLowerCase() === "b") { A.arch = null; renderArchive(); } return; }   // the archive is open: no game keys
-    if (e.key.toLowerCase() === "b") return openArchive();
+    if (e.key.toLowerCase() === "b") { SFX.whoosh(); return openArchive(); }
     if (e.key === " " || e.key === "ArrowLeft" || e.key === "PageDown") { e.preventDefault(); act("next"); }
     else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); act("back"); }
     else if (e.key.toLowerCase() === "t") { A.table = !A.table; renderTable(A.st); renderCtrl(A.st); }
     else if (e.key.toLowerCase() === "f") toggleFs();
+    else if (e.key.toLowerCase() === "m") { SFX.toggle(); renderCtrl(A.st); }
     wake();
   });
 } else {
