@@ -277,6 +277,60 @@ table.full td .s { display:block; font-size:11px; color:var(--muted); font-weigh
 .spinner::after { content:""; position:absolute; inset:-10px; border-radius:50%; border:4px solid transparent; border-top-color:var(--gold); animation:spin .7s linear infinite reverse; }
 .won { animation:winIn .9s cubic-bezier(.2,1.6,.4,1) both; }
 .won .trophy { font-size:64px; line-height:1; margin:6px 0; }
+.bonus { font-size:13px; color:var(--muted); margin-top:6px; }
+.chance { margin:10px 0 4px; }
+.chance .v { font-size:64px; font-weight:900; line-height:1.15; background:linear-gradient(180deg, var(--gold-2), var(--gold-3)); -webkit-background-clip:text; background-clip:text; color:transparent; direction:ltr; }
+.chance .meter { height:12px; background:var(--cream-2); border-radius:8px; overflow:hidden; margin:8px 0 4px; }
+.chance .meter i { display:block; height:100%; background:linear-gradient(90deg, var(--gold), var(--gold-2)); border-radius:8px; animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes grow { from { width:0 } }
+
+/* ---- final weighted raffle: wheel of fortune ---- */
+.wh-wrap { position:absolute; left:170px; top:190px; width:840px; height:840px; }
+.wh-wrap canvas { position:absolute; inset:20px; width:800px; height:800px; border-radius:50%; will-change:transform;
+  box-shadow:0 0 0 10px var(--gold), 0 0 0 18px rgba(243,210,122,.25), 0 30px 90px rgba(0,0,0,.55); }
+.wh-hub { position:absolute; left:50%; top:50%; width:170px; height:170px; margin:-85px; border-radius:50%; background:radial-gradient(circle, var(--cream), var(--cream-2));
+  box-shadow:0 0 0 8px var(--gold), 0 10px 30px rgba(0,0,0,.45); display:grid; place-items:center; }
+.wh-hub img { width:118px; }
+.wh-ptr { position:absolute; left:50%; top:-14px; width:0; height:0; margin-left:-30px; border:30px solid transparent; border-top:62px solid var(--gold-2); border-bottom:0;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)); z-index:2; transform-origin:50% 0; }
+.spinning .wh-ptr { animation:ptr .14s ease-in-out infinite alternate; }
+@keyframes ptr { from { transform:rotate(-7deg) } to { transform:rotate(7deg) } }
+.wh-side { position:absolute; left:1090px; right:110px; top:190px; }
+.wh-side .p-title { font-size:66px; text-align:start; }
+.wh-side .p-sub { text-align:start; font-size:25px; }
+.wh-rule { margin-top:18px; color:#efe6cb; font-size:24px; line-height:1.7; background:rgba(6,25,19,.45); border:1px solid rgba(243,210,122,.3); border-radius:20px; padding:12px 20px; }
+.wh-rule b { color:var(--gold-2); }
+.wh-list { margin-top:20px; display:grid; gap:9px; }
+.wh-row { display:grid; grid-template-columns:22px 1fr 210px 92px; gap:14px; align-items:center; background:rgba(253,248,236,.93); color:var(--em-900); border-radius:16px; padding:9px 16px; font-size:24px; font-weight:800; animation:chipIn .5s cubic-bezier(.2,1.5,.4,1) both; }
+.wh-row .sw { width:22px; height:22px; border-radius:6px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.2); }
+.wh-row .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wh-row .bar { height:12px; background:var(--cream-2); border-radius:8px; overflow:hidden; }
+.wh-row .bar i { display:block; height:100%; background:linear-gradient(90deg, var(--gold-3), var(--gold)); border-radius:8px; }
+.wh-row .pc { text-align:end; direction:ltr; font-family:Inter; color:var(--em-700); }
+.wh-more { color:#efe6cb; font-size:21px; opacity:.85; margin-top:10px; }
+.wh-past { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+.wh-past span { background:rgba(243,210,122,.16); border:1px solid rgba(243,210,122,.5); color:var(--gold-2); padding:6px 16px; border-radius:999px; font-size:20px; font-weight:700; }
+.rf-card .odds { font-size:26px; color:var(--muted); font-weight:700; margin-top:10px; }
+
+/* ---- archive (host) ---- */
+.arch-list { display:grid; gap:10px; padding:18px 22px; }
+.arch-item { display:flex; align-items:center; gap:16px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
+.arch-item .t { flex:1; }
+.arch-item .t b { font-size:19px; color:var(--em-800); display:block; }
+.arch-item .t span { font-size:14px; color:var(--muted); }
+.abtn { border:0; border-radius:12px; padding:9px 16px; font-weight:800; cursor:pointer; background:var(--em-800); color:#fff; font-size:15px; }
+.abtn.ghost { background:var(--cream-2); color:var(--em-800); }
+.abtn.red { background:var(--bad-bg); color:var(--bad); }
+.qnav { display:flex; gap:6px; flex-wrap:wrap; padding:12px 22px; border-bottom:1px solid var(--line); align-items:center; }
+.qnav button { border:1px solid var(--line-2); background:#fff; border-radius:10px; padding:6px 11px; font-weight:800; cursor:pointer; color:var(--em-800); font-size:14px; min-width:40px; }
+.qnav button.on { background:var(--em-800); color:#fff; border-color:var(--em-800); }
+.aq { padding:14px 22px 6px; }
+.aq .qt { font-size:21px; font-weight:800; color:var(--em-900); }
+.aq .op { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.aq .op span { background:var(--cream-2); border-radius:10px; padding:6px 12px; font-size:15px; }
+.aq .op span.ok { background:var(--ok-bg); color:var(--ok); font-weight:800; box-shadow:inset 0 0 0 1.5px var(--ok); }
+table.full td.ch { text-align:start; }
+table.full.plain tr td { background:transparent !important; }
 </style>
 </head>
 <body>
@@ -324,13 +378,25 @@ const T = {
 const RT = {
   fa: { raffle:"قرعه‌کشی", raffleWait:"قرعه‌کشی به‌زودی شروع می‌شود. همه ثبت‌نام‌شدگان در قرعه‌کشی شرکت دارند.",
     drawing:"در حال قرعه‌کشی…", winnerIs:"برنده قرعه‌کشی", youWon:"تبریک! شما برنده قرعه‌کشی شدید",
-    youWonSub:"لطفاً جایزه خود را از مجری دریافت کنید.", nextTime:"شاید دفعه بعد! مسابقه به‌زودی شروع می‌شود." },
+    youWonSub:"لطفاً جایزه خود را از مجری دریافت کنید.", nextTime:"شاید دفعه بعد! مسابقه به‌زودی شروع می‌شود.",
+    forRight:"پاسخ درست", forSpeed:"امتیاز سرعت",
+    final:"قرعه‌کشی پایانی", finalWait:"قرعه‌کشی ویژه میان شرکت‌کنندگان مسابقه. هرچه امتیاز بیشتری گرفته باشید، شانس بیشتری دارید.",
+    yourChance:"شانس شما", tickets:"سهم", finalHow:"هر نفر ۱۰ سهم دارد و به ازای هر امتیاز، یک سهم بیشتر.",
+    finalOut:"این قرعه‌کشی میان کسانی است که به سؤال‌های مسابقه پاسخ داده‌اند.", finalWinnerIs:"برنده قرعه‌کشی پایانی" },
   ar: { raffle:"القرعة", raffleWait:"ستبدأ القرعة قريبا. جميع المسجّلين مشاركون فيها.",
     drawing:"جارٍ إجراء القرعة…", winnerIs:"الفائز بالقرعة", youWon:"مبروك! لقد فزت بالقرعة",
-    youWonSub:"يرجى استلام جائزتك من مقدّم الحفل.", nextTime:"ربما في المرة القادمة! ستبدأ المسابقة قريبا." },
+    youWonSub:"يرجى استلام جائزتك من مقدّم الحفل.", nextTime:"ربما في المرة القادمة! ستبدأ المسابقة قريبا.",
+    forRight:"إجابة صحيحة", forSpeed:"نقاط السرعة",
+    final:"القرعة الختامية", finalWait:"قرعة خاصة بين المشاركين في المسابقة. كلما زادت نقاطك زادت فرصتك في الفوز.",
+    yourChance:"فرصتك", tickets:"سهم", finalHow:"لكل مشارك 10 أسهم، وسهم إضافي عن كل نقطة.",
+    finalOut:"هذه القرعة بين من أجابوا عن أسئلة المسابقة.", finalWinnerIs:"الفائز بالقرعة الختامية" },
   ro: { raffle:"Tombola", raffleWait:"Tombola începe în curând. Toți cei înregistrați participă.",
     drawing:"Se face tragerea la sorți…", winnerIs:"Câștigătorul tombolei", youWon:"Felicitări! Ați câștigat la tombolă",
-    youWonSub:"Vă rugăm să vă ridicați premiul de la prezentator.", nextTime:"Poate data viitoare! Concursul începe în curând." }
+    youWonSub:"Vă rugăm să vă ridicați premiul de la prezentator.", nextTime:"Poate data viitoare! Concursul începe în curând.",
+    forRight:"răspuns corect", forSpeed:"bonus de viteză",
+    final:"Tombola finală", finalWait:"Tombolă specială între participanții la concurs. Cu cât aveți mai multe puncte, cu atât șansa este mai mare.",
+    yourChance:"Șansa dvs.", tickets:"bilete", finalHow:"Fiecare are 10 bilete, plus câte un bilet pentru fiecare punct.",
+    finalOut:"Această tombolă este între cei care au răspuns la întrebările concursului.", finalWinnerIs:"Câștigătorul tombolei finale" }
 };
 for (const l in RT) Object.assign(T[l], RT[l]);
 // server clock: off = server time minus this device's time (smoothed, so one slow answer does not jump it)
@@ -445,12 +511,36 @@ function bindLogout() {
 function renderPlayer(st) {
   const t = T[lang], q = st.question, m = st.me;
   if (q && st.status === "open") { timerEnd = Date.now() + q.remaining * 1000; qDur = q.duration; }
-  const r = st.raffle, spin = rfSpinning(r);
-  const key = JSON.stringify([st.status, q && q.index, q && q.mine, q && q.answer, m.score, m.rank, m.players, lang,
-    st.status === "raffle" ? [r && r.at, spin] : 0]);
+  const r = st.status === "final" ? (st.final && st.final.draw) : st.raffle, spin = rfSpinning(r);
+  const fp = st.status === "final" && st.final ? (st.final.pool.find(x => x[0] === ME.id) || null) : null;
+  const key = JSON.stringify([st.status, q && q.index, q && q.mine, q && q.answer, q && q.points, m.score, m.rank, m.players, lang,
+    ["raffle", "final"].includes(st.status) ? [r && r.at, spin, fp, st.final && st.final.total] : 0]);
   if (key === pKey) return;
   const prev = pKey; pKey = key;
   setDoc(lang);
+
+  if (st.status === "final") {
+    const f = st.final || { pool: [], total: 0 };
+    const pc = fp && f.total ? fp[1] / f.total * 100 : 0;
+    const odds = fp ? `<div class="chance"><div class="small muted">${t.yourChance}</div><div class="v">${pc < 10 ? pc.toFixed(1) : Math.round(pc)}%</div>
+      <div class="meter"><i style="width:${Math.min(100, Math.max(2, pc * 4))}%"></i></div>
+      <div class="small muted"><bdi>${fp[1]}</bdi> ${t.tickets} ${t.of} <bdi>${f.total}</bdi></div></div>` : "";
+    let body;
+    if (!r || !r.winnerId) body = `<h2>${t.final}</h2><p class="muted">${t.finalWait}</p>${fp ? odds + `<p class="small muted">${t.finalHow}</p>` : `<p class="muted">${t.finalOut}</p>`}`;
+    else if (spin) body = `<h2>${t.final}</h2><div class="spinner"><img src="/assets/emblem.png" alt=""></div><p style="font-weight:800">${t.drawing}</p>${odds}`;
+    else if (r.winnerId === ME.id) body = `<div class="won"><div class="trophy">🏆</div><h2>${t.youWon}</h2><p class="muted">${t.youWonSub}</p></div>`;
+    else body = `<div class="small muted">${t.finalWinnerIs}</div><h2 style="color:var(--gold-3);font-size:26px">${esc(r.winnerName)}</h2><p class="muted">${t.thanks}</p>`;
+    phone(`${head(m.name)}<div class="card" style="text-align:center">${body}</div><div class="spacer"></div>${logoutLink()}`, true);
+    bindLogout();
+    if (spin) setTimeout(() => lastG && renderPlayer(playerView(lastG)), r.at + RAFFLE_MS - serverNow() + 50);
+    else if (r && r.winnerId === ME.id) {
+      const cv = document.createElement("canvas");
+      cv.width = 1920; cv.height = 1080;
+      cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20";
+      $(".phone").appendChild(cv); confetti(cv);
+    }
+    return;
+  }
 
   if (st.status === "raffle") {
     let body;
@@ -511,7 +601,8 @@ function renderPlayer(st) {
   let foot = "";
   if (reveal) {
     const msg = q.mine == null ? t.noans : q.points ? t.right : t.wrong;
-    foot = `<div class="result"><div class="badge ${q.points ? "ok" : "no"}">+${q.points} ${t.pts}</div>
+    const bonus = q.points > 10 ? `<div class="bonus"><bdi>10</bdi> ${t.forRight} + <bdi>${q.points - 10}</bdi> ${t.forSpeed}</div>` : "";
+    foot = `<div class="result"><div class="badge ${q.points ? "ok" : "no"}">+${q.points} ${t.pts}</div>${bonus}
       <p style="font-weight:800;margin-top:10px">${msg}</p></div>
       <div class="stats"><div class="stat"><div class="v">${m.score}</div><div class="l">${t.score}</div></div>
       <div class="stat"><div class="v">${m.rank}</div><div class="l">${t.rank} (${t.of} ${m.players})</div></div></div>`;
@@ -554,7 +645,7 @@ function tick() {
 // Turns the shared state (the same for every phone) into this phone's view.
 function playerView(g) {
   const rows = g.board || [], mine = rows.find(r => r[0] === ME.id);
-  const st = { status: g.status, total: g.total, raffle: g.raffle,
+  const st = { status: g.status, total: g.total, raffle: g.raffle, final: g.final,
     me: { name: ME.name, lang, score: mine ? mine[2] : 0, rank: mine ? mine[1] : Math.max(1, g.players), players: Math.max(g.players, rows.length),
       prevRank: mine ? mine[3] : undefined } };
   if (g.question) {
@@ -563,7 +654,8 @@ function playerView(g) {
       stage: (q.stage || {})[lang] || (q.stage || {}).fa || "", duration: q.duration, openedAt: q.openedAt,
       remaining: g.status === "open" ? Math.max(0, q.duration - (serverNow() - q.openedAt) / 1000) : 0,
       mine: a == null ? null : a };
-    if (g.status !== "open") { st.question.answer = q.answer; st.question.points = a != null && a === q.answer ? 10 : 0; }
+    // this question's points (10 + seconds left) come from the board: score now minus score before it
+    if (g.status !== "open") { st.question.answer = q.answer; st.question.points = mine ? Math.max(0, mine[2] - mine[4]) : a != null && a === q.answer ? 10 : 0; }
   }
   return st;
 }
@@ -591,7 +683,7 @@ const STATUS = { lobby: "ثبت‌نام", raffle: "قرعه‌کشی", open: "�
 
 function stageEl() {
   if (!$("#stage")) {
-    app.innerHTML = `<div id="stage" class="hero"></div><div id="ovl"></div><div id="ctrl"></div>`;
+    app.innerHTML = `<div id="stage" class="hero"></div><div id="ovl"></div><div id="arch"></div><div id="ctrl"></div>`;
     fit(); window.addEventListener("resize", fit);
   }
   return $("#stage");
@@ -689,6 +781,170 @@ function showWinner(r) {
   v.insertBefore(d, $("#fx"));
   confetti($("#fx"));
   if (A.st) renderAdmin(A.st);
+}
+
+/* ---- final raffle: a wheel whose slices are as big as each person's tickets ---- */
+const WCOL = ["#0f4231", "#ddb04b", "#1b6b4f", "#fdf8ec", "#a3263a", "#f3d27a", "#145640", "#b8892a"];
+const WINK = { "#ddb04b": "#3a2a06", "#fdf8ec": "#0b3326", "#f3d27a": "#3a2a06", "#b8892a": "#fff" };
+const wheelCol = (i, n) => { let c = i % WCOL.length; if (n > 1 && i === n - 1 && c === 0) c = 2; return WCOL[c]; };
+const pct = (w, t) => { const v = t ? w / t * 100 : 0; return (v < 10 ? v.toFixed(1) : Math.round(v)) + "%"; };
+function drawWheel(cv, pool) {
+  const S = cv.width, c = cv.getContext("2d"), R = S / 2, tot = pool.reduce((t, x) => t + x[2], 0) || 1;
+  c.clearRect(0, 0, S, S);
+  let a = -Math.PI / 2;
+  const slices = [];
+  pool.forEach((x, i) => {
+    const span = x[2] / tot * Math.PI * 2, col = wheelCol(i, pool.length);
+    c.beginPath(); c.moveTo(R, R); c.arc(R, R, R, a, a + span); c.closePath();
+    c.fillStyle = col; c.fill();
+    if (pool.length > 1) { c.strokeStyle = "rgba(6,35,26,.55)"; c.lineWidth = Math.min(3, span * R * .08 + .5); c.stroke(); }
+    slices.push({ a, span, col, x });
+    a += span;
+  });
+  // names along the radius, where the slice is wide enough to read
+  slices.forEach(({ a, span, col, x }) => {
+    const h = span * R * .78;
+    if (h < 15) return;
+    const fs = Math.min(40, h * .62);
+    c.save(); c.translate(R, R); c.rotate(a + span / 2);
+    c.fillStyle = WINK[col] || "#fdf8ec"; c.font = `800 ${fs}px Vazirmatn, Inter, sans-serif`; c.textAlign = "right"; c.textBaseline = "middle";
+    let t = x[1]; const maxW = R * .62;
+    while (t.length > 3 && c.measureText(t).width > maxW) t = t.slice(0, -1);
+    if (t !== x[1]) t = t.slice(0, -1) + "…";
+    c.fillText(t, R - 26, 0);
+    c.restore();
+  });
+}
+function wheelTarget(pool, d, from) {
+  // where the winner's slice must stop under the pointer (top); a fixed spot inside the slice for this draw
+  const tot = pool.reduce((t, x) => t + x[2], 0) || 1;
+  let start = 0;
+  for (const x of pool) { if (x[0] === d.winnerId) break; start += x[2]; }
+  const span = (pool.find(x => x[0] === d.winnerId) || [0, 0, 0])[2];
+  const k = .22 + .56 * ((d.at * 9301 + 49297) % 233280) / 233280;
+  const at = (start + span * k) / tot * 360;
+  return from + 360 * 7 + ((((-at - from) % 360) + 360) % 360);
+}
+function vFinal(st, mount) {
+  const s = $("#stage"), f = st.final || { pool: [], total: 0, winners: [] }, d = f.draw;
+  const pool = f.pool || [], pk = (d ? d.at : "idle") + ":" + pool.map(x => x[0] + "/" + x[2]).join();
+  if (mount || A.whKey !== pk || !$("#wheel")) {
+    const keepRot = A.whRot || 0;
+    A.whKey = pk; A.whShown = false; A.whPool = pool;
+    s.className = "quiet";
+    const top = pool.map((x, i) => ({ x, col: wheelCol(i, pool.length) })).sort((a, b) => b.x[2] - a.x[2]).slice(0, 7);
+    const maxW = Math.max(1, ...pool.map(x => x[2]));
+    s.innerHTML = `<div class="view enter" id="whv">${headBar()}
+      <div class="wh-wrap"><div class="wh-ptr"></div><canvas id="wheel" width="1600" height="1600"></canvas><div class="wh-hub"><img src="/assets/emblem.png" alt=""></div></div>
+      <div class="wh-side">
+        <h1 class="p-title">قرعه‌کشی پایانی</h1>
+        <div class="p-sub">القرعة الختامية<span class="dotsep">·</span><span class="ro-title">Tombola finală</span></div>
+        <div class="wh-rule">هر نفر <b>${f.base || 10}</b> سهم پایه دارد و به ازای <b>هر امتیاز</b>، یک سهم بیشتر. هرچه امتیاز بیشتر، سهم بزرگ‌تری از گردونه.</div>
+        <div class="wh-list">${top.map(({ x, col }, i) => `<div class="wh-row" style="animation-delay:${.2 + i * .07}s"><span class="sw" style="background:${col}"></span>
+          <span class="nm">${esc(x[1])}</span><span class="bar"><i style="width:${x[2] / maxW * 100}%"></i></span><span class="pc">${pct(x[2], f.total)}</span></div>`).join("")}</div>
+        <div class="wh-more"><b style="color:var(--gold-2);font-family:Inter">${pool.length}</b> نفر در قرعه‌کشی · <bdi>${f.total || 0}</bdi> سهم</div>
+        <div class="wh-past" id="whp"></div>
+      </div>
+      <canvas class="fx" id="fx" width="1920" height="1080"></canvas></div>`;
+    drawWheel($("#wheel"), pool);
+    A.whRot = keepRot;
+    if (d && d.winnerId) { A.whFrom = keepRot; A.whTarget = wheelTarget(pool, d, keepRot); }
+    if (!A.whLoop) { A.whLoop = true; A.whT = performance.now(); requestAnimationFrame(wheelLoop); }
+  }
+  const past = (f.winners || []).filter(w => !(d && w.id === d.winnerId && !A.whShown));
+  const k = past.map(w => w.id).join();
+  if (k !== A.whPast) { A.whPast = k; $("#whp").innerHTML = past.map(w => `<span>🏆 ${esc(w.name)}</span>`).join(""); }
+}
+function wheelLoop(now) {
+  const cv = $("#wheel");
+  if (!cv) { A.whLoop = false; return; }
+  const d = A.st && A.st.status === "final" && A.st.final ? A.st.final.draw : null;
+  if (d && d.winnerId && A.whTarget != null) {
+    const k = Math.min(1, Math.max(0, (serverNow() - d.at) / RAFFLE_MS));
+    A.whRot = A.whFrom + (A.whTarget - A.whFrom) * (1 - Math.pow(1 - k, 4));
+    $("#whv").classList.toggle("spinning", k < 1);
+    if (k >= 1 && !A.whShown) showFinalWinner(d);
+  } else { A.whRot = (A.whRot || 0) + (now - (A.whT || now)) * .006; }
+  A.whT = now;
+  cv.style.transform = `rotate(${A.whRot}deg)`;
+  requestAnimationFrame(wheelLoop);
+}
+function showFinalWinner(d) {
+  A.whShown = true; A.whPast = null;
+  const v = $("#whv"); if (!v) return;
+  const el = document.createElement("div");
+  el.className = "rf-win";
+  el.innerHTML = `<div class="rays"></div><div class="rf-card"><img src="/assets/emblem.png" alt="">
+    <div class="lab">برنده قرعه‌کشی پایانی<small>الفائز بالقرعة الختامية · <span class="ro-title">Câștigătorul tombolei finale</span></small></div>
+    <div class="nm">${esc(d.winnerName)}</div>
+    <div class="odds">شانس: <bdi dir="ltr">${pct(d.w, d.total)}</bdi> · <bdi>${d.w}</bdi> سهم از <bdi>${d.total}</bdi></div></div>`;
+  v.insertBefore(el, $("#fx"));
+  confetti($("#fx"));
+  if (A.st) renderAdmin(A.st);
+}
+
+/* ---- archive of every match ---- */
+const fmtAt = t => new Date(t).toLocaleString("fa-IR", { timeZone: "Europe/Bucharest", year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
+const ARS = { lobby: "ثبت‌نام", raffle: "قرعه‌کشی", open: "سؤال باز", reveal: "اعلام پاسخ", board: "رتبه‌بندی", end: "پایان مسابقه", final: "قرعه‌کشی پایانی" };
+const apts = (q, a) => a && a[0] === q.a ? 10 + Math.max(0, Math.ceil(q.d - a[1] / 1000 - 1e-6)) : 0;
+async function openArchive(id) {
+  A.arch = { open: true, list: null, rec: null, view: "all" };
+  renderArchive();
+  if (id) return showArch(id);
+  const r = await api("/api/admin/archive", {});
+  A.arch.list = r.list || []; renderArchive();
+}
+async function showArch(id) {
+  const r = await api("/api/admin/archive", { id });
+  if (!r.questions) return openArchive();   // (r.status is the match's own last stage here, not the HTTP code)
+  A.arch.rec = r; A.arch.view = "all"; renderArchive();
+}
+function renderArchive() {
+  const o = $("#arch"); if (!o) return;
+  const ar = A.arch;
+  if (!ar || !ar.open) { o.innerHTML = ""; return; }
+  let body = "";
+  if (!ar.rec) {
+    body = ar.list == null ? `<p class="muted" style="padding:22px">در حال بارگیری…</p>` : !ar.list.length ? `<p class="muted" style="padding:22px">هنوز مسابقه‌ای ذخیره نشده است. هر مسابقه از لحظه شروع سؤال اول ذخیره می‌شود.</p>` :
+      `<div class="arch-list">${ar.list.map(m => `<div class="arch-item"><div class="t"><b>مسابقه ${esc(fmtAt(m.at))}</b>
+        <span>${m.players} شرکت‌کننده · ${m.answers} پاسخ · آخرین مرحله: ${ARS[m.status] || m.status}${m.q >= 0 && ["open", "reveal", "board"].includes(m.status) ? " سؤال " + (m.q + 1) : ""} · ذخیره: ${esc(fmtAt(m.updated))}</span></div>
+        <button class="abtn" data-open="${m.id}">نمایش</button><button class="abtn red" data-del="${m.id}">حذف</button></div>`).join("")}</div>`;
+  } else {
+    const R = ar.rec, Q = R.questions, ids = Object.keys(R.players);
+    const nav = `<div class="qnav"><button class="abtn ghost" id="aback">→ همه مسابقه‌ها</button>
+      <button data-v="all" class="${ar.view === "all" ? "on" : ""}">جدول کل</button>${Q.map((q, i) => `<button data-v="${i}" class="${ar.view === i ? "on" : ""}">${i + 1}</button>`).join("")}</div>`;
+    if (ar.view === "all") {
+      const rows = ids.map(id => {
+        let sc = 0, ms = 0;
+        const cells = Q.map((q, i) => { const a = R.ans[i + ":" + id]; if (!a) return null; const p = apts(q, a); sc += p; ms += a[1]; return { a, p }; });
+        return { id, name: R.players[id][0], sc, ms, cells };
+      }).sort((a, b) => b.sc - a.sc || a.ms - b.ms);
+      body = nav + `<div class="scroll"><table class="full"><thead><tr><th>رتبه</th><th>نام</th>${Q.map((q, i) => `<th title="${esc(q.t)}">س${i + 1}</th>`).join("")}<th>امتیاز</th><th>زمان (ث)</th></tr></thead><tbody>
+        ${rows.map((r, k) => `<tr><td><b>${k + 1}</b></td><td class="nm">${esc(r.name)}</td>${r.cells.map(c => !c ? `<td>·</td>` :
+          `<td class="${c.p ? "c" : "w"}">${KEYS[c.a[0]]} · ${c.p}<span class="s">${(c.a[1] / 1000).toFixed(1)}s</span></td>`).join("")}
+          <td><b>${r.sc}</b></td><td>${(r.ms / 1000).toFixed(1)}</td></tr>`).join("")}</tbody></table></div>`;
+    } else {
+      const i = ar.view, q = Q[i], LN = { fa: "فارسی", ar: "العربية", ro: "Română" };
+      const got = ids.filter(id => R.ans[i + ":" + id]).map(id => ({ id, a: R.ans[i + ":" + id] })).sort((x, y) => x.a[1] - y.a[1]);
+      const miss = ids.filter(id => !R.ans[i + ":" + id]);
+      const cnt = q.o.map((_, j) => got.filter(g => g.a[0] === j).length);
+      body = nav + `<div class="aq"><div class="muted small">${esc(q.s)} · سؤال ${i + 1} از ${Q.length} · ${q.d} ثانیه</div><div class="qt">${esc(q.t)}</div>
+        <div class="op">${q.o.map((o, j) => `<span class="${j === q.a ? "ok" : ""}">${KEYS[j]}. ${esc(o)} · ${cnt[j]} نفر</span>`).join("")}</div></div>
+        <div class="scroll"><table class="full plain"><thead><tr><th>#</th><th>نام</th><th>زبان</th><th>گزینه انتخاب‌شده</th><th>درست؟</th><th>ثانیه پاسخ</th><th>ثانیه باقی‌مانده</th><th>امتیاز</th></tr></thead><tbody>
+        ${got.map((g, k) => { const ok = g.a[0] === q.a, p = apts(q, g.a), pl = R.players[g.id];
+          return `<tr><td>${k + 1}</td><td class="nm">${esc(pl[0])}</td><td class="muted">${LN[pl[1]] || ""}</td><td class="ch">${KEYS[g.a[0]]}. ${esc(q.o[g.a[0]])}</td>
+          <td class="${ok ? "c" : "w"}">${ok ? "✓" : "✗"}</td><td>${(g.a[1] / 1000).toFixed(1)}</td><td>${Math.max(0, q.d - g.a[1] / 1000).toFixed(1)}</td><td><b>${p}</b></td></tr>`; }).join("")}
+        ${miss.map(id => `<tr><td></td><td class="nm">${esc(R.players[id][0])}</td><td class="muted">${LN[R.players[id][1]] || ""}</td><td class="h" colspan="5">پاسخ نداد</td></tr>`).join("")}
+        </tbody></table></div>`;
+    }
+  }
+  const title = ar.rec ? `مسابقه ${esc(fmtAt(ar.rec.at))} <span class="muted" style="font-size:14px;font-weight:500">(${Object.keys(ar.rec.players).length} نفر${ar.rec.winners.length ? " · قرعه‌کشی: " + ar.rec.winners.map(esc).join("، ") : ""}${(ar.rec.finalWinners || []).length ? " · قرعه‌کشی پایانی: " + ar.rec.finalWinners.map(esc).join("، ") : ""})</span>` : "بایگانی مسابقه‌ها";
+  o.innerHTML = `<div class="overlay" style="z-index:45"><div class="tpanel"><header><h3>${title}</h3><button class="xbtn" id="aclose">بستن ✕</button></header>${body}</div></div>`;
+  $("#aclose").onclick = () => { A.arch = null; renderArchive(); renderCtrl(A.st); };
+  $$("[data-open]", o).forEach(b => b.onclick = () => showArch(b.dataset.open));
+  $$("[data-del]", o).forEach(b => b.onclick = async () => { if (!confirm("این مسابقه از بایگانی حذف شود؟ این کار برگشت‌پذیر نیست.")) return; await api("/api/admin/action", { action: "archive_delete", id: b.dataset.del }); openArchive(); });
+  $$("[data-v]", o).forEach(b => b.onclick = () => { A.arch.view = b.dataset.v === "all" ? "all" : +b.dataset.v; renderArchive(); });
+  const back = $("#aback"); if (back) back.onclick = () => openArchive();
 }
 
 /* ---- views ---- */
@@ -874,22 +1130,32 @@ function nextLabel(st) {
   if (s === "open") return "اعلام پاسخ";
   if (s === "reveal") return "نمایش رتبه‌بندی";
   if (s === "board") return st.q + 1 < st.total ? `سؤال ${st.q + 2}` : "برندگان نهایی";
+  if (s === "end") return "رفتن به قرعه‌کشی پایانی";
+  if (s === "final") {
+    const f = st.final || {};
+    if (rfSpinning(f.draw)) return "در حال قرعه‌کشی…";
+    if (!(f.pool || []).length) return "کسی برای قرعه‌کشی نمانده";
+    return f.draw ? "قرعه‌کشی پایانی دوباره" : "شروع قرعه‌کشی پایانی";
+  }
   return "پایان";
 }
 function renderCtrl(st) {
   const c = $("#ctrl");
-  const grp = st.status === "lobby" ? "reg" : st.status === "raffle" ? "raffle" : "quiz";
+  const grp = st.status === "lobby" ? "reg" : st.status === "raffle" ? "raffle" : st.status === "final" ? "final" : "quiz";
   const quizPart = grp === "quiz" && st.q >= 0 ? ` · سؤال ${st.q + 1}/${st.total}` : "";
-  const nxOff = st.status === "end" || (st.status === "raffle" && (rfSpinning(st.raffle) || !st.eligible));
+  const f = st.final || {};
+  const nxOff = (st.status === "raffle" && (rfSpinning(st.raffle) || !st.eligible)) || (st.status === "final" && (rfSpinning(f.draw) || !(f.pool || []).length));
   c.innerHTML = `<div class="ctrl" id="cbar">
     <div class="tabs">
       <button data-tab="reg" class="${grp === "reg" ? "on" : ""}">ثبت‌نام</button>
       <button data-tab="raffle" class="${grp === "raffle" ? "on" : ""}">قرعه‌کشی</button>
-      <button data-tab="quiz" class="${grp === "quiz" ? "on" : ""}">${st.resume ? "ادامه مسابقه" : "مسابقه"}</button></div>
+      <button data-tab="quiz" class="${grp === "quiz" ? "on" : ""}">${st.resume ? "ادامه مسابقه" : "مسابقه"}</button>
+      <button data-tab="final" class="${grp === "final" ? "on" : ""}">قرعه‌کشی پایانی</button></div>
     <span class="st">${st.players} نفر${quizPart}</span>
     <button id="bk">مرحله قبل<kbd>←</kbd></button>
     <button class="main" id="nx" ${nxOff ? "disabled" : ""}>${nextLabel(st)}<kbd>Space</kbd></button>
     <button id="tb">${A.table ? "بستن جدول" : "جدول نتایج"}<kbd>T</kbd></button>
+    <button id="ab">بایگانی<kbd>B</kbd></button>
     <button id="fs">تمام‌صفحه<kbd>F</kbd></button>
     <div style="position:relative"><button id="mn">⋯</button>
       <div class="menu ${A.menu ? "" : "hidden"}"><button class="danger" id="rg">صفر کردن پاسخ‌ها (شرکت‌کننده‌ها می‌مانند)</button>
@@ -899,9 +1165,10 @@ function renderCtrl(st) {
   $("#bk").onclick = () => act("back");
   $("#tb").onclick = () => { A.table = !A.table; renderTable(A.st); renderCtrl(A.st); };
   $("#fs").onclick = toggleFs;
+  $("#ab").onclick = () => A.arch ? (A.arch = null, renderArchive()) : openArchive();
   $("#mn").onclick = () => { A.menu = !A.menu; renderCtrl(A.st); };
-  $("#rg").onclick = () => confirm("همه پاسخ‌ها و امتیازها صفر شود؟ شرکت‌کننده‌ها می‌مانند.") && (A.menu = false, act("reset_game"));
-  $("#ra").onclick = () => confirm("همه شرکت‌کننده‌ها و پاسخ‌ها پاک شود؟") && (A.menu = false, act("reset_all"));
+  $("#rg").onclick = () => confirm("همه پاسخ‌ها و امتیازها صفر شود؟ شرکت‌کننده‌ها می‌مانند. این مسابقه در بایگانی می‌ماند.") && (A.menu = false, act("reset_game"));
+  $("#ra").onclick = () => confirm("همه شرکت‌کننده‌ها و پاسخ‌ها پاک شود؟ این مسابقه در بایگانی می‌ماند.") && (A.menu = false, act("reset_all"));
   wake();
 }
 function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
@@ -923,6 +1190,7 @@ function renderAdmin(st) {
   if (mount) A.viewKey = vk;
   if (st.status === "lobby") vLobby(st, mount);
   else if (st.status === "raffle") vRaffle(st, mount);
+  else if (st.status === "final") vFinal(st, mount);
   else if (st.status === "open" || st.status === "reveal") {
     // reveal keeps the same question view (so bars animate in place)
     const sameQ = A.qView === st.q && $("#qv");
@@ -931,7 +1199,9 @@ function renderAdmin(st) {
   } else if (st.status === "board") { if (mount) vBoard(st); }
   else if (st.status === "end") { if (mount) vEnd(st); }
   if (st.status !== "open" && st.status !== "reveal") A.qView = null;
-  const ck = JSON.stringify([st.status, st.q, st.players, A.table, A.menu, st.raffle && st.raffle.at, rfSpinning(st.raffle), !!st.resume, st.eligible]);
+  const fd = st.final && st.final.draw;
+  const ck = JSON.stringify([st.status, st.q, st.players, A.table, A.menu, st.raffle && st.raffle.at, rfSpinning(st.raffle), !!st.resume, st.eligible,
+    fd && fd.at, rfSpinning(fd), st.final && (st.final.pool || []).length]);
   if (ck !== A.ctrlKey) { A.ctrlKey = ck; renderCtrl(st); }
   if (A.table) renderTable(st);
 }
@@ -957,6 +1227,8 @@ if (location.hash === "#admin") {
   addEventListener("mousemove", wake);
   addEventListener("keydown", e => {
     if (!A.st || A.notice || e.target.tagName === "INPUT") return;
+    if (A.arch) { if (e.key === "Escape" || e.key.toLowerCase() === "b") { A.arch = null; renderArchive(); } return; }   // the archive is open: no game keys
+    if (e.key.toLowerCase() === "b") return openArchive();
     if (e.key === " " || e.key === "ArrowLeft" || e.key === "PageDown") { e.preventDefault(); act("next"); }
     else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); act("back"); }
     else if (e.key.toLowerCase() === "t") { A.table = !A.table; renderTable(A.st); renderCtrl(A.st); }
