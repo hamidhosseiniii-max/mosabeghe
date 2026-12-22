@@ -87,6 +87,9 @@ def play_game(bot, q):
         ms = int(random.gauss(q["target"] * 1000, 900 * (1.5 - bot["skill"])))
         time.sleep(max(.1, ms / 1000))
         report(t, call("/api/answer", {"q": q["index"], "choice": max(100, ms)}, bot["tok"]))
+    elif t == "guess":
+        time.sleep(3 + random.random() * min(dur - 6, 25) * bot["speed"])
+        report(t, call("/api/answer", {"q": q["index"], "choice": max(20, int(random.gauss(370, 130)))}, bot["tok"]))
 
 
 seen = set()
