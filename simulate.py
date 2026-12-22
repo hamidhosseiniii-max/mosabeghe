@@ -81,7 +81,7 @@ def play_game(bot, q):
     elif t == "reflex":
         # the bot does not work out the flight plan: it sends random taps when the hunt ends, so some are right
         until(start + q["duration"] * 1000 + 100)
-        taps = [[k, int(k * 390 + 900)] for k in random.sample(range(45), int(10 + 20 * bot["skill"]))]
+        taps = [[k, int(k * 800 + 1500)] for k in random.sample(range(36), int(10 + 20 * bot["skill"]))]
         report(t, call("/api/answer", {"q": q["index"], "choice": taps}, bot["tok"]))
     elif t == "timing":
         ms = int(random.gauss(q["target"] * 1000, 900 * (1.5 - bot["skill"])))
@@ -120,7 +120,4 @@ while True:
         for b in bots:
             threading.Thread(target=answer, args=(b, q["index"], len(q["options"]), q["duration"] - 2, key), daemon=True).start()
         print("answering question", q["index"] + 1)
-    if st.get("status") == "end":
-        print("game over")
-        break
     time.sleep(1)
