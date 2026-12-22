@@ -79,10 +79,10 @@ def play_game(bot, q):
         time.sleep(1 + random.random() * dur * bot["speed"] * .6)
         report(t, call("/api/answer", {"q": q["index"], "choice": seq}, bot["tok"]))
     elif t == "reflex":
-        # the bot does not compute the color list: it taps a random early slot, so it is sometimes right
-        k, react = random.randrange(3, 12), random.randint(200, 600)
-        until(start + k * q["step"] + min(react, q["step"] - 50))
-        report(t, call("/api/answer", {"q": q["index"], "choice": k, "react": react}, bot["tok"]))
+        # the bot does not work out the flight plan: it sends random taps when the hunt ends, so some are right
+        until(start + q["duration"] * 1000 + 100)
+        taps = [[k, int(k * 390 + 900)] for k in random.sample(range(45), int(10 + 20 * bot["skill"]))]
+        report(t, call("/api/answer", {"q": q["index"], "choice": taps}, bot["tok"]))
     elif t == "timing":
         ms = int(random.gauss(q["target"] * 1000, 900 * (1.5 - bot["skill"])))
         time.sleep(max(.1, ms / 1000))

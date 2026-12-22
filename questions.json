@@ -461,9 +461,7 @@
     "ar": "اصطياد اللون",
     "ro": "Vânătoarea de culori"
    },
-   "duration": 15,
-   "step": 750,
-   "target": "yellow",
+   "duration": 20,
    "colors": [
     "red",
     "blue",
@@ -473,10 +471,11 @@
     "orange"
    ],
    "text": {
-    "fa": "هر وقت رنگ زرد آمد، صفحه را لمس کنید",
-    "ar": "المسوا الشاشة عندما يظهر اللون الأصفر",
-    "ro": "Atingeți ecranul când apare culoarea galbenă"
-   }
+    "fa": "انارهای رنگ هدف را شکار کنید! رنگ هدف عوض می‌شود",
+    "ar": "اصطادوا الرمان بلون الهدف! لون الهدف يتغيّر",
+    "ro": "Vânați rodiile de culoarea țintă! Culoarea se schimbă"
+   },
+   "speed": 1
   },
   {
    "type": "reflex",
@@ -485,9 +484,7 @@
     "ar": "اصطياد اللون",
     "ro": "Vânătoarea de culori"
    },
-   "duration": 15,
-   "step": 620,
-   "target": "purple",
+   "duration": 20,
    "colors": [
     "red",
     "blue",
@@ -497,10 +494,11 @@
     "orange"
    ],
    "text": {
-    "fa": "هر وقت رنگ بنفش آمد، صفحه را لمس کنید",
-    "ar": "المسوا الشاشة عندما يظهر اللون البنفسجي",
-    "ro": "Atingeți ecranul când apare culoarea mov"
-   }
+    "fa": "انارهای رنگ هدف را شکار کنید! رنگ هدف عوض می‌شود",
+    "ar": "اصطادوا الرمان بلون الهدف! لون الهدف يتغيّر",
+    "ro": "Vânați rodiile de culoarea țintă! Culoarea se schimbă"
+   },
+   "speed": 1.3
   },
   {
    "stage": {
@@ -719,12 +717,11 @@
     "ar": "الإحساس بالوقت",
     "ro": "Simțul timpului"
    },
-   "duration": 25,
-   "target": 5,
+   "duration": 30,
    "text": {
-    "fa": "شروع را بزنید و درست بعد از ۵ ثانیه توقف را بزنید",
-    "ar": "اضغطوا ابدأ ثم توقّف بعد 5 ثوانٍ بالضبط",
-    "ro": "Apăsați Start, apoi Stop exact după 5 secunde"
+    "fa": "شروع را بزنید و درست سر این زمان توقف را بزنید",
+    "ar": "اضغطوا ابدأ ثم توقّف عند هذا الزمن بالضبط",
+    "ro": "Apăsați Start, apoi Stop exact la acest timp"
    }
   },
   {
@@ -734,12 +731,11 @@
     "ar": "الإحساس بالوقت",
     "ro": "Simțul timpului"
    },
-   "duration": 25,
-   "target": 10,
+   "duration": 30,
    "text": {
-    "fa": "شروع را بزنید و درست بعد از ۱۰ ثانیه توقف را بزنید",
-    "ar": "اضغطوا ابدأ ثم توقّف بعد 10 ثوانٍ بالضبط",
-    "ro": "Apăsați Start, apoi Stop exact după 10 secunde"
+    "fa": "شروع را بزنید و درست سر این زمان توقف را بزنید",
+    "ar": "اضغطوا ابدأ ثم توقّف عند هذا الزمن بالضبط",
+    "ro": "Apăsați Start, apoi Stop exact la acest timp"
    }
   },
   {
