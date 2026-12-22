@@ -7,12 +7,13 @@ let rs = (SEED + (isMainThread ? 0 : workerData.y0 * 7919)) >>> 0;
 const rnd = () => { rs = (rs + 0x6D2B79F5) >>> 0; let t = rs; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 /* ---- physics: each seed is a big and a small ball joined by a rod ---- */
-const a = Math.cbrt(N * 6.9 / 1.12), h = a * .6, R = (a * a + h * h) / (2 * h), CY = R - h;   // bowl: a cap of a sphere; rim at y=0, center at y=CY
+// a wide, shallow plate of one size for every count: nearly all seeds can be seen, and more seeds look like more
+const a = 15.5, h = a * .17, R = (a * a + h * h) / (2 * h), CY = R - h;   // bowl: a cap of a sphere; rim at y=0, center at y=CY
 let seeds = [], X = [];   // X: particles {x,y,z,px,py,pz,r}
 if (isMainThread) {
 for (let i = 0; i < N; i++) {
   const s = .92 + rnd() * .2, r1 = s * .88, r2 = s * (.42 + rnd() * .14), L = s * (1.05 + rnd() * .4);
-  const an = rnd() * 6.283, rr = Math.sqrt(rnd()) * a * .55, y = 2 + i * .045 + rnd();
+  const an = rnd() * 6.283, rr = Math.sqrt(rnd()) * a * Math.min(.9, .068 * Math.sqrt(N)), y = 1 + i * .02 + rnd();
   const d = [rnd() - .5, rnd() - .5, rnd() - .5], l = Math.hypot(...d) || 1;
   const p = { x: Math.cos(an) * rr, y, z: Math.sin(an) * rr, r: r1 }, q = { x: p.x + d[0] / l * L, y: p.y + d[1] / l * L, z: p.z + d[2] / l * L, r: r2 };
   p.id = q.id = i; X.push(p, q); seeds.push({ p, q, L, s });
@@ -43,7 +44,7 @@ for (let step = 0; step < 620; step++) {
     for (const s of seeds) { const { p, q, L } = s, dx = q.x - p.x, dy = q.y - p.y, dz = q.z - p.z, D = Math.hypot(dx, dy, dz) || 1e-6, m = (D - L) / D * .5; p.x += dx * m; p.y += dy * m; p.z += dz * m; q.x -= dx * m; q.y -= dy * m; q.z -= dz * m; }
     for (const p of X) {
       const dy = p.y - CY, D = Math.hypot(p.x, dy, p.z), lim = R - p.r - .05;
-      if (p.y < 0) { if (D > lim) { const k = lim / D; p.x *= k; p.z *= k; p.y = CY + dy * k; } }
+      if (p.y < 0) { if (D > lim) { const k = lim / D; p.x *= k; p.z *= k; p.y = CY + dy * k; p.px += (p.x - p.px) * .3; p.pz += (p.z - p.pz) * .3; } }
       else { const hr = Math.hypot(p.x, p.z), lm = Math.max(1, a - p.r - .05 - p.y * 1.1); if (hr > lm) { p.x *= lm / hr; p.z *= lm / hr; } }   // heaped inside the rim, nothing falls out
     }
   }
@@ -211,15 +212,18 @@ function shade(o, d) {
   const r = [0, 1, 2].map(k => d[k] - 2 * dot(d, n) * n[k]), F = (x.m === 1 ? .35 : .05) + .6 * Math.pow(1 - nv, 5), s = sky(r);
   return col.map((v, k) => v * (.42 * amb + .1 + .95 * nl * lit) * (1 - F * .5) + s[k] * F * (x.m === 1 ? v * 1.3 : 1) * (.3 + .7 * lit));
 }
-const EYE = [0, a * 2.35, a * 3.0], LOOK = [0, -a * .2, 0], fw = norm(sub(LOOK, EYE)), rt = norm(cross(fw, [0, 1, 0])), up = cross(rt, fw), FOV = .245;
+const EYE = [0, a * 3.05, a * 2.3], LOOK = [0, 0, a * .06], fw = norm(sub(LOOK, EYE)), rt = norm(cross(fw, [0, 1, 0])), up = cross(rt, fw), FOV = .262;
 const SPP = +(process.env.SPP || 9), aces = v => { v *= .62; v = v * (2.51 * v + .03) / (v * (2.43 * v + .59) + .14); return Math.pow(Math.min(1, Math.max(0, v)), 1 / 2.2); };
 if (isMainThread) {
-  const sab = new SharedArrayBuffer(W * H * 3), n = Math.max(1, Math.min(12, require("os").cpus().length - 2)); let left = n;
-  for (let y0 = 0; y0 < n; y0++) new Worker(__filename, { argv: process.argv.slice(2), workerData: { sab, seeds, y0, step: n } }).on("exit", () => { if (!--left) save(Buffer.from(sab)); });
+  const sab = new SharedArrayBuffer(W * H * 3), cnt = new SharedArrayBuffer(N * 4), n = Math.max(1, Math.min(12, require("os").cpus().length - 2)); let left = n;
+  for (let y0 = 0; y0 < n; y0++) new Worker(__filename, { argv: process.argv.slice(2), workerData: { sab, cnt, seeds, y0, step: n } }).on("exit", () => { if (--left) return; save(Buffer.from(sab));
+    // how many seeds show: a seed counts when about a tenth of it or more is in view
+    const px = [...new Int32Array(cnt)], full = px.slice().sort((x, y) => y - x)[Math.floor(N * .1)]; console.log(`${N} seeds, ${px.filter(v => v > full * .1).length} in view`); });
 } else {
-  const PX = new Uint8Array(workerData.sab);
+  const PX = new Uint8Array(workerData.sab), CNT = new Int32Array(workerData.cnt);
 for (let y = workerData.y0; y < H; y += workerData.step) for (let x = 0; x < W; x++) {
   let c = [0, 0, 0];
+  { const u = ((x + .5) / W * 2 - 1) * FOV * W / H, v = (1 - (y + .5) / H * 2) * FOV, q = trace(EYE, norm([0, 1, 2].map(k => fw[k] + rt[k] * u + up[k] * v)), 1e9); if (q && q.m === 0) Atomics.add(CNT, q.p.id, 1); }
   for (let s = 0; s < SPP; s++) {
     const u = ((x + (s % 3 + rnd()) / 3) / W * 2 - 1) * FOV * W / H, v = (1 - (y + (Math.floor(s / 3) + rnd()) / 3) / H * 2) * FOV;
     const q = shade(EYE, norm([0, 1, 2].map(k => fw[k] + rt[k] * u + up[k] * v))); for (let k = 0; k < 3; k++) c[k] += Math.min(3, q[k]);
