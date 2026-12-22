@@ -44,7 +44,7 @@ button, input { font-family:inherit; }
 .ph-head img { width:78px; height:78px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
 .ph-head h1 { margin:6px 0 0; font-size:20px; font-weight:800; line-height:1.5; text-shadow:0 2px 10px rgba(0,0,0,.4); }
 .ph-head .who { color:#e9dfc0; font-size:13px; margin-top:2px; opacity:.9; }
-.ph-head .tri { font-size:15px; font-weight:700; line-height:1.55; margin:0; }
+.ph-head .tri { text-wrap:balance; font-size:15px; font-weight:700; line-height:1.55; margin:0; }
 .ph-head .tri.ro-title { font-size:15.5px; font-weight:700; }
 .card { background:var(--cream); border-radius:var(--r); padding:20px 18px; margin-top:16px; box-shadow:0 18px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(221,176,75,.25); animation:rise .45s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes rise { from { opacity:0; transform:translateY(16px) scale(.985); } to { opacity:1; transform:none; } }
@@ -124,17 +124,22 @@ body.proj { background:#020d09; overflow:hidden; }
 .dotsep { opacity:.6; margin:0 14px; }
 
 /* lobby */
-.lobby { position:absolute; top:150px; left:400px; right:400px; display:flex; gap:56px; align-items:center; }
+.ltitle { position:absolute; top:112px; left:0; right:0; text-align:center; }
+.ltitle h1 { margin:0; font-size:49px; font-weight:900; line-height:1.6; white-space:nowrap; background:linear-gradient(180deg,#fff6d8 15%,#f3d27a 55%,#c9973a 95%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 10px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(243,210,122,.35)); }
+.lorg { display:flex; align-items:center; justify-content:center; gap:26px; margin-top:2px; color:#fdf8ec; font-size:36px; font-weight:800; text-shadow:0 3px 14px rgba(0,0,0,.6); }
+.lorg i { width:190px; height:3px; border-radius:3px; background:linear-gradient(90deg, transparent, #f3d27a); } .lorg i:first-child { background:linear-gradient(270deg, transparent, #f3d27a); }
+.ph-head .org { font-size:14px; font-weight:700; color:#fdf8ec; margin:2px 0 4px; }
+.lobby { position:absolute; top:268px; left:400px; right:400px; display:flex; gap:56px; align-items:center; }
 .lobby .txt { flex:1; }
 .lobby .txt .p-title { text-align:start; font-size:38px; line-height:1.5; white-space:nowrap; margin-bottom:6px; }
 .lobby .txt .p-sub { text-align:start; font-size:28px; line-height:1.7; }
-.qrbox { flex:none; width:330px; background:var(--cream); border-radius:28px; padding:22px; box-shadow:0 20px 50px rgba(0,0,0,.45), 0 0 0 3px rgba(243,210,122,.55); text-align:center; }
-.qrbox svg { width:286px; height:286px; display:block; }
+.qrbox { flex:none; width:300px; background:var(--cream); border-radius:28px; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,.45), 0 0 0 3px rgba(243,210,122,.55); text-align:center; }
+.qrbox svg { width:260px; height:260px; display:block; }
 .qrbox .url { direction:ltr; color:var(--em-800); font-weight:700; font-size:21px; margin-top:12px; font-family:"Inter", monospace; }
 .count { display:inline-flex; align-items:baseline; gap:14px; margin-top:22px; background:rgba(6,35,26,.55); border:1px solid rgba(243,210,122,.35); padding:10px 26px; border-radius:999px; }
 .count b { font-size:52px; color:var(--gold-2); font-weight:900; }
 .count span { font-size:26px; color:#efe6cb; }
-.names { position:absolute; top:590px; left:360px; right:360px; height:108px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-content:flex-start; overflow:hidden; }
+.names { position:absolute; top:634px; left:360px; right:360px; height:108px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-content:flex-start; overflow:hidden; }
 .names span { background:rgba(253,248,236,.92); color:var(--em-800); font-weight:700; padding:7px 18px; border-radius:999px; font-size:21px; animation:chipIn .5s cubic-bezier(.2,1.5,.4,1) both; }
 @keyframes chipIn { from { transform:scale(.4) translateY(10px); opacity:0 } to { transform:none; opacity:1 } }
 
@@ -448,7 +453,9 @@ table.full.plain tr td { background:transparent !important; }
 const EVENT = {
   fa: "جشن میلاد امام علی (ع) و شب یلدا",
   ar: "ميلاد الإمام علي (ع) وليلة يلدا",
-  ro: "Nașterea Imamului Ali (as) și Noaptea Yalda"
+  ro: "Nașterea Imamului Ali (as) și Noaptea Yalda",
+  long: "جشن میلاد امام علی (علیه‌السلام) و گرامی‌داشت شب یلدا",
+  org: "بنیاد امام علی (ع) بخارست"
 };
 const T = {
   fa: { dir:"rtl", first:"نام", last:"نام خانوادگی", father:"نام پدر", join:"ورود به مسابقه", change:"تغییر زبان",
@@ -635,7 +642,7 @@ function head(name) {
 function renderLang() {
   setDoc(null); pKey = "";
   phone(`<div class="ph-head"><img src="/assets/emblem.png" alt="">
-      <p class="tri" style="margin-top:8px">${EVENT.fa}</p>
+      <p class="tri" style="margin-top:8px">${EVENT.long}</p><p class="org">${EVENT.org}</p>
       <p class="tri" dir="rtl">${EVENT.ar}</p>
       <p class="tri ro-title" dir="ltr">${EVENT.ro}</p></div>
     <div class="card">
@@ -1474,6 +1481,7 @@ function vLobby(st, mount) {
     const url = joinUrl(st);
     const qr = qrcode(0, "M"); qr.addData(url); qr.make();
     s.innerHTML = `<div class="view enter">
+      <div class="ltitle"><h1>${EVENT.long}</h1><div class="lorg"><i></i><span>${EVENT.org}</span><i></i></div></div>
       <div class="lobby"><div class="txt">
         <h1 class="p-title">کد را اسکن کنید و نام خود را بنویسید</h1>
         <div class="p-sub">امسحوا الرمز واكتبوا أسماءكم<br><span class="ro-title">Scanați codul și scrieți-vă numele</span></div>
