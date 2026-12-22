@@ -52,29 +52,32 @@
  ],
  "questions": [
   {
+   "type": "timing",
    "stage": {
-    "fa": "آشنایی با یلدا",
-    "ar": "تعرّف على يلدا",
-    "ro": "Să cunoaștem Yalda"
+    "fa": "حس زمان",
+    "ar": "الإحساس بالوقت",
+    "ro": "Simțul timpului"
    },
+   "duration": 30,
    "text": {
-    "fa": "شب یلدا بلندترین شب سال است.",
-    "ar": "ليلة يلدا هي أطول ليلة في السنة.",
-    "ro": "Noaptea Yalda este cea mai lungă noapte a anului."
+    "fa": "شروع را بزنید و درست سر این زمان توقف را بزنید",
+    "ar": "اضغطوا ابدأ ثم توقّف عند هذا الزمن بالضبط",
+    "ro": "Apăsați Start, apoi Stop exact la acest timp"
+   }
+  },
+  {
+   "type": "timing",
+   "stage": {
+    "fa": "حس زمان",
+    "ar": "الإحساس بالوقت",
+    "ro": "Simțul timpului"
    },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 0
+   "duration": 30,
+   "text": {
+    "fa": "شروع را بزنید و درست سر این زمان توقف را بزنید",
+    "ar": "اضغطوا ابدأ ثم توقّف عند هذا الزمن بالضبط",
+    "ro": "Apăsați Start, apoi Stop exact la acest timp"
+   }
   },
   {
    "stage": {
@@ -82,144 +85,627 @@
     "ar": "تعرّف على يلدا",
     "ro": "Să cunoaștem Yalda"
    },
+   "desc": {
+    "fa": "یلدا، بلندترین شب سال، جشن کهن ایرانیان است. چهار سؤال کوتاه.",
+    "ar": "يلدا أطول ليلة في السنة، وهي عيد إيراني قديم يجتمع فيه الأهل حول الرمان والبطيخ وشعر حافظ. أربعة أسئلة قصيرة.",
+    "ro": "Yalda, cea mai lungă noapte a anului, este o veche sărbătoare iraniană: familia se adună în jurul rodiilor, al pepenelui roșu și al poeziei lui Hafez. Patru întrebări scurte."
+   },
+   "duration": 20,
    "text": {
-    "fa": "شب یلدا آغاز فصل بهار است.",
-    "ar": "ليلة يلدا هي بداية فصل الربيع.",
-    "ro": "Noaptea Yalda marchează începutul primăverii."
-   },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 1
-  },
-  {
-   "stage": {
-    "fa": "آشنایی با یلدا",
-    "ar": "تعرّف على يلدا",
-    "ro": "Să cunoaștem Yalda"
-   },
-   "text": {
-    "fa": "انار و هندوانه از خوراکی‌های سنتی شب یلداست.",
-    "ar": "الرمان والبطيخ من الأطعمة التقليدية في ليلة يلدا.",
-    "ro": "Rodia și pepenele roșu sunt mâncăruri tradiționale de Yalda."
-   },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "stage": {
-    "fa": "آشنایی با یلدا",
-    "ar": "تعرّف على يلدا",
-    "ro": "Să cunoaștem Yalda"
-   },
-   "text": {
-    "fa": "از فردای یلدا روزها کم‌کم بلندتر می‌شود، برای همین یلدا نماد پیروزی نور بر تاریکی است.",
-    "ar": "بعد يلدا تبدأ الأيام تطول شيئا فشيئا، ولذلك ترمز يلدا إلى انتصار النور على الظلام.",
-    "ro": "După Yalda zilele încep să crească, de aceea Yalda simbolizează victoria luminii asupra întunericului."
-   },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "stage": {
-    "fa": "آشنایی با یلدا",
-    "ar": "تعرّف على يلدا",
-    "ro": "Să cunoaștem Yalda"
-   },
-   "text": {
-    "fa": "در شب یلدا رسم است از دیوان کدام شاعر فال بگیرند؟",
-    "ar": "من ديوان أيّ شاعر يتفاءل الإيرانيون عادة في ليلة يلدا؟",
-    "ro": "Din volumul cărui poet se obișnuiește să se ghicească norocul în noaptea Yalda?"
-   },
-   "options": [
-    {
-     "fa": "سعدی",
-     "ar": "سعدي",
-     "ro": "Saadi"
-    },
-    {
-     "fa": "حافظ",
-     "ar": "حافظ",
-     "ro": "Hafez"
-    },
-    {
-     "fa": "فردوسی",
-     "ar": "الفردوسي",
-     "ro": "Ferdowsi"
-    },
-    {
-     "fa": "مولوی",
-     "ar": "جلال الدين الرومي",
-     "ro": "Rumi"
-    }
-   ],
-   "answer": 1
-  },
-  {
-   "stage": {
-    "fa": "آشنایی با یلدا",
-    "ar": "تعرّف على يلدا",
-    "ro": "Să cunoaștem Yalda"
-   },
-   "text": {
-    "fa": "واژه «یلدا» در اصل به چه معناست؟",
-    "ar": "ما هو المعنى الأصلي لكلمة «يلدا»؟",
-    "ro": "Ce înseamnă la origine cuvântul „Yalda”?"
+    "fa": "«یلدا» واژه‌ای سریانی است به معنای:",
+    "ar": "«يلدا» كلمة سريانية معناها:",
+    "ro": "„Yalda” este un cuvânt siriac care înseamnă:"
    },
    "options": [
     {
      "fa": "تاریکی",
      "ar": "الظلام",
-     "ro": "Întuneric"
+     "ro": "întuneric"
+    },
+    {
+     "fa": "تولد",
+     "ar": "الميلاد",
+     "ro": "naștere"
     },
     {
      "fa": "زمستان",
      "ar": "الشتاء",
-     "ro": "Iarnă"
+     "ro": "iarnă"
+    }
+   ],
+   "answer": 1,
+   "note": {
+    "fa": "امشب شب تولد است: تولد نور و میلاد امام علی (ع).",
+    "ar": "والليلة ليلة ميلاد: ميلاد النور وميلاد الإمام علي (ع).",
+    "ro": "În această noapte sărbătorim o naștere: nașterea luminii și a Imamului Ali (as)."
+   }
+  },
+  {
+   "stage": {
+    "fa": "آشنایی با یلدا",
+    "ar": "تعرّف على يلدا",
+    "ro": "Să cunoaștem Yalda"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "از فردای یلدا، روزها:",
+    "ar": "بعد ليلة يلدا، الأيام:",
+    "ro": "După noaptea Yalda, zilele:"
+   },
+   "options": [
+    {
+     "fa": "کوتاه‌تر می‌شوند",
+     "ar": "تقصر",
+     "ro": "se scurtează"
     },
     {
-     "fa": "میلاد و زایش",
-     "ar": "الميلاد والولادة",
-     "ro": "Naștere"
+     "fa": "تغییری نمی‌کنند",
+     "ar": "لا تتغير",
+     "ro": "rămân la fel"
+    },
+    {
+     "fa": "بلندتر می‌شوند",
+     "ar": "تطول",
+     "ro": "se lungesc"
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "stage": {
+    "fa": "آشنایی با یلدا",
+    "ar": "تعرّف على يلدا",
+    "ro": "Să cunoaștem Yalda"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "همین شب، در استرالیا:",
+    "ar": "في هذه الليلة نفسها، في أستراليا:",
+    "ro": "În aceeași noapte, în Australia este:"
+   },
+   "options": [
+    {
+     "fa": "بلندترین شب سال است",
+     "ar": "أطول ليلة في السنة",
+     "ro": "cea mai lungă noapte a anului"
+    },
+    {
+     "fa": "کوتاه‌ترین شب سال است",
+     "ar": "أقصر ليلة في السنة",
+     "ro": "cea mai scurtă noapte a anului"
+    },
+    {
+     "fa": "شب عید است",
+     "ar": "ليلة عيد",
+     "ro": "o noapte de sărbătoare"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "stage": {
+    "fa": "آشنایی با یلدا",
+    "ar": "تعرّف على يلدا",
+    "ro": "Să cunoaștem Yalda"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "میوه‌های سرخ یلدا مثل انار و هندوانه نماد چیستند؟",
+    "ar": "ترمز الفواكه الحمراء في يلدا، كالرمان والبطيخ، إلى:",
+    "ro": "Fructele roșii de Yalda, ca rodia și pepenele roșu, simbolizează:"
+   },
+   "options": [
+    {
+     "fa": "گرما",
+     "ar": "الدفء",
+     "ro": "căldura"
+    },
+    {
+     "fa": "باران",
+     "ar": "المطر",
+     "ro": "ploaia"
+    },
+    {
+     "fa": "ثروت",
+     "ar": "الثروة",
+     "ro": "bogăția"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "stage": {
+    "fa": "آشنایی با امام علی (ع)",
+    "ar": "تعرّف على الإمام علي (ع)",
+    "ro": "Să-l cunoaștem pe Imamul Ali (as)"
+   },
+   "desc": {
+    "fa": "شش سؤال درباره زندگی امام علی (ع).",
+    "ar": "ستة أسئلة عن حياة الإمام علي (ع).",
+    "ro": "Șase întrebări despre viața Imamului Ali (as)."
+   },
+   "duration": 20,
+   "text": {
+    "fa": "امام علی (ع) کجا به دنیا آمد؟",
+    "ar": "أين وُلد الإمام علي (ع)؟",
+    "ro": "Unde s-a născut Imamul Ali (as)?"
+   },
+   "options": [
+    {
+     "fa": "مسجدالنبی",
+     "ar": "المسجد النبوي",
+     "ro": "în Moscheea Profetului"
+    },
+    {
+     "fa": "خانه کعبه",
+     "ar": "داخل الكعبة",
+     "ro": "în interiorul Kaabei"
+    },
+    {
+     "fa": "خانه ابوطالب",
+     "ar": "بيت أبي طالب",
+     "ro": "în casa lui Abu Talib"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "stage": {
+    "fa": "آشنایی با امام علی (ع)",
+    "ar": "تعرّف على الإمام علي (ع)",
+    "ro": "Să-l cunoaștem pe Imamul Ali (as)"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "«حیدر»، نامی که مادرش بر او گذاشت، یعنی چه؟",
+    "ar": "«حيدر» اسمٌ سمّته به أمّه، فما معناه؟",
+    "ro": "„Haydar”, numele pe care i l-a dat mama sa, înseamnă:"
+   },
+   "options": [
+    {
+     "fa": "شیر",
+     "ar": "الأسد",
+     "ro": "leu"
     },
     {
      "fa": "ماه",
      "ar": "القمر",
-     "ro": "Lună"
+     "ro": "lună"
+    },
+    {
+     "fa": "شمشیر",
+     "ar": "السيف",
+     "ro": "sabie"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "stage": {
+    "fa": "آشنایی با امام علی (ع)",
+    "ar": "تعرّف على الإمام علي (ع)",
+    "ro": "Să-l cunoaștem pe Imamul Ali (as)"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "نام مادر امام علی (ع) چه بود؟",
+    "ar": "ما اسم أمّ الإمام علي (ع)؟",
+    "ro": "Cum se numea mama Imamului Ali (as)?"
+   },
+   "options": [
+    {
+     "fa": "آمنه",
+     "ar": "آمنة",
+     "ro": "Amina"
+    },
+    {
+     "fa": "فاطمه",
+     "ar": "فاطمة",
+     "ro": "Fatima"
+    },
+    {
+     "fa": "نجمه",
+     "ar": "نجمة",
+     "ro": "Najma"
+    }
+   ],
+   "answer": 1,
+   "note": {
+    "fa": "فاطمه بنت اسد. آمنه مادر پیامبر (ص) و نجمه مادر امام رضا (ع) است.",
+    "ar": "فاطمة بنت أسد. آمنة أمّ النبي (ص)، ونجمة أمّ الإمام الرضا (ع).",
+    "ro": "Fatima bint Asad. Amina este mama Profetului (s), iar Najma mama Imamului Rida (as)."
+   }
+  },
+  {
+   "stage": {
+    "fa": "آشنایی با امام علی (ع)",
+    "ar": "تعرّف على الإمام علي (ع)",
+    "ro": "Să-l cunoaștem pe Imamul Ali (as)"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "کدام یک از لقب‌های امام علی (ع) است؟",
+    "ar": "أيّ هذه من ألقاب الإمام علي (ع)؟",
+    "ro": "Care dintre acestea este un titlu al Imamului Ali (as)?"
+   },
+   "options": [
+    {
+     "fa": "مجتبی",
+     "ar": "المجتبى",
+     "ro": "al-Mujtaba"
+    },
+    {
+     "fa": "مصطفی",
+     "ar": "المصطفى",
+     "ro": "al-Mustafa"
+    },
+    {
+     "fa": "مرتضی",
+     "ar": "المرتضى",
+     "ro": "al-Murtada"
+    },
+    {
+     "fa": "محمود",
+     "ar": "محمود",
+     "ro": "Mahmud"
     }
    ],
    "answer": 2
+  },
+  {
+   "stage": {
+    "fa": "آشنایی با امام علی (ع)",
+    "ar": "تعرّف على الإمام علي (ع)",
+    "ro": "Să-l cunoaștem pe Imamul Ali (as)"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "شمشیر مشهور امام علی (ع) چه نام داشت؟",
+    "ar": "ما اسم سيف الإمام علي (ع) المشهور؟",
+    "ro": "Cum se numea faimoasa sabie a Imamului Ali (as)?"
+   },
+   "options": [
+    {
+     "fa": "صمصام",
+     "ar": "الصمصامة",
+     "ro": "Samsama"
+    },
+    {
+     "fa": "بتّار",
+     "ar": "البتّار",
+     "ro": "al-Battar"
+    },
+    {
+     "fa": "ذوالفقار",
+     "ar": "ذو الفقار",
+     "ro": "Zulfiqar"
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "stage": {
+    "fa": "آشنایی با امام علی (ع)",
+    "ar": "تعرّف على الإمام علي (ع)",
+    "ro": "Să-l cunoaștem pe Imamul Ali (as)"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "امام علی (ع) کدام شهر را پایتخت حکومتش قرار داد؟",
+    "ar": "أيّ مدينة جعلها الإمام علي (ع) عاصمة حكمه؟",
+    "ro": "Ce oraș a ales Imamul Ali (as) drept capitală a guvernării sale?"
+   },
+   "options": [
+    {
+     "fa": "بغداد",
+     "ar": "بغداد",
+     "ro": "Bagdad"
+    },
+    {
+     "fa": "کوفه",
+     "ar": "الكوفة",
+     "ro": "Kufa"
+    },
+    {
+     "fa": "دمشق",
+     "ar": "دمشق",
+     "ro": "Damasc"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "stage": {
+    "fa": "ضرب‌المثل‌های سه زبان",
+    "ar": "أمثال من ثلاث لغات",
+    "ro": "Proverbe în trei limbi"
+   },
+   "desc": {
+    "fa": "ضرب‌المثل‌هایی از فارسی، عربی و رومانیایی. جای خالی را کامل کنید و ببینید حکمت در هر سه زبان یکی است.",
+    "ar": "أمثال من الفارسية والعربية والرومانية. أكمل الفراغ، وسترى أن الحكمة واحدة في اللغات الثلاث.",
+    "ro": "Proverbe persane, arabe și românești. Completați spațiul liber și veți vedea că înțelepciunea este aceeași în toate trei limbile."
+   },
+   "duration": 25,
+   "text": {
+    "fa": "ضرب‌المثل رومانیایی: «کسی که با سوپ دهانش سوخت، ماست را هم ...»",
+    "ar": "مَثَل روماني: «مَن احترق فمُه بالحساء، ... حتى على اللبن الرائب»",
+    "ro": "„Cine s-a fript cu supa, ... și-n iaurt”"
+   },
+   "options": [
+    {
+     "fa": "نمی‌خورد",
+     "ar": "لا يأكل",
+     "ro": "nu mănâncă"
+    },
+    {
+     "fa": "فوت می‌کند",
+     "ar": "ينفخ",
+     "ro": "suflă"
+    },
+    {
+     "fa": "گرم می‌کند",
+     "ar": "يسخّن",
+     "ro": "încălzește"
+    }
+   ],
+   "answer": 1,
+   "note": {
+    "fa": "معادل فارسی: مارگزیده از ریسمان سیاه و سفید می‌ترسد.",
+    "ar": "يقابله: مَن لدغته الحيّة يخاف من الحبل.",
+    "ro": "Echivalent persan: „Cel mușcat de șarpe se teme și de o funie.”"
+   }
+  },
+  {
+   "stage": {
+    "fa": "ضرب‌المثل‌های سه زبان",
+    "ar": "أمثال من ثلاث لغات",
+    "ro": "Proverbe în trei limbi"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "مثل رومانیایی و فارسی: «کوه به کوه نمی‌رسد، اما ...»",
+    "ar": "مَثَل روماني وفارسي: «الجبلُ لا يلتقي بالجبل، لكنّ ...»",
+    "ro": "„Munte cu munte nu se întâlnește, dar ...”"
+   },
+   "options": [
+    {
+     "fa": "رود به دریا می‌رسد",
+     "ar": "النهرَ يلتقي بالبحر",
+     "ro": "râul cu marea se întâlnește"
+    },
+    {
+     "fa": "ابر به ابر می‌رسد",
+     "ar": "الغيمَ يلتقي بالغيم",
+     "ro": "nor cu nor se întâlnește"
+    },
+    {
+     "fa": "آدم به آدم می‌رسد",
+     "ar": "الإنسانَ يلتقي بالإنسان",
+     "ro": "om cu om se întâlnește"
+    }
+   ],
+   "answer": 2,
+   "note": {
+    "fa": "این مثل در فارسی و رومانیایی تقریبا یکی است.",
+    "ar": "هذا المثل يكاد يكون واحدًا في الفارسية والرومانية.",
+    "ro": "Același proverb există, aproape identic, și în persană."
+   }
+  },
+  {
+   "stage": {
+    "fa": "ضرب‌المثل‌های سه زبان",
+    "ar": "أمثال من ثلاث لغات",
+    "ro": "Proverbe în trei limbi"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "مثل رومانیایی و فارسی: «با یک گل ... نمی‌شود.»",
+    "ar": "مَثَل روماني وفارسي: «بزهرةٍ واحدةٍ لا يأتي ...»",
+    "ro": "„Cu o floare nu se face ...”"
+   },
+   "options": [
+    {
+     "fa": "بهار",
+     "ar": "الربيع",
+     "ro": "primăvară"
+    },
+    {
+     "fa": "باغ",
+     "ar": "البستان",
+     "ro": "grădină"
+    },
+    {
+     "fa": "عید",
+     "ar": "العيد",
+     "ro": "sărbătoare"
+    }
+   ],
+   "answer": 0,
+   "note": {
+    "fa": "در فارسی هم دقیقا همین را می‌گوییم.",
+    "ar": "وفي الفارسية يقولون الشيء نفسه.",
+    "ro": "Și în persană se spune exact la fel."
+   }
+  },
+  {
+   "stage": {
+    "fa": "ضرب‌المثل‌های سه زبان",
+    "ar": "أمثال من ثلاث لغات",
+    "ro": "Proverbe în trei limbi"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "مثل مشترک سه زبان: «هر کس برای دیگری چاه بکند ...»",
+    "ar": "مَثَل في اللغات الثلاث: «مَن حفر بئرًا لأخيه ...»",
+    "ro": "Proverb în toate cele trei limbi: „Cine sapă groapa altuia, ...”"
+   },
+   "options": [
+    {
+     "fa": "به آب می‌رسد",
+     "ar": "وجد الماء",
+     "ro": "găsește apă"
+    },
+    {
+     "fa": "خودش در آن می‌افتد",
+     "ar": "وقع فيها",
+     "ro": "cade singur în ea"
+    },
+    {
+     "fa": "خسته می‌شود",
+     "ar": "تعب",
+     "ro": "obosește"
+    }
+   ],
+   "answer": 1,
+   "note": {
+    "fa": "فارسی: چاه مکن بهر کسی، اول خودت دوم کسی. عربی: مَن حفر بئرا لأخيه وقع فيها.",
+    "ar": "وبالفارسية: لا تحفر لأحد بئرًا، فأنت أوّل من يقع فيها.",
+    "ro": "În persană: „Nu săpa groapa nimănui, căci tu cazi primul în ea.”"
+   }
+  },
+  {
+   "stage": {
+    "fa": "ضرب‌المثل‌های سه زبان",
+    "ar": "أمثال من ثلاث لغات",
+    "ro": "Proverbe în trei limbi"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "مثل عربی و رومانیایی: «دوست واقعی ... شناخته می‌شود.»",
+    "ar": "مَثَل عربي وروماني: «الصديقُ وقتَ ...»",
+    "ro": "„Prietenul la ... se cunoaște”"
+   },
+   "options": [
+    {
+     "fa": "در جشن",
+     "ar": "الفرح",
+     "ro": "petrecere"
+    },
+    {
+     "fa": "در سفر",
+     "ar": "السفر",
+     "ro": "drum"
+    },
+    {
+     "fa": "در سختی",
+     "ar": "الضيق",
+     "ro": "nevoie"
+    }
+   ],
+   "answer": 2,
+   "note": {
+    "fa": "عربی: الصديق وقت الضيق. رومانیایی: دوست در هنگام نیاز شناخته می‌شود.",
+    "ar": "وبالرومانية: الصديق يُعرَف عند الحاجة.",
+    "ro": "În arabă: „Prietenul (se cunoaște) la vreme de strâmtoare.”"
+   }
+  },
+  {
+   "stage": {
+    "fa": "ضرب‌المثل‌های سه زبان",
+    "ar": "أمثال من ثلاث لغات",
+    "ro": "Proverbe în trei limbi"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "ضرب‌المثل رومانیایی: «هر که صبح زود برخیزد ...»",
+    "ar": "مَثَل روماني: «مَن يستيقظ باكرًا ...»",
+    "ro": "„Cine se scoală de dimineață, ...”"
+   },
+   "options": [
+    {
+     "fa": "راه دوری می‌رود",
+     "ar": "يصل بعيدًا",
+     "ro": "departe ajunge"
+    },
+    {
+     "fa": "زود خسته می‌شود",
+     "ar": "يتعب سريعًا",
+     "ro": "repede obosește"
+    },
+    {
+     "fa": "گرسنه می‌ماند",
+     "ar": "يبقى جائعًا",
+     "ro": "rămâne flămând"
+    }
+   ],
+   "answer": 0,
+   "note": {
+    "fa": "معادل فارسی: سحرخیز باش تا کامروا باشی. عربی: البركة في البكور.",
+    "ar": "يقابله: البركة في البكور.",
+    "ro": "În persană: „Trezește-te devreme ca să-ți împlinești dorințele.”"
+   }
+  },
+  {
+   "stage": {
+    "fa": "ضرب‌المثل‌های سه زبان",
+    "ar": "أمثال من ثلاث لغات",
+    "ro": "Proverbe în trei limbi"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "مثل فارسی: «پایان شب سیه ... است.»",
+    "ar": "مَثَل فارسي: «نهايةُ الليلِ الأسود ...»",
+    "ro": "Proverb persan: „Sfârșitul nopții negre este ...”"
+   },
+   "options": [
+    {
+     "fa": "سرد",
+     "ar": "باردة",
+     "ro": "rece"
+    },
+    {
+     "fa": "سپید",
+     "ar": "بيضاء",
+     "ro": "alb"
+    },
+    {
+     "fa": "کوتاه",
+     "ar": "قصيرة",
+     "ro": "scurt"
+    }
+   ],
+   "answer": 1,
+   "note": {
+    "fa": "از نظامی: در نومیدی بسی امید است، پایان شب سیه سپید است.",
+    "ar": "ويقابله: اشتدّي أزمةُ تنفرجي.",
+    "ro": "Echivalent românesc: „După furtună, vine și vreme bună.”"
+   }
+  },
+  {
+   "stage": {
+    "fa": "ضرب‌المثل‌های سه زبان",
+    "ar": "أمثال من ثلاث لغات",
+    "ro": "Proverbe în trei limbi"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "مثل فارسی: «زمستان می‌رود و روسیاهی به ... می‌ماند.»",
+    "ar": "مَثَل فارسي: «يذهب الشتاء ويبقى سوادُ الوجه على ...»",
+    "ro": "Proverb persan: „Iarna trece, iar fața neagră îi rămâne ...”"
+   },
+   "options": [
+    {
+     "fa": "برف",
+     "ar": "الثلج",
+     "ro": "zăpezii"
+    },
+    {
+     "fa": "کرسی",
+     "ar": "المدفأة",
+     "ro": "sobei"
+    },
+    {
+     "fa": "زغال",
+     "ar": "الفحم",
+     "ro": "cărbunelui"
+    }
+   ],
+   "answer": 2,
+   "note": {
+    "fa": "یعنی سختی می‌گذرد و بدنامی برای بدکار می‌ماند.",
+    "ar": "أي: تمضي الشدّة، ويبقى العار على من أساء.",
+    "ro": "Adică: greul trece, dar rușinea rămâne celui care a greșit."
+   }
   },
   {
    "type": "memory",
@@ -305,156 +791,6 @@
    }
   },
   {
-   "stage": {
-    "fa": "درست یا نادرست",
-    "ar": "صحيح أم خطأ",
-    "ro": "Adevărat sau fals"
-   },
-   "text": {
-    "fa": "امام علی (ع) درون خانه کعبه به دنیا آمد.",
-    "ar": "وُلد الإمام علي (ع) داخل الكعبة.",
-    "ro": "Imamul Ali (as) s-a născut în interiorul Kaabei."
-   },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "stage": {
-    "fa": "درست یا نادرست",
-    "ar": "صحيح أم خطأ",
-    "ro": "Adevărat sau fals"
-   },
-   "text": {
-    "fa": "هنگام بعثت پیامبر (ص)، علی (ع) بیست ساله بود.",
-    "ar": "كان علي (ع) في العشرين من عمره عند بعثة النبي (ص).",
-    "ro": "Când a început misiunea Profetului (s), Ali (as) avea douăzeci de ani."
-   },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 1
-  },
-  {
-   "stage": {
-    "fa": "درست یا نادرست",
-    "ar": "صحيح أم خطأ",
-    "ro": "Adevărat sau fals"
-   },
-   "text": {
-    "fa": "لقب «ابوتراب» را پیامبر (ص) به امام علی (ع) داد.",
-    "ar": "النبي (ص) هو الذي لقّب الإمام عليا (ع) بـ«أبي تراب».",
-    "ro": "Profetul (s) i-a dat Imamului Ali (as) supranumele „Abu Turab”."
-   },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "stage": {
-    "fa": "درست یا نادرست",
-    "ar": "صحيح أم خطأ",
-    "ro": "Adevărat sau fals"
-   },
-   "text": {
-    "fa": "امام علی (ع) در همه غزوه‌های پیامبر (ص)، از جمله تبوک، حضور داشت.",
-    "ar": "شارك الإمام علي (ع) في جميع غزوات النبي (ص)، ومنها تبوك.",
-    "ro": "Imamul Ali (as) a participat la toate expedițiile Profetului (s), inclusiv la Tabuk."
-   },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 1
-  },
-  {
-   "stage": {
-    "fa": "درست یا نادرست",
-    "ar": "صحيح أم خطأ",
-    "ro": "Adevărat sau fals"
-   },
-   "text": {
-    "fa": "ازدواج امام علی (ع) و حضرت فاطمه (س) در سال دوم هجری بود.",
-    "ar": "كان زواج الإمام علي (ع) من السيدة فاطمة (س) في السنة الثانية للهجرة.",
-    "ro": "Căsătoria Imamului Ali (as) cu Fatima (as) a avut loc în al doilea an după Hijra."
-   },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "stage": {
-    "fa": "درست یا نادرست",
-    "ar": "صحيح أم خطأ",
-    "ro": "Adevărat sau fals"
-   },
-   "text": {
-    "fa": "امام علی (ع) در حکومت خود، حقوق عرب و غیر عرب را برابر قرار داد.",
-    "ar": "ساوى الإمام علي (ع) في حكومته بين العرب وغير العرب في الحقوق.",
-    "ro": "În timpul guvernării sale, Imamul Ali (as) a acordat drepturi egale arabilor și nearabilor."
-   },
-   "options": [
-    {
-     "fa": "درست",
-     "ar": "صحيح",
-     "ro": "Adevărat"
-    },
-    {
-     "fa": "نادرست",
-     "ar": "خطأ",
-     "ro": "Fals"
-    }
-   ],
-   "answer": 0
-  },
-  {
    "type": "reflex",
    "stage": {
     "fa": "شکار رنگ",
@@ -497,669 +833,438 @@
    "speed": 1.25
   },
   {
+   "type": "guess",
    "stage": {
-    "fa": "حکمت ناتمام",
-    "ar": "الحكمة الناقصة",
-    "ro": "Înțelepciunea neterminată"
+    "fa": "حدس انار",
+    "ar": "تخمين الرمان",
+    "ro": "Ghicește rodia"
    },
+   "duration": 45,
    "text": {
-    "fa": "ارزش هر کس به اندازه ... است.",
-    "ar": "«قِيمَةُ كُلِّ امْرِئٍ مَا ...»",
-    "ro": "Valoarea fiecărui om stă în ..."
+    "fa": "چند دانه انار در این ظرف است؟",
+    "ar": "كم حبة رمان في هذا الوعاء؟",
+    "ro": "Câte boabe de rodie sunt în acest bol?"
+   }
+  },
+  {
+   "type": "guess",
+   "stage": {
+    "fa": "حدس انار",
+    "ar": "تخمين الرمان",
+    "ro": "Ghicește rodia"
    },
-   "options": [
-    {
-     "fa": "کاری که آن را نیکو انجام می‌دهد",
-     "ar": "يُحْسِنُهُ",
-     "ro": "ceea ce știe să facă bine"
-    },
-    {
-     "fa": "ثروتی که دارد",
-     "ar": "يَمْلِكُهُ",
-     "ro": "averea pe care o are"
-    },
-    {
-     "fa": "سخنی که می‌گوید",
-     "ar": "يَقُولُهُ",
-     "ro": "ceea ce spune"
-    }
-   ],
-   "answer": 0
+   "duration": 45,
+   "text": {
+    "fa": "چند دانه انار در این ظرف است؟",
+    "ar": "كم حبة رمان في هذا الوعاء؟",
+    "ro": "Câte boabe de rodie sunt în acest bol?"
+   }
+  },
+  {
+   "type": "guess",
+   "stage": {
+    "fa": "حدس انار",
+    "ar": "تخمين الرمان",
+    "ro": "Ghicește rodia"
+   },
+   "duration": 45,
+   "text": {
+    "fa": "چند دانه انار در این ظرف است؟",
+    "ar": "كم حبة رمان في هذا الوعاء؟",
+    "ro": "Câte boabe de rodie sunt în acest bol?"
+   }
   },
   {
    "stage": {
-    "fa": "حکمت ناتمام",
-    "ar": "الحكمة الناقصة",
-    "ro": "Înțelepciunea neterminată"
+    "fa": "دانستنی‌های شیرین",
+    "ar": "معلومات طريفة",
+    "ro": "Știați că...?"
    },
+   "desc": {
+    "fa": "شش سؤال سرگرم‌کننده درباره واژه‌ها و خوراکی‌ها.",
+    "ar": "ستة أسئلة مسلّية عن الكلمات والأطعمة.",
+    "ro": "Șase întrebări amuzante despre cuvinte și fructe."
+   },
+   "duration": 20,
    "text": {
-    "fa": "مردم دشمن چیزی هستند که ...",
-    "ar": "«النَّاسُ أَعْدَاءُ مَا ...»",
-    "ro": "Oamenii sunt dușmanii a ceea ce ..."
+    "fa": "واژه «پیژامه» از کدام زبان آمده است؟",
+    "ar": "من أيّ لغة جاءت كلمة «بيجامة»؟",
+    "ro": "Din ce limbă vine cuvântul „pijama”?"
    },
    "options": [
     {
-     "fa": "ندارند",
-     "ar": "فَقَدُوا",
-     "ro": "nu au"
+     "fa": "فرانسوی",
+     "ar": "الفرنسية",
+     "ro": "franceză"
     },
     {
-     "fa": "از آن می‌ترسند",
-     "ar": "خَافُوا",
-     "ro": "îi sperie"
+     "fa": "فارسی (پای‌جامه)",
+     "ar": "الفارسية (پای‌جامه: لباس الساق)",
+     "ro": "persană (pay-jama: haină pentru picioare)"
     },
     {
-     "fa": "نمی‌دانند",
-     "ar": "جَهِلُوا",
-     "ro": "nu cunosc"
-    }
-   ],
-   "answer": 2
-  },
-  {
-   "stage": {
-    "fa": "حکمت ناتمام",
-    "ar": "الحكمة الناقصة",
-    "ro": "Înțelepciunea neterminată"
-   },
-   "text": {
-    "fa": "هیچ ثروتی چون عقل نیست و هیچ فقری چون ... نیست.",
-    "ar": "«لَا غِنَى كَالْعَقْلِ، وَلَا فَقْرَ كَـ...»",
-    "ro": "Nicio bogăție nu este ca rațiunea și nicio sărăcie nu este ca ..."
-   },
-   "options": [
-    {
-     "fa": "تنهایی",
-     "ar": "الْوَحْدَةِ",
-     "ro": "singurătatea"
-    },
-    {
-     "fa": "نادانی",
-     "ar": "الْجَهْلِ",
-     "ro": "ignoranța"
-    },
-    {
-     "fa": "بیماری",
-     "ar": "الْمَرَضِ",
-     "ro": "boala"
+     "fa": "انگلیسی",
+     "ar": "الإنجليزية",
+     "ro": "engleză"
     }
    ],
    "answer": 1
   },
   {
    "stage": {
-    "fa": "حکمت ناتمام",
-    "ar": "الحكمة الناقصة",
-    "ro": "Înțelepciunea neterminată"
+    "fa": "دانستنی‌های شیرین",
+    "ar": "معلومات طريفة",
+    "ro": "Știați că...?"
    },
+   "duration": 20,
    "text": {
-    "fa": "هرگاه بر دشمنت دست یافتی، ... را شکرانه این توانایی قرار بده.",
-    "ar": "«إِذَا قَدَرْتَ عَلَى عَدُوِّكَ فَاجْعَلِ ... شُكْرًا لِلْقُدْرَةِ عَلَيْهِ»",
-    "ro": "Când ai putere asupra dușmanului tău, fă din ... mulțumirea ta pentru această putere."
+    "fa": "واژه «الگوریتم» از نام کدام دانشمند آمده است؟",
+    "ar": "من اسم أيّ عالِم جاءت كلمة «ألغوريتم»؟",
+    "ro": "Cuvântul „algoritm” vine de la numele cărui savant?"
    },
    "options": [
     {
-     "fa": "بخشیدن او",
-     "ar": "الْعَفْوَ عَنْهُ",
-     "ro": "iertarea lui"
+     "fa": "ابن سینا",
+     "ar": "ابن سينا",
+     "ro": "Avicenna (Ibn Sina)"
     },
     {
-     "fa": "دوری از او",
-     "ar": "الْبُعْدَ عَنْهُ",
-     "ro": "îndepărtarea de el"
+     "fa": "خیام",
+     "ar": "عمر الخيام",
+     "ro": "Omar Khayyam"
     },
     {
-     "fa": "سکوت",
-     "ar": "السُّكُوتَ",
-     "ro": "tăcerea"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "stage": {
-    "fa": "حکمت ناتمام",
-    "ar": "الحكمة الناقصة",
-    "ro": "Înțelepciunea neterminată"
-   },
-   "text": {
-    "fa": "مردم دو دسته‌اند: یا برادر دینی تو هستند، یا در ... مانند تو.",
-    "ar": "«النَّاسُ صِنْفَانِ: إِمَّا أَخٌ لَكَ فِي الدِّينِ، أَوْ نَظِيرٌ لَكَ فِي ...»",
-    "ro": "Oamenii sunt de două feluri: ori frații tăi în credință, ori semenii tăi în ..."
-   },
-   "options": [
-    {
-     "fa": "ثروت",
-     "ar": "الْمَالِ",
-     "ro": "avere"
-    },
-    {
-     "fa": "زبان",
-     "ar": "اللُّغَةِ",
-     "ro": "limbă"
-    },
-    {
-     "fa": "آفرینش",
-     "ar": "الْخَلْقِ",
-     "ro": "creație"
+     "fa": "خوارزمی",
+     "ar": "الخوارزمي",
+     "ro": "al-Khwarizmi"
     }
    ],
    "answer": 2
   },
   {
    "stage": {
-    "fa": "حکمت ناتمام",
-    "ar": "الحكمة الناقصة",
-    "ro": "Înțelepciunea neterminată"
+    "fa": "دانستنی‌های شیرین",
+    "ar": "معلومات طريفة",
+    "ro": "Știați că...?"
    },
+   "duration": 20,
    "text": {
-    "fa": "دانش بهتر از مال است؛ دانش تو را نگهبانی می‌کند و تو از ... نگهبانی می‌کنی.",
-    "ar": "«الْعِلْمُ خَيْرٌ مِنَ الْمَالِ؛ الْعِلْمُ يَحْرُسُكَ وَأَنْتَ تَحْرُسُ ...»",
-    "ro": "Știința este mai bună decât averea: știința te păzește, iar tu păzești ..."
+    "fa": "ریشه اصلی واژه «قهوه» کدام زبان است؟",
+    "ar": "من أيّ لغة انتقلت كلمة «قهوة» إلى لغات العالم؟",
+    "ro": "Cuvântul „cafea” vine, la origine, din limba:"
    },
    "options": [
     {
-     "fa": "جان خود",
-     "ar": "النَّفْسَ",
-     "ro": "viața ta"
+     "fa": "عربی",
+     "ar": "العربية",
+     "ro": "arabă"
     },
     {
-     "fa": "مال",
-     "ar": "الْمَالَ",
-     "ro": "averea"
+     "fa": "ایتالیایی",
+     "ar": "الإيطالية",
+     "ro": "italiană"
     },
     {
-     "fa": "خانه",
-     "ar": "الْبَيْتَ",
-     "ro": "casa"
+     "fa": "انگلیسی",
+     "ar": "الإنجليزية",
+     "ro": "engleză"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "stage": {
+    "fa": "دانستنی‌های شیرین",
+    "ar": "معلومات طريفة",
+    "ro": "Știați că...?"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "کدام الفبا بیشترین حرف را دارد؟",
+    "ar": "أيّ الأبجديات فيها أكثر الحروف؟",
+    "ro": "Care alfabet are cele mai multe litere?"
+   },
+   "options": [
+    {
+     "fa": "رومانیایی",
+     "ar": "الرومانية",
+     "ro": "românesc"
+    },
+    {
+     "fa": "عربی",
+     "ar": "العربية",
+     "ro": "arab"
+    },
+    {
+     "fa": "فارسی",
+     "ar": "الفارسية",
+     "ro": "persan"
+    }
+   ],
+   "answer": 2,
+   "note": {
+    "fa": "فارسی ۳۲، رومانیایی ۳۱ و عربی ۲۸ حرف دارد.",
+    "ar": "الفارسية ٣٢ حرفًا، والرومانية ٣١، والعربية ٢٨.",
+    "ro": "Persana are 32 de litere, româna 31, iar araba 28."
+   }
+  },
+  {
+   "stage": {
+    "fa": "دانستنی‌های شیرین",
+    "ar": "معلومات طريفة",
+    "ro": "Știați că...?"
+   },
+   "duration": 20,
+   "text": {
+    "fa": "هندوانه تقریبا چند درصد آب است؟",
+    "ar": "كم في المئة تقريبًا من البطيخ ماء؟",
+    "ro": "Cam ce procent din pepenele roșu este apă?"
+   },
+   "options": [
+    {
+     "fa": "۷۰ درصد",
+     "ar": "٧٠٪",
+     "ro": "70%"
+    },
+    {
+     "fa": "۹۲ درصد",
+     "ar": "٩٢٪",
+     "ro": "92%"
+    },
+    {
+     "fa": "۵۰ درصد",
+     "ar": "٥٠٪",
+     "ro": "50%"
     }
    ],
    "answer": 1
   },
   {
    "stage": {
-    "fa": "حکمت ناتمام",
-    "ar": "الحكمة الناقصة",
-    "ro": "Înțelepciunea neterminată"
+    "fa": "دانستنی‌های شیرین",
+    "ar": "معلومات طريفة",
+    "ro": "Știați că...?"
    },
+   "duration": 20,
    "text": {
-    "fa": "بنده دیگری مباش، که خدا تو را ... آفریده است.",
-    "ar": "«لَا تَكُنْ عَبْدَ غَيْرِكَ وَقَدْ جَعَلَكَ اللَّهُ ...»",
-    "ro": "Nu fi robul altuia, căci Dumnezeu te-a făcut ..."
+    "fa": "واژه «کیوسک» که در رومانیایی هم به کار می‌رود، از کدام واژه فارسی آمده است؟",
+    "ar": "كلمة «كُشك» (kiosk) التي تُستعمل في الرومانية أيضًا، أصلها من أيّ كلمة فارسية؟",
+    "ro": "Cuvântul „chioșc” vine din cuvântul persan:"
    },
    "options": [
     {
-     "fa": "توانگر",
-     "ar": "غَنِيًّا",
-     "ro": "bogat"
+     "fa": "کوشک",
+     "ar": "كوشك (قصر صغير)",
+     "ro": "kushk (pavilion de grădină)"
     },
     {
-     "fa": "ارجمند",
-     "ar": "عَزِيزًا",
-     "ro": "onorat"
+     "fa": "کیسه",
+     "ar": "كيسه (كيس)",
+     "ro": "kise (pungă)"
+    },
+    {
+     "fa": "کاشی",
+     "ar": "كاشي (بلاط)",
+     "ro": "kashi (faianță)"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "stage": {
+    "fa": "سخنان و فضائل امام علی (ع)",
+    "ar": "من أقوال الإمام علي (ع) وفضائله",
+    "ro": "Cuvintele și virtuțile Imamului Ali (as)"
+   },
+   "desc": {
+    "fa": "شش سؤال پایانی درباره سخنان پیامبر (ص) درباره امام و سخنان خود امام.",
+    "ar": "ستة أسئلة أخيرة عن أقوال النبي (ص) في الإمام وأقوال الإمام نفسه.",
+    "ro": "Șase întrebări finale despre cuvintele Profetului (s) despre Imam și cuvintele Imamului însuși."
+   },
+   "duration": 25,
+   "text": {
+    "fa": "پیامبر (ص) فرمود: «من و علی ... این امت هستیم.»",
+    "ar": "قال النبي (ص): «أنا وعليٌّ ... هذه الأمّة».",
+    "ro": "Profetul (s) a spus: „Eu și Ali suntem ... acestei comunități.”"
+   },
+   "options": [
+    {
+     "fa": "برادران",
+     "ar": "أخَوا",
+     "ro": "frații"
+    },
+    {
+     "fa": "پدران",
+     "ar": "أبَوا",
+     "ro": "părinții"
+    },
+    {
+     "fa": "دوستان",
+     "ar": "صديقا",
+     "ro": "prietenii"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "stage": {
+    "fa": "سخنان و فضائل امام علی (ع)",
+    "ar": "من أقوال الإمام علي (ع) وفضائله",
+    "ro": "Cuvintele și virtuțile Imamului Ali (as)"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "پیامبر (ص) فرمود: «من شهر علمم و علی ... آن است.»",
+    "ar": "قال النبي (ص): «أنا مدينةُ العلم وعليٌّ ...».",
+    "ro": "Profetul (s) a spus: „Eu sunt cetatea cunoașterii, iar Ali este ... ei.”"
+   },
+   "options": [
+    {
+     "fa": "چراغ",
+     "ar": "سراجُها",
+     "ro": "lampa"
+    },
+    {
+     "fa": "نگهبان",
+     "ar": "حارسُها",
+     "ro": "paznicul"
+    },
+    {
+     "fa": "دروازه",
+     "ar": "بابُها",
+     "ro": "poarta"
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "stage": {
+    "fa": "سخنان و فضائل امام علی (ع)",
+    "ar": "من أقوال الإمام علي (ع) وفضائله",
+    "ro": "Cuvintele și virtuțile Imamului Ali (as)"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "عید ولایت امیرالمؤمنین علی (ع) کدام است؟",
+    "ar": "ما هو عيد ولاية أمير المؤمنين علي (ع)؟",
+    "ro": "Ce sărbătoare amintește de ziua în care Profetul (s) l-a numit pe Ali (as) conducător al credincioșilor?"
+   },
+   "options": [
+    {
+     "fa": "قربان",
+     "ar": "عيد الأضحى",
+     "ro": "Eid al-Adha"
+    },
+    {
+     "fa": "فطر",
+     "ar": "عيد الفطر",
+     "ro": "Eid al-Fitr"
+    },
+    {
+     "fa": "غدیر",
+     "ar": "عيد الغدير",
+     "ro": "Ghadir"
+    },
+    {
+     "fa": "مباهله",
+     "ar": "يوم المباهلة",
+     "ro": "Mubahala"
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "stage": {
+    "fa": "سخنان و فضائل امام علی (ع)",
+    "ar": "من أقوال الإمام علي (ع) وفضائله",
+    "ro": "Cuvintele și virtuțile Imamului Ali (as)"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "نهج‌البلاغه را چه کسی گردآوری کرد؟",
+    "ar": "مَن جمع نهج البلاغة؟",
+    "ro": "Cine a adunat cartea Nahj al-Balagha, cu predicile și scrisorile Imamului Ali (as)?"
+   },
+   "options": [
+    {
+     "fa": "سید رضی",
+     "ar": "الشريف الرضي",
+     "ro": "al-Sharif al-Radi"
+    },
+    {
+     "fa": "شیخ مفید",
+     "ar": "الشيخ المفيد",
+     "ro": "Șeicul al-Mufid"
+    },
+    {
+     "fa": "علامه مجلسی",
+     "ar": "العلامة المجلسي",
+     "ro": "Allama Majlisi"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "stage": {
+    "fa": "سخنان و فضائل امام علی (ع)",
+    "ar": "من أقوال الإمام علي (ع) وفضائله",
+    "ro": "Cuvintele și virtuțile Imamului Ali (as)"
+   },
+   "duration": 25,
+   "text": {
+    "fa": "امام علی (ع) فرمود: «بنده دیگری مباش، که خدا تو را ... آفریده است.»",
+    "ar": "قال الإمام علي (ع): «لا تكن عبدَ غيرك وقد جعلك الله ...».",
+    "ro": "Imamul Ali (as) a spus: „Nu fi robul altuia, căci Dumnezeu te-a creat ...”"
+   },
+   "options": [
+    {
+     "fa": "توانا",
+     "ar": "قويًّا",
+     "ro": "puternic"
     },
     {
      "fa": "آزاد",
      "ar": "حُرًّا",
      "ro": "liber"
-    }
-   ],
-   "answer": 2
-  },
-  {
-   "type": "timing",
-   "stage": {
-    "fa": "حس زمان",
-    "ar": "الإحساس بالوقت",
-    "ro": "Simțul timpului"
-   },
-   "duration": 30,
-   "text": {
-    "fa": "شروع را بزنید و درست سر این زمان توقف را بزنید",
-    "ar": "اضغطوا ابدأ ثم توقّف عند هذا الزمن بالضبط",
-    "ro": "Apăsați Start, apoi Stop exact la acest timp"
-   }
-  },
-  {
-   "type": "timing",
-   "stage": {
-    "fa": "حس زمان",
-    "ar": "الإحساس بالوقت",
-    "ro": "Simțul timpului"
-   },
-   "duration": 30,
-   "text": {
-    "fa": "شروع را بزنید و درست سر این زمان توقف را بزنید",
-    "ar": "اضغطوا ابدأ ثم توقّف عند هذا الزمن بالضبط",
-    "ro": "Apăsați Start, apoi Stop exact la acest timp"
-   }
-  },
-  {
-   "type": "guess",
-   "stage": {
-    "fa": "حدس انار",
-    "ar": "تخمين الرمان",
-    "ro": "Ghicește rodia"
-   },
-   "duration": 45,
-   "text": {
-    "fa": "چند دانه انار در این ظرف است؟",
-    "ar": "كم حبة رمان في هذا الوعاء؟",
-    "ro": "Câte boabe de rodie sunt în acest bol?"
-   }
-  },
-  {
-   "type": "guess",
-   "stage": {
-    "fa": "حدس انار",
-    "ar": "تخمين الرمان",
-    "ro": "Ghicește rodia"
-   },
-   "duration": 45,
-   "text": {
-    "fa": "چند دانه انار در این ظرف است؟",
-    "ar": "كم حبة رمان في هذا الوعاء؟",
-    "ro": "Câte boabe de rodie sunt în acest bol?"
-   }
-  },
-  {
-   "type": "guess",
-   "stage": {
-    "fa": "حدس انار",
-    "ar": "تخمين الرمان",
-    "ro": "Ghicește rodia"
-   },
-   "duration": 45,
-   "text": {
-    "fa": "چند دانه انار در این ظرف است؟",
-    "ar": "كم حبة رمان في هذا الوعاء؟",
-    "ro": "Câte boabe de rodie sunt în acest bol?"
-   }
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "پیامبر (ص) در چه سنی سرپرستی علی (ع) را به عهده گرفت؟",
-    "ar": "في أي سن تولى النبي (ص) رعاية علي (ع)؟",
-    "ro": "La ce vârstă l-a luat Profetul (s) pe Ali (as) în grija sa?"
-   },
-   "options": [
-    {
-     "fa": "دو سالگی",
-     "ar": "سنتان",
-     "ro": "doi ani"
     },
     {
-     "fa": "شش سالگی",
-     "ar": "ست سنوات",
-     "ro": "șase ani"
-    },
-    {
-     "fa": "ده سالگی",
-     "ar": "عشر سنوات",
-     "ro": "zece ani"
-    },
-    {
-     "fa": "سیزده سالگی",
-     "ar": "ثلاث عشرة سنة",
-     "ro": "treisprezece ani"
+     "fa": "تنها",
+     "ar": "وحيدًا",
+     "ro": "singur"
     }
    ],
    "answer": 1
   },
   {
    "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
+    "fa": "سخنان و فضائل امام علی (ع)",
+    "ar": "من أقوال الإمام علي (ع) وفضائله",
+    "ro": "Cuvintele și virtuțile Imamului Ali (as)"
    },
+   "duration": 25,
    "text": {
-    "fa": "فاطمه بنت اسد چند روز درون کعبه ماند؟",
-    "ar": "كم يوما بقيت فاطمة بنت أسد داخل الكعبة؟",
-    "ro": "Câte zile a rămas Fatima bint Asad în interiorul Kaabei?"
+    "fa": "امام علی (ع) فرمود: «هر که پرحرف باشد، ... بیشتر است.»",
+    "ar": "قال الإمام علي (ع): «مَن كثُر كلامُه كثُر ...».",
+    "ro": "Imamul Ali (as) a spus: „Cine vorbește mult face mai multe ...”"
    },
    "options": [
     {
-     "fa": "یک روز",
-     "ar": "يوم واحد",
-     "ro": "o zi"
+     "fa": "دوستانش",
+     "ar": "أصدقاؤه",
+     "ro": "prieteni"
     },
     {
-     "fa": "سه روز",
-     "ar": "ثلاثة أيام",
-     "ro": "trei zile"
+     "fa": "خطایش",
+     "ar": "خطؤُه",
+     "ro": "greșeli"
     },
     {
-     "fa": "هفت روز",
-     "ar": "سبعة أيام",
-     "ro": "șapte zile"
-    },
-    {
-     "fa": "ده روز",
-     "ar": "عشرة أيام",
-     "ro": "zece zile"
+     "fa": "دانشش",
+     "ar": "علمُه",
+     "ro": "cunoștințe"
     }
    ],
    "answer": 1
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "آیه «و من الناس من یشری نفسه ابتغاء مرضات الله» درباره کدام فداکاری امام علی (ع) نازل شد؟",
-    "ar": "في أي تضحية للإمام علي (ع) نزلت آية «ومن الناس من يشري نفسه ابتغاء مرضات الله»؟",
-    "ro": "Despre ce sacrificiu al Imamului Ali (as) a fost revelat versetul „Și printre oameni este cel care se vinde pe sine căutând mulțumirea lui Dumnezeu”?"
-   },
-   "options": [
-    {
-     "fa": "خوابیدن در بستر پیامبر در شب هجرت",
-     "ar": "المبيت في فراش النبي ليلة الهجرة",
-     "ro": "A dormit în patul Profetului în noaptea emigrării"
-    },
-    {
-     "fa": "بخشیدن انگشتر در نماز",
-     "ar": "التصدق بالخاتم في الصلاة",
-     "ro": "A dăruit inelul în timpul rugăciunii"
-    },
-    {
-     "fa": "آوردن غذا به شعب ابی‌طالب",
-     "ar": "جلب الطعام إلى شعب أبي طالب",
-     "ro": "A adus hrană în valea lui Abu Talib"
-    },
-    {
-     "fa": "گشودن قلعه خیبر",
-     "ar": "فتح حصن خيبر",
-     "ro": "A cucerit fortăreața Khaybar"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "پیامبر (ص) درباره کدام روز فرمود: «ضربت علی در این روز از عبادت جن و انس برتر است»؟",
-    "ar": "عن أي يوم قال النبي (ص): «لضربة علي أفضل من عبادة الثقلين»؟",
-    "ro": "Despre ce zi a spus Profetul (s): „Lovitura lui Ali este mai bună decât adorarea oamenilor și a djinnilor”?"
-   },
-   "options": [
-    {
-     "fa": "بدر",
-     "ar": "بدر",
-     "ro": "Badr"
-    },
-    {
-     "fa": "احد",
-     "ar": "أُحُد",
-     "ro": "Uhud"
-    },
-    {
-     "fa": "خندق",
-     "ar": "الخندق",
-     "ro": "Bătălia Șanțului (Khandaq)"
-    },
-    {
-     "fa": "خیبر",
-     "ar": "خيبر",
-     "ro": "Khaybar"
-    }
-   ],
-   "answer": 2
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "پیامبر (ص) کجا فرمود: «فردا پرچم را به مردی می‌دهم که خدا و رسولش را دوست دارد و خدا و رسولش او را دوست دارند»؟",
-    "ar": "أين قال النبي (ص): «لأعطين الراية غدا رجلا يحب الله ورسوله ويحبه الله ورسوله»؟",
-    "ro": "Unde a spus Profetul (s): „Mâine voi da steagul unui om care îi iubește pe Dumnezeu și pe Trimisul Său și pe care Dumnezeu și Trimisul Său îl iubesc”?"
-   },
-   "options": [
-    {
-     "fa": "خیبر",
-     "ar": "خيبر",
-     "ro": "Khaybar"
-    },
-    {
-     "fa": "بدر",
-     "ar": "بدر",
-     "ro": "Badr"
-    },
-    {
-     "fa": "تبوک",
-     "ar": "تبوك",
-     "ro": "Tabuk"
-    },
-    {
-     "fa": "غدیر خم",
-     "ar": "غدير خم",
-     "ro": "Ghadir Khumm"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "پیامبر (ص) جمله «من کنت مولاه فهذا علی مولاه» را کجا فرمود؟",
-    "ar": "أين قال النبي (ص): «من كنت مولاه فهذا علي مولاه»؟",
-    "ro": "Unde a spus Profetul (s): „Pentru cine eu sunt stăpân, Ali îi este stăpân”?"
-   },
-   "options": [
-    {
-     "fa": "عرفات",
-     "ar": "عرفات",
-     "ro": "Arafat"
-    },
-    {
-     "fa": "مسجد النبی",
-     "ar": "المسجد النبوي",
-     "ro": "Moscheea Profetului"
-    },
-    {
-     "fa": "منا",
-     "ar": "منى",
-     "ro": "Mina"
-    },
-    {
-     "fa": "غدیر خم",
-     "ar": "غدير خم",
-     "ro": "Ghadir Khumm"
-    }
-   ],
-   "answer": 3
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "چرا امام علی (ع) در غزوه تبوک حضور نداشت؟",
-    "ar": "لماذا لم يحضر الإمام علي (ع) غزوة تبوك؟",
-    "ro": "De ce nu a participat Imamul Ali (as) la expediția de la Tabuk?"
-   },
-   "options": [
-    {
-     "fa": "بیمار بود",
-     "ar": "كان مريضا",
-     "ro": "Era bolnav"
-    },
-    {
-     "fa": "در سفر یمن بود",
-     "ar": "كان في سفر إلى اليمن",
-     "ro": "Era plecat în Yemen"
-    },
-    {
-     "fa": "پیامبر او را جانشین خود در مدینه گذاشت",
-     "ar": "استخلفه النبي على المدينة",
-     "ro": "Profetul l-a lăsat în locul său la Medina"
-    },
-    {
-     "fa": "هنوز نوجوان بود",
-     "ar": "كان ما يزال فتى",
-     "ro": "Era încă adolescent"
-    }
-   ],
-   "answer": 2
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "امام علی (ع) در بیست و پنج سال پیش از خلافت، درآمد باغ‌هایی را که آباد کرد صرف چه کاری می‌کرد؟",
-    "ar": "في السنوات الخمس والعشرين قبل الخلافة، فيم كان الإمام علي (ع) ينفق دخل البساتين التي أحياها؟",
-    "ro": "În cei douăzeci și cinci de ani dinaintea califatului, pe ce cheltuia Imamul Ali (as) venitul grădinilor pe care le-a înființat?"
-   },
-   "options": [
-    {
-     "fa": "تجارت",
-     "ar": "التجارة",
-     "ro": "comerț"
-    },
-    {
-     "fa": "ساختن خانه",
-     "ar": "بناء البيوت",
-     "ro": "construirea de case"
-    },
-    {
-     "fa": "خرید زمین بیشتر",
-     "ar": "شراء أراض أخرى",
-     "ro": "cumpărarea altor terenuri"
-    },
-    {
-     "fa": "کمک به فقیران و نیازمندان",
-     "ar": "مساعدة الفقراء والمحتاجين",
-     "ro": "ajutorarea săracilor și a celor nevoiași"
-    }
-   ],
-   "answer": 3
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "کدام یک از نخستین اقدامات امام علی (ع) در آغاز خلافت نبود؟",
-    "ar": "أي مما يلي لم يكن من أول إجراءات الإمام علي (ع) عند توليه الخلافة؟",
-    "ro": "Care dintre următoarele NU a fost printre primele măsuri ale Imamului Ali (as) ca și calif?"
-   },
-   "options": [
-    {
-     "fa": "برکنار کردن فرمانداران ناشایست",
-     "ar": "عزل الولاة غير الصالحين",
-     "ro": "demiterea guvernatorilor nepotriviți"
-    },
-    {
-     "fa": "دادن سهم بیشتر به خویشاوندان",
-     "ar": "إعطاء الأقارب نصيبا أكبر",
-     "ro": "acordarea unei părți mai mari rudelor"
-    },
-    {
-     "fa": "تقسیم عادلانه بیت‌المال",
-     "ar": "العدل في توزيع بيت المال",
-     "ro": "împărțirea dreaptă a trezoreriei"
-    },
-    {
-     "fa": "بازگرداندن اموال غصب‌شده به بیت‌المال",
-     "ar": "إعادة الأموال المغتصبة إلى بيت المال",
-     "ro": "restituirea bunurilor luate pe nedrept către trezorerie"
-    }
-   ],
-   "answer": 1
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "کدام یک از سفارش‌های امام علی (ع) در واپسین روزهای زندگی بود؟",
-    "ar": "أي مما يلي كان من وصايا الإمام علي (ع) في أيامه الأخيرة؟",
-    "ro": "Care dintre următoarele a fost o recomandare a Imamului Ali (as) în ultimele sale zile?"
-   },
-   "options": [
-    {
-     "fa": "ترک شهر کوفه",
-     "ar": "ترك مدينة الكوفة",
-     "ro": "părăsirea orașului Kufa"
-    },
-    {
-     "fa": "خوش‌رفتاری با کسی که به او ضربت زد",
-     "ar": "الإحسان إلى من ضربه",
-     "ro": "purtarea blândă față de cel care l-a lovit"
-    },
-    {
-     "fa": "ساختن بارگاه برای او",
-     "ar": "بناء ضريح له",
-     "ro": "construirea unui mausoleu pentru el"
-    },
-    {
-     "fa": "کنار گذاشتن بیت‌المال",
-     "ar": "ترك بيت المال",
-     "ro": "renunțarea la trezorerie"
-    }
-   ],
-   "answer": 1
-  },
-  {
-   "stage": {
-    "fa": "مسابقه اصلی",
-    "ar": "المسابقة الرئيسية",
-    "ro": "Concursul principal"
-   },
-   "text": {
-    "fa": "امام علی (ع) در کدام شهر به خاک سپرده شده است؟",
-    "ar": "في أي مدينة دُفن الإمام علي (ع)؟",
-    "ro": "În ce oraș este înmormântat Imamul Ali (as)?"
-   },
-   "options": [
-    {
-     "fa": "کوفه",
-     "ar": "الكوفة",
-     "ro": "Kufa"
-    },
-    {
-     "fa": "کربلا",
-     "ar": "كربلاء",
-     "ro": "Karbala"
-    },
-    {
-     "fa": "مدینه",
-     "ar": "المدينة",
-     "ro": "Medina"
-    },
-    {
-     "fa": "نجف",
-     "ar": "النجف",
-     "ro": "Najaf"
-    }
-   ],
-   "answer": 3
   }
  ]
 }

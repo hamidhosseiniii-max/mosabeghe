@@ -74,7 +74,7 @@ button, input { font-family:inherit; }
 .wait-dots i:nth-child(2){animation-delay:.15s} .wait-dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot { 0%,80%,100%{ transform:scale(.5); opacity:.4 } 40%{ transform:scale(1); opacity:1 } }
 
-.qmeta { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.qmeta { display:flex; justify-content:space-between; align-items:center; gap:8px; } .qmeta .chip { white-space:normal; border-radius:16px; } .qmeta .chip + span { flex:none; }
 .chip { background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:var(--gold-ink); font-weight:800; font-size:13px; padding:6px 14px; border-radius:999px; white-space:nowrap; }
 .tbar { height:8px; background:var(--cream-2); border-radius:6px; overflow:hidden; margin:12px 0 4px; }
 .tbar i { display:block; height:100%; width:100%; background:linear-gradient(90deg, var(--gold), var(--gold-2)); border-radius:6px; transition:width .25s linear; }
@@ -90,6 +90,11 @@ button, input { font-family:inherit; }
 .opt.wrong { border-color:var(--bad); background:var(--bad-bg); }
 .opt.wrong .k { background:var(--bad); color:#fff; }
 .opt.dim { opacity:.55; }
+.qnote { margin:8px 4px 2px; padding:10px 14px; border-radius:12px; background:var(--ok-bg); color:var(--ink); font-size:15px; font-weight:600; line-height:1.8; text-align:start; }
+.sdesc { margin:12px 2px 0; font-size:16px; font-weight:600; line-height:1.8; }
+/* while a question is on: a small header and tighter rows, so every option is on the screen */
+.ph-head.sm { display:flex; align-items:center; justify-content:center; gap:10px; padding-top:10px; padding-bottom:10px; } .ph-head.sm h1 { display:none; } .ph-head.sm img { width:40px; height:40px; margin:0; }
+.qz .qtext { line-height:1.55; margin:8px 0 10px; } .qz .opt { padding:12px 14px; margin-top:8px; }
 .opts.locked .opt { pointer-events:none; }
 .result { text-align:center; margin-top:16px; }
 .result .badge { display:inline-block; font-size:30px; font-weight:900; padding:6px 22px; border-radius:999px; animation:pop .55s cubic-bezier(.2,1.6,.4,1) both; }
@@ -159,8 +164,8 @@ body.proj { background:#020d09; overflow:hidden; }
 .ring .n { position:absolute; inset:0; display:grid; place-items:center; font-size:34px; font-weight:900; color:#fff; }
 .ring.low .n { color:#ff9f8f; animation:beat 1s infinite; }
 @keyframes beat { 50% { transform:scale(1.12) } }
-.qcard { position:absolute; top:315px; left:135px; right:135px; background:var(--cream); color:var(--ink); border-radius:34px; padding:30px 48px; box-shadow:0 24px 60px rgba(0,0,0,.4); animation:rise .6s cubic-bezier(.2,.8,.2,1) both; }
-.qcard .l { padding:12px 0; line-height:1.6; font-weight:800; }
+.qcard { position:absolute; top:315px; left:135px; right:135px; background:var(--cream); color:var(--ink); border-radius:34px; padding:calc(30px * var(--s, 1)) 48px; box-shadow:0 24px 60px rgba(0,0,0,.4); animation:rise .6s cubic-bezier(.2,.8,.2,1) both; }
+.qcard .l { padding:calc(12px * var(--s, 1)) 0; line-height:1.6; font-weight:800; }
 .qcard .l + .l { border-top:2px dashed var(--line); }
 .qcard .l.fa { font-size:calc(46px * var(--s, 1)); }
 .qcard .l.ar { font-size:calc(42px * var(--s, 1)); }
@@ -174,6 +179,10 @@ body.proj { background:#020d09; overflow:hidden; }
 .popt .fill { position:absolute; inset:0 0 0 auto; width:0; background:linear-gradient(90deg, rgba(221,176,75,.18), rgba(221,176,75,.32)); transition:width 1.2s cubic-bezier(.2,.8,.2,1); }
 .popt .cnt { position:relative; z-index:1; font-size:40px; font-weight:900; color:var(--em-800); opacity:0; transition:opacity .4s .3s; min-width:110px; text-align:end; }
 .popt .cnt small { font-size:22px; color:var(--muted); font-weight:700; display:block; }
+.popts.three { grid-template-columns:1fr 1fr 1fr; } .three .popt { padding:14px 22px; gap:16px; } .three .popt .k { width:50px; height:50px; font-size:25px; } .three .popt .t b { font-size:32px; } .three .popt .t small { font-size:22px; line-height:1.35; } .three .popt .t small span { display:block; text-align:right; } .three .popt .cnt { min-width:62px; font-size:34px; } .three .popt .cnt small { font-size:19px; }
+.pnote { position:absolute; left:50%; width:1240px; margin-left:-620px; text-align:center; background:rgba(6,35,26,.88); border:2px solid rgba(243,210,122,.55); border-radius:26px; padding:12px 34px 14px; color:#fff; opacity:0; transition:opacity .5s .5s; }
+.pnote b { display:block; font-size:32px; line-height:1.5; color:#f3d27a; } .pnote span { display:block; font-size:25px; line-height:1.5; }
+.reveal .pnote { opacity:1; }
 .reveal .popt .cnt { opacity:1; }
 .reveal .popt.wrong { opacity:.5; transform:scale(.98); }
 .reveal .popt.right { box-shadow:0 0 0 5px var(--ok), 0 0 50px rgba(37,134,90,.55), 0 12px 30px rgba(0,0,0,.3); transform:scale(1.02); }
@@ -277,6 +286,8 @@ table.full td .s { display:block; font-size:11px; color:var(--muted); font-weigh
 .rules { display:grid; gap:10px; margin:14px 0 4px; text-align:start; } .rules div { display:flex; gap:12px; align-items:center; background:var(--cream-2); border-radius:16px; padding:11px 14px; font-weight:700; line-height:1.6; color:var(--ink); } .rules i { font-style:normal; font-size:26px; flex:none; }
 /* rules on the projector */
 .iv { position:absolute; left:130px; right:130px; top:200px; text-align:center; } .iv .p-title { font-size:84px; } .iv .rd { display:inline-block; margin-top:14px; padding:6px 30px; border-radius:999px; font-size:30px; font-weight:800; color:var(--gold-ink); background:linear-gradient(180deg, var(--gold-2), var(--gold)); }
+.idesc { margin:22px auto 0; max-width:1560px; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.5); } .idesc b { display:block; font-size:36px; line-height:1.5; } .idesc span { display:block; font-size:25px; line-height:1.5; color:#e9dfc0; }
+.isteps.sm { margin-top:20px; } .isteps.sm > div { padding:12px 22px 14px; border-radius:24px; } .isteps.sm i { font-size:36px; } .isteps.sm b { font-size:26px; } .isteps.sm small { font-size:19px; margin-top:2px; }
 .isteps { display:grid; grid-template-columns:1fr 1fr 1fr; gap:26px; margin-top:32px; } .isteps > div { background:rgba(253,248,236,.95); color:var(--ink); border-radius:30px; padding:20px 26px 22px; box-shadow:0 18px 44px rgba(0,0,0,.35); animation:gfin .6s both; }
 .isteps i { font-style:normal; font-size:50px; line-height:1.2; } .isteps b { display:block; font-size:31px; line-height:1.5; color:var(--em-800); } .isteps small { display:block; font-size:21px; line-height:1.5; color:var(--muted); margin-top:5px; }
 .iv .hleg { max-width:1130px; margin:22px auto 0; gap:20px; } .iv .hleg span { flex-direction:row; justify-content:center; gap:14px; padding:4px 10px; } .iv .hleg img, .iv .hleg i { width:72px; height:72px; } .iv .hleg em { font-size:25px; white-space:nowrap; } .iv .hleg b { font-size:42px; }
@@ -555,9 +566,10 @@ const RT = {
 };
 for (const l in RT) Object.assign(T[l], RT[l]);
 // the five sections, and the rules shown before the host starts the clock ({n}: colors to remember, {d}: seconds)
-const SECN = {
+const SECN = {   // in the order of the program
+  timing: { ic: "⏱", fa: "حس زمان", ar: "الإحساس بالوقت", ro: "Simțul timpului" },
   choice: { ic: "❓", fa: "پرسش‌ها", ar: "الأسئلة", ro: "Întrebări" }, memory: { ic: "🎨", fa: "حافظه رنگ‌ها", ar: "ذاكرة الألوان", ro: "Memoria culorilor" },
-  reflex: { ic: "🎯", fa: "شکار رنگ", ar: "اصطياد اللون", ro: "Vânătoarea de culori" }, timing: { ic: "⏱", fa: "حس زمان", ar: "الإحساس بالوقت", ro: "Simțul timpului" },
+  reflex: { ic: "🎯", fa: "شکار رنگ", ar: "اصطياد اللون", ro: "Vânătoarea de culori" },
   guess: { ic: "🔴", fa: "حدس انار", ar: "تخمين الرمان", ro: "Ghicește rodia" }
 };
 const RULES = {
@@ -599,6 +611,7 @@ async function api(path, body, token) {
   return { status: r.status, ...d };
 }
 function countUp(el, from, to, ms = 1200) {
+  if (!el) return;   // the screen has already moved on
   const t0 = performance.now();
   const step = now => {
     const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
@@ -687,8 +700,8 @@ function setDoc(l) {
 function phone(inner, art) {
   app.innerHTML = `<div class="phone ${art ? "art" : ""}"><div class="ph-wrap">${inner}</div></div>`;
 }
-function head(name) {
-  return `<div class="ph-head"><img src="/assets/emblem.png" alt="">
+function head(name, small) {
+  return `<div class="ph-head ${small ? "sm" : ""}"><img src="/assets/emblem.png" alt="">
     <h1 class="${lang === "ro" ? "ro-title" : ""}">${esc(EVENT[lang])}</h1>${name ? `<div class="who">${esc(name)}</div>` : ""}</div>`;
 }
 
@@ -829,7 +842,8 @@ function renderPlayer(st) {
   if (st.status === "intro") {   // the rules; the clock starts when the host says so
     const it = st.intro, n = SECN[it.type];
     phone(`${head(m.name)}<div class="card" style="text-align:center">
-        <div class="qmeta"><span class="chip">${n.ic} ${n[lang]}</span><span class="muted small">${it.type === "choice" && !it.no ? t.nq.replace("{n}", it.of) : roundName(it.type, it.no, it.of, lang)}</span></div>
+        <div class="qmeta"><span class="chip">${n.ic} ${esc(it.stage ? it.stage[lang] : n[lang])}</span><span class="muted small">${it.first ? t.nq.replace("{n}", it.count) : roundName(it.type, it.no, it.of, lang)}</span></div>
+        ${it.desc ? `<p class="sdesc">${esc(it.desc[lang])}</p>` : ""}
         <div class="rules">${RULES[it.type].map(x => `<div><i>${x[0]}</i><span>${rule(x, lang, it)}</span></div>`).join("")}</div>
         ${it.type === "reflex" ? huntLegend(lang) : ""}
         <p class="muted" style="margin:14px 0 0;font-weight:700">${t.hostStart}</p><div class="wait-dots"><i></i><i></i><i></i></div></div><div class="spacer"></div>${logoutLink()}`, false);
@@ -870,7 +884,7 @@ function renderPlayer(st) {
     let c = "opt";
     if (reveal) c += i === q.answer ? " right" : i === q.mine ? " wrong" : " dim";
     else if (i === q.mine) c += " sel";
-    return `<button class="${c}" data-i="${i}"><span class="k">${KEYS[i]}</span><span>${esc(o)}</span></button>`;
+    return `<button class="${c}" data-i="${i}"><span class="k">${KEYS[i]}</span><span>${esc(o)}</span></button>` + (reveal && i === q.answer && q.note ? `<div class="qnote">💡 ${esc(q.note)}</div>` : "");
   }).join("");
   let foot = "";
   if (reveal) {
@@ -883,7 +897,7 @@ function renderPlayer(st) {
   } else if (q.mine != null) {
     foot = `<div class="result"><p style="font-weight:800;margin:6px 0 0">✓ ${t.sent}</p><p class="muted small" style="margin:2px">${t.sentSub}</p></div>`;
   }
-  phone(`${head(m.name)}<div class="card" ${prev.includes(`"${st.status}",${q.index},`) ? 'style="animation:none"' : ""}>
+  phone(`${head(m.name, true)}<div class="card qz" ${prev.includes(`"${st.status}",${q.index},`) ? 'style="animation:none"' : ""}>
       <div class="qmeta"><span class="chip">${esc(q.stage)}</span><span class="muted small">${roundName(q.type, q.no, q.of, lang)}</span></div>
       ${reveal ? "" : `<div class="tbar"><i id="tbar"></i></div><div class="tleft" id="tleft"></div>`}
       <div class="qtext">${esc(q.text)}</div>
@@ -1125,7 +1139,7 @@ function playerView(g) {
       remaining: g.status === "open" ? Math.max(0, Math.min(q.duration, q.duration - (serverNow() - q.openedAt - (q.show || 0)) / 1000)) : 0,
       mine: a == null ? null : a, type: q.type || "choice", colors: q.colors, seq: q.seq, target: q.target, speed: q.speed, show: q.show || 0, img: q.img, win: g.win === ME.id };
     // this question's points (10 + seconds left) come from the board: score now minus score before it
-    if (g.status !== "open") { st.question.answer = q.answer; st.question.points = mine ? Math.max(0, mine[2] - mine[4]) : a != null && a === q.answer ? 10 : 0; }
+    if (g.status !== "open") { st.question.answer = q.answer; st.question.note = q.note ? q.note[lang] : ""; st.question.points = mine ? Math.max(0, mine[2] - mine[4]) : a != null && a === q.answer ? 10 : 0; }
   }
   return st;
 }
@@ -1676,9 +1690,10 @@ function fitPoem(box, sel, max, room) {
 function vIntro(st, mount) {   // the rules of the round; the clock starts when the host presses Next
   if (!mount) { const n = $("#inP"); if (n) n.textContent = st.players; return; }
   const s = $("#stage"), it = st.intro, n = SECN[it.type]; s.className = "quiet";
-  s.innerHTML = `<div class="view enter">${headBar()}<div class="iv"><h1 class="p-title">${n.ic} ${n.fa}</h1>${trioSub("", n.ar, n.ro)}
-    <div class="rd">${it.type === "choice" && !it.no ? it.of + " سؤال" : roundName(it.type, it.no, it.of, "fa")}</div>
-    <div class="isteps">${RULES[it.type].map((x, k) => `<div style="animation-delay:${.15 + k * .15}s"><i>${x[0]}</i><b>${rule(x, "fa", it)}</b><small>${rule(x, "ar", it)}</small><small dir="ltr">${rule(x, "ro", it)}</small></div>`).join("")}</div>
+  s.innerHTML = `<div class="view enter">${headBar()}<div class="iv"><h1 class="p-title">${n.ic} ${esc((it.stage || n).fa)}</h1>${trioSub("", esc((it.stage || n).ar), esc((it.stage || n).ro))}
+    <div class="rd">${it.first ? it.count + " سؤال" : roundName(it.type, it.no, it.of, "fa")}</div>
+    ${it.desc ? `<div class="idesc"><b>${esc(it.desc.fa)}</b><span>${esc(it.desc.ar)}</span><span dir="ltr">${esc(it.desc.ro)}</span></div>` : ""}
+    <div class="isteps ${it.desc ? "sm" : ""}">${RULES[it.type].map((x, k) => `<div style="animation-delay:${.15 + k * .15}s"><i>${x[0]}</i><b>${rule(x, "fa", it)}</b><small>${rule(x, "ar", it)}</small><small dir="ltr">${rule(x, "ro", it)}</small></div>`).join("")}</div>
     ${it.type === "reflex" ? huntLegend("fa") : ""}
     <div class="iwait">آماده‌اید؟ <small><b id="inP">${st.players}</b> نفر · هل أنتم مستعدون؟ · <span dir="ltr">Sunteți pregătiți?</span></small></div></div></div>`;
 }
@@ -1690,6 +1705,16 @@ function vFal(st, mount) {
     : `<div class="falno">فال حافظ${f.n > 1 ? " · " + f.n : ""}</div>${f.g.b.map((b, k) => `<div class="beyt" style="animation-delay:${.3 + k * .8}s"><span>${esc(b[0])}</span><span>${esc(b[1])}</span></div>`).join("")}
        <div class="read" style="animation-delay:${.6 + f.g.b.length * .8}s"><div>${esc(f.g.fa)}</div><div class="o">${esc(f.g.ar)}</div><div class="o" dir="ltr">${esc(f.g.ro)}</div></div>`}</div></div>`;
   if (f) fitPoem(s, ".beyt span", 42, 700);
+}
+const noteHtml = n => `<div class="pnote" id="pn"><b>💡 ${esc(n.fa)}</b><span>${esc(n.ar)}</span><span dir="ltr">${esc(n.ro)}</span></div>`;
+// the question card gets smaller until the options, and the note after the answer, fit under it
+function fitQuestion() {
+  const qc = $("#qc"), po = $("#po"), pn = $("#pn");
+  let sc = 1;
+  const layout = () => { qc.style.setProperty("--s", sc); po.style.top = (qc.offsetTop + qc.offsetHeight + 24) + "px"; if (pn) pn.style.top = (po.offsetTop + po.offsetHeight + 24) + "px"; };
+  const over = () => (pn || po).offsetTop + (pn || po).offsetHeight > 875;   // the control bar starts at 886
+  layout();
+  while (over() && sc > .62) { sc -= .04; layout(); }
 }
 function vQuestion(st, mount) {
   if (isGame(st.question)) return vGame(st, mount);
@@ -1710,17 +1735,16 @@ function vQuestion(st, mount) {
       </div>
       <div class="popts" id="po">${q.options.map((o, i) => `
         <div class="popt" style="animation-delay:${.25 + i * .09}s" data-i="${i}"><div class="fill"></div>
-          <div class="k">${KEYS[i]}</div><div class="t"><b>${esc(o.fa)}</b><small>${esc(o.ar)} · <span dir="ltr">${esc(o.ro)}</span></small></div>
-          <div class="cnt"><span class="c">0</span><small class="pc">0%</small></div></div>`).join("")}</div></div>`;
+          <div class="k">${KEYS[i]}</div><div class="t"><b>${esc(o.fa)}</b><small>${esc(o.ar)}${nOpt === 3 ? "" : " · "}<span dir="ltr">${esc(o.ro)}</span></small></div>
+          <div class="cnt"><span class="c">0</span><small class="pc">0%</small></div></div>`).join("")}</div>
+      ${reveal && q.note ? noteHtml(q.note) : ""}</div>`;
     // fit question card + options into the space above the corner art
-    const qc = $("#qc"), po = $("#po");
-    let sc = 1;
-    const layout = () => { po.style.top = (qc.offsetTop + qc.offsetHeight + 24) + "px"; };
-    layout();
-    while (po.offsetTop + po.offsetHeight > 930 && sc > .62) { sc -= .04; qc.style.setProperty("--s", sc); layout(); }
-    if (nOpt > 4) po.style.gridTemplateColumns = "1fr 1fr 1fr";
+    if (nOpt > 4) $("#po").style.gridTemplateColumns = "1fr 1fr 1fr";
+    if (nOpt === 3) $("#po").classList.add("three");
+    fitQuestion();
   }
   const qv = $("#qv");
+  if (reveal && q.note && !$("#pn")) { qv.insertAdjacentHTML("beforeend", noteHtml(q.note)); fitQuestion(); }
   qv.classList.toggle("reveal", reveal);
   $("#ring").classList.toggle("hidden", reveal);
   if (!reveal && !mount && q.answered > (+$("#ans").textContent || 0)) SFX.blip(q.answered);
@@ -1861,6 +1885,7 @@ function nextLabel(st) {
   if (s === "open") return isGame(st.question) ? "اعلام نتیجه" : "اعلام پاسخ";
   if (s === "reveal") return "نمایش رتبه‌بندی";
   const word = st.sec === "choice" ? "سؤال" : "دور";
+  if (st.nextStage && ["board", "end"].includes(s)) return `بعدی: ${esc(st.nextStage)}`;
   if (s === "board") return st.next < 0 ? `برنده ${SECN[st.sec].fa}` : `${word} ${st.next + 1}`;
   if (s === "end") return st.next < 0 ? "این بخش تمام شد" : `ادامه: ${word} ${st.next + 1}`;
   if (s === "grand") return "رفتن به قرعه‌کشی پایانی";
@@ -1873,10 +1898,10 @@ function nextLabel(st) {
   return "پایان";
 }
 // the host's tabs, in groups; keys 1 to 9 switch to them
-const TABS = [["reg", "ثبت‌نام", "📝"], ["quiz", "پرسش‌ها", "❓"], ["memory", "حافظه رنگ‌ها", "🎨"], ["reflex", "شکار رنگ", "🎯"],
-  ["timing", "حس زمان", "⏱"], ["guess", "حدس انار", "🔴"], ["raffle", "قرعه‌کشی", "🎁"], ["fal", "فال حافظ", "📜"], ["final", "قرعه‌کشی پایانی", "🏆"]];
+const TABS = [["reg", "ثبت‌نام", "📝"], ["raffle", "قرعه‌کشی", "🎁"], ["timing", "حس زمان", "⏱"], ["quiz", "پرسش‌ها", "❓"], ["memory", "حافظه رنگ‌ها", "🎨"],
+  ["reflex", "شکار رنگ", "🎯"], ["guess", "حدس انار", "🔴"], ["fal", "فال حافظ", "📜"], ["final", "قرعه‌کشی پایانی", "🏆"]];
 const TABN = Object.fromEntries(TABS.map(x => [x[0], x[1]]));
-const TGROUPS = [["شروع", ["reg"]], ["مسابقه و بازی‌ها", ["quiz", "memory", "reflex", "timing", "guess"]], ["جایزه و سرگرمی", ["raffle", "fal", "final"]]];
+const TGROUPS = [["شروع", ["reg", "raffle"]], ["مسابقه و بازی‌ها", ["timing", "quiz", "memory", "reflex", "guess"]], ["پایان", ["fal", "final"]]];
 function curTab(st) {
   const s = st.status;
   return st.sec ? (st.sec === "choice" ? "quiz" : st.sec) : { lobby: "reg", raffle: "raffle", final: "final", grand: "final", fal: "fal" }[s];
