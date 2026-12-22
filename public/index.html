@@ -812,7 +812,7 @@ function renderGamePhone(st, reveal) {
        <div class="small muted" style="margin-top:4px">${t.gOff}: <bdi>${secs(Math.abs(my - q.target * 1000))}</bdi> ${t.sec}</div>`;
     if (q.type === "guess") {
       const line = (l, v) => `<div class="small muted">${l}</div><div class="tbig"><bdi>${v}</bdi> <small>${t.gSeeds}</small></div>`;
-      what = (reveal ? `<img class="bowl" src="/assets/anar-${q.img}.jpg" alt="" style="margin:12px 0 10px">` + line(t.gReal, q.answer) : "") +
+      what = (reveal ? `<img class="bowl" src="/assets/dane-${q.img}.jpg" alt="" style="margin:12px 0 10px">` + line(t.gReal, q.answer) : "") +
         (my == null ? `<p style="font-weight:800">${t.noans}</p>` : reveal
           ? `<div style="font-weight:800;margin-top:6px">${t.gYourGuess}: <bdi>${my}</bdi> · ${t.gOff}: <bdi>${Math.abs(my - q.answer)}</bdi></div>${q.win ? `<div class="gwin">${t.gWin}</div>` : ""}`
           : line(t.gYourGuess, my));
@@ -834,7 +834,7 @@ function renderGamePhone(st, reveal) {
     body = `<div class="qtext" style="text-align:center">${esc(t.gWhen.replace("{c}", q.options[q.target]))}</div><div class="swatch" style="--c:${tc}"></div><div class="gstat" id="gst"></div>
       <div class="rfx hidden" id="rfx" style="--t:${tc}"><div class="tg"><i></i>${esc(t.gHit.replace("{c}", q.options[q.target]))}</div></div>`;
   } else if (q.type === "guess") {
-    body = `<div class="qtext" style="text-align:center;margin-top:6px">${esc(q.text)}</div><img class="bowl" src="/assets/anar-${q.img}.jpg" alt="">
+    body = `<div class="qtext" style="text-align:center;margin-top:6px">${esc(q.text)}</div><img class="bowl" src="/assets/dane-${q.img}.jpg" alt="">
       <form class="gform" id="gform"><input id="gnum" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="${t.gNum}" aria-label="${t.gNum}" value="${esc(GS.val || "")}"><button id="gok">${t.gSend}</button></form>
       <div class="gstat" id="gst"></div><div class="tbar"><i id="gbar"></i></div>`;
   } else {
@@ -1363,7 +1363,7 @@ function renderArchive() {
       if (q.y === "guess") got.sort((x, y) => Math.abs(x.a[0] - q.a) - Math.abs(y.a[0] - q.a) || x.a[1] - y.a[1]);
       const miss = ids.filter(id => !R.ans[i + ":" + id]);
       const cnt = q.o.map((_, j) => got.filter(g => g.a[0] === j).length), game = q.y && q.y !== "choice";
-      const head = q.y === "memory" ? `ترتیب درست: ${q.a.map(x => archDot(q.c[x])).join("")}` : q.y === "reflex" ? `رنگ هدف: ${archDot(q.c[q.a])} ${esc(q.o[q.a])}` : q.y === "timing" ? `هدف: ${q.a} ثانیه` : q.y === "guess" ? `تعداد واقعی: ${q.a} دانه` : "";
+      const head = q.y === "memory" ? `ترتیب درست: ${q.a.map(x => archDot(q.c[x])).join("")}` : q.y === "reflex" ? `رنگ هدف: ${archDot(q.c[q.a])} ${esc(q.o[q.a])}` : q.y === "timing" ? `هدف: ${q.a} ثانیه` : q.y === "guess" ? q.a == null ? "اجرا نشده" : `تعداد واقعی: ${q.a} دانه` : "";
       body = nav + `<div class="aq"><div class="muted small">${esc(q.s)} · سؤال ${i + 1} از ${Q.length} · ${q.d} ثانیه</div><div class="qt">${esc(q.t)}</div>
         <div class="op">${q.y === "guess" ? `<span class="ok">${head} · ${got.length} حدس</span>` : game ? `<span class="ok">${head} · ${got.filter(g => aok(q, g.a)).length} نفر درست از ${got.length}</span>` : q.o.map((o, j) => `<span class="${j === q.a ? "ok" : ""}">${KEYS[j]}. ${esc(o)} · ${cnt[j]} نفر</span>`).join("")}</div></div>
         <div class="scroll"><table class="full plain"><thead><tr><th>#</th><th>نام</th><th>زبان</th><th>گزینه انتخاب‌شده</th><th>درست؟</th><th>ثانیه پاسخ</th><th>ثانیه باقی‌مانده</th><th>امتیاز</th></tr></thead><tbody>
@@ -1443,7 +1443,7 @@ function vGame(st, mount) {
         ? `<div class="gcap"><div class="fa">رنگ هدف: ${esc(o.fa)}</div><div class="o">${esc(o.ar)} · <span dir="ltr">${esc(o.ro)}</span></div></div>
            <div class="swatch" style="--c:${GCOL[C[q.target]]};width:150px;height:150px"></div>${pres}`
         : `${cap}<div class="pflash" id="pf" style="--c:${GCOL[C[q.target]]}"><span id="pft"></span></div><div class="gphase" id="gph"></div>`;
-    } else if (q.type === "guess") body = `<div class="gside"><img class="bowl" src="/assets/anar-${q.img}.jpg" alt=""><div class="col">${reveal
+    } else if (q.type === "guess") body = `<div class="gside"><img class="bowl" src="/assets/dane-${q.img}.jpg" alt=""><div class="col">${reveal
       ? `<div class="tbig2"><b id="gcount">${q.answer}</b> <small>دانه</small></div>
          <div class="ptop">${(q.top || []).map((r, k) => `<div class="r" style="animation-delay:${1.2 + k * .15}s"><b>${k ? k + 1 : "🏆"}</b><span>${esc(r.name)}</span><span>${r.t} <span class="d">(±${r.diff})</span></span><span class="p">+${r.p}</span></div>`).join("") || `<div class="gphase">کسی پاسخ نداد</div>`}</div>`
       : `<div class="gcap"><div class="fa">${esc(q.text.fa)}</div><div class="o">${esc(q.text.ar)}</div><div class="o" dir="ltr">${esc(q.text.ro)}</div></div><div class="gphase" id="gph"></div>`}</div></div>`;

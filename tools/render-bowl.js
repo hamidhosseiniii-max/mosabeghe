@@ -1,5 +1,5 @@
 // Draws a bowl holding an exact number of pomegranate seeds:  node tools/render-bowl.js <count> <seed> <out.bmp> [width]
-// The seeds are dropped into the bowl with a small physics simulation, then ray traced, so the number is the true one.
+// Each seed is a clear, many-sided drop with a pale kernel inside. They are dropped into the bowl with a small physics simulation, then ray traced, so the number is the true one.
 "use strict";
 const { Worker, isMainThread, workerData } = require("worker_threads");
 const N = +process.argv[2], SEED = +process.argv[3], OUT = process.argv[4], W = +(process.argv[5] || 1400), H = Math.round(W * .75);
@@ -11,12 +11,15 @@ const a = Math.cbrt(N * 6.9 / 1.12), h = a * .6, R = (a * a + h * h) / (2 * h), 
 let seeds = [], X = [];   // X: particles {x,y,z,px,py,pz,r}
 if (isMainThread) {
 for (let i = 0; i < N; i++) {
-  const s = .92 + rnd() * .2, r1 = s * .9, r2 = s * (.4 + rnd() * .12), L = s * (1.25 + rnd() * .35);
+  const s = .92 + rnd() * .2, r1 = s * .88, r2 = s * (.42 + rnd() * .14), L = s * (1.05 + rnd() * .4);
   const an = rnd() * 6.283, rr = Math.sqrt(rnd()) * a * .55, y = 2 + i * .045 + rnd();
   const d = [rnd() - .5, rnd() - .5, rnd() - .5], l = Math.hypot(...d) || 1;
   const p = { x: Math.cos(an) * rr, y, z: Math.sin(an) * rr, r: r1 }, q = { x: p.x + d[0] / l * L, y: p.y + d[1] / l * L, z: p.z + d[2] / l * L, r: r2 };
   p.id = q.id = i; X.push(p, q); seeds.push({ p, q, L, s });
 }
+const CACHE = process.env.SEEDS_CACHE, fs = require("fs");
+if (CACHE && fs.existsSync(CACHE)) seeds = JSON.parse(fs.readFileSync(CACHE));
+else {
 for (const p of X) { p.px = p.x; p.py = p.y; p.pz = p.z; }
 const cell = 2.3, key = (i, j, k) => (i + 512) * 1048576 + (j + 512) * 1024 + (k + 512);
 for (let step = 0; step < 620; step++) {
@@ -45,6 +48,8 @@ for (let step = 0; step < 620; step++) {
     }
   }
 }
+if (CACHE) fs.writeFileSync(CACHE, JSON.stringify(seeds));
+}
 let top = -99, out = 0;
 for (const s of seeds) { top = Math.max(top, s.p.y); if (Math.hypot(s.p.x, s.p.z) > a || Math.hypot(s.p.x, s.p.y - CY, s.p.z) > R && s.p.y < 0) out++; }
 console.log(`seeds ${seeds.length}, outside the bowl ${out}, bowl radius ${a.toFixed(1)}, heap top ${top.toFixed(1)}`);
@@ -52,9 +57,51 @@ console.log(`seeds ${seeds.length}, outside the bowl ${out}, bowl radius ${a.toF
 
 /* ---- shapes: round cones for the seeds and the rim; spheres for the bowl ---- */
 const prims = seeds.map((s, i) => ({ a: [s.p.x, s.p.y, s.p.z], b: [s.q.x, s.q.y, s.q.z], ra: s.p.r, rb: s.q.r, m: 0, t: (i * .618034) % 1, u: (i * .754878) % 1, id: i }));
+/* a seed: flat sides pressed around a round cone, with soft edges: f(x) = log(sum(exp(K*(n.x - d))))/K, which is convex */
+const MP = 13, PN = new Float64Array(prims.length * MP * 3), PD = new Float64Array(prims.length * MP), PK = new Float64Array(prims.length);
+{
+  let q = 0; const rr = () => { q = (q * 16807 + 12345) % 2147483647; return q / 2147483647; };
+  prims.forEach((p, i) => {
+    q = SEED * 1000 + i * 77 + 1; rr(); rr(); rr();
+    const ba = [0, 1, 2].map(k => p.b[k] - p.a[k]), L = Math.hypot(...ba), z = ba.map(v => v / L), h0 = Math.abs(z[1]) > .9 ? [1, 0, 0] : [0, 1, 0];
+    let x = [z[1] * h0[2] - z[2] * h0[1], z[2] * h0[0] - z[0] * h0[2], z[0] * h0[1] - z[1] * h0[0]]; const l = Math.hypot(...x); x = x.map(v => v / l);
+    const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+    p.z = z; p.L = L; p.x = x; p.y = y; PK[i] = 9.5 / p.ra;
+    const add = (j, c, sn, zz, r, o) => { const w = Math.sqrt(1 - zz * zz); let d = 0; for (let k = 0; k < 3; k++) { const n = w * (c * x[k] + sn * y[k]) + zz * z[k]; PN[(i * MP + j) * 3 + k] = n; d += n * o[k]; } PD[i * MP + j] = d + r; };
+    const m = 5 + (rr() < .5 ? 1 : 0), ph = rr() * 6.283, tilt = (p.ra - p.rb) / L;
+    let j = 0;
+    for (let k = 0; k < m; k++) { const g = ph + (k + (rr() - .5) * .55) / m * 6.283; add(j++, Math.cos(g), Math.sin(g), Math.min(.8, Math.max(.05, tilt + (rr() - .5) * .22)), p.ra * (.94 + rr() * .14), p.a); }
+    for (let k = 0; k < 4; k++) { const g = ph + (k + rr() * .6) / 4 * 6.283; add(j++, Math.cos(g), Math.sin(g), -.62 - rr() * .3, p.ra * (.95 + rr() * .15), p.a); }
+    for (let k = 0; k < 2; k++) { const g = rr() * 6.283; add(j++, Math.cos(g), Math.sin(g), .8 + rr() * .18, p.rb * (.95 + rr() * .3), p.b); }
+    for (; j < MP; j++) PD[i * MP + j] = 1e6;
+    p.hue = rr(); p.dens = .8 + rr() * .55;
+    p.pi = i;
+  });
+}
+let gx = 0, gy = 0, gz = 0;
+function fSeed(i, x, y, z) {   // value; leaves the gradient in gx, gy, gz
+  const K = PK[i]; let mx = -1e9, b = i * MP;
+  for (let j = 0; j < MP; j++) { const v = PN[(b + j) * 3] * x + PN[(b + j) * 3 + 1] * y + PN[(b + j) * 3 + 2] * z - PD[b + j]; TV[j] = v; if (v > mx) mx = v; }
+  let sum = 0; gx = gy = gz = 0;
+  for (let j = 0; j < MP; j++) { const e = (TV[j] - mx) * K; if (e < -9) continue; const w = Math.exp(e); sum += w; gx += w * PN[(b + j) * 3]; gy += w * PN[(b + j) * 3 + 1]; gz += w * PN[(b + j) * 3 + 2]; }
+  gx /= sum; gy /= sum; gz /= sum; return mx + Math.log(sum) / K;
+}
+const TV = new Float64Array(MP);
+function hitSeed(o, d, p) {   // Newton steps along the ray: the shape is convex, so they never pass the surface
+  const c = p.c, ox = c[0] - o[0], oy = c[1] - o[1], oz = c[2] - o[2], b = ox * d[0] + oy * d[1] + oz * d[2], q = p.rad * p.rad - (ox * ox + oy * oy + oz * oz - b * b);
+  if (q < 0 || b + p.rad < 0) return -1;
+  let t = Math.max(0, b - Math.sqrt(q));
+  for (let i = 0; i < 12; i++) {
+    const f = fSeed(p.pi, o[0] + d[0] * t, o[1] + d[1] * t, o[2] + d[2] * t), s = gx * d[0] + gy * d[1] + gz * d[2];
+    if (f < 1.5e-3) return s < 0 && t > 0 ? t : -1;
+    if (s > -1e-4) return -1;
+    t -= f / s; if (t > b + p.rad) return -1;
+  }
+  return t;
+}
 const RT = a * .028, M = 96, RIM = a + RT * .6;
 for (let i = 0; i < M; i++) { const u = i / M * 6.28319, v = (i + 1) / M * 6.28319; prims.push({ a: [Math.cos(u) * RIM, 0, Math.sin(u) * RIM], b: [Math.cos(v) * RIM, 0, Math.sin(v) * RIM], ra: RT, rb: RT, m: 1 }); }
-for (const p of prims) { p.lo = [0, 1, 2].map(k => Math.min(p.a[k] - p.ra, p.b[k] - p.rb)); p.hi = [0, 1, 2].map(k => Math.max(p.a[k] + p.ra, p.b[k] + p.rb)); }
+for (const p of prims) { if (p.m === 0) { p.c = [0, 1, 2].map(k => p.a[k] + p.z[k] * (p.L + p.rb - p.ra) / 2); p.rad = (p.L + p.ra + p.rb) / 2 * 1.16; p.lo = p.c.map(v => v - p.rad); p.hi = p.c.map(v => v + p.rad); continue; } p.lo = [0, 1, 2].map(k => Math.min(p.a[k] - p.ra, p.b[k] - p.rb)); p.hi = [0, 1, 2].map(k => Math.max(p.a[k] + p.ra, p.b[k] + p.rb)); }
 function build(ps) {
   const lo = [0, 1, 2].map(k => Math.min(...ps.map(p => p.lo[k]))), hi = [0, 1, 2].map(k => Math.max(...ps.map(p => p.hi[k])));
   if (ps.length <= 3) return { lo, hi, ps };
@@ -85,11 +132,11 @@ function boxHit(n, o, inv, best) {
   return true;
 }
 const TH = a * .035, FY = -h - a * .06;   // bowl wall thickness; table height
-function trace(o, d, max, any) {
+function trace(o, d, max, any, skip) {
   let best = max, res = null; const inv = [1 / d[0], 1 / d[1], 1 / d[2]], st = [root];
   while (st.length) {
     const n = st.pop(); if (!boxHit(n, o, inv, best)) continue;
-    if (n.ps) { for (const p of n.ps) { const t = hitCone(o, d, p); if (t > 1e-3 && t < best) { best = t; res = { p, n: hN, m: p.m }; if (any) return res; } } }
+    if (n.ps) { for (const p of n.ps) { const t = p.m ? hitCone(o, d, p) : p === skip ? -1 : hitSeed(o, d, p); if (t > 1e-3 && t < best) { best = t; res = { p, n: p.m ? hN : norm([gx, gy, gz]), m: p.m }; if (any) return res; } } }
     else st.push(n.l, n.r);
   }
   const oc = [o[0], o[1] - CY, o[2]], b = dot(oc, d);
@@ -122,21 +169,34 @@ function shade(o, d) {
   const P = [0, 1, 2].map(k => o[k] + d[k] * x.t); let n = x.n;
   const S = [0, 1, 2].map(k => P[k] + n[k] * .02);
   let lit = 0, amb = 0;
-  { const j = .13, l = norm([0, 1, 2].map(k => SUN[k] + T1[k] * (rnd() - .5) * j * 2 + T2[k] * (rnd() - .5) * j * 2)); lit = trace(S, l, 1e9, true) ? 0 : 1; }
-  for (let i = 0; i < 2; i++) amb += trace(S, hemi(n), a * .45, true) ? 0 : .5;
+  { const j = .13, l = norm([0, 1, 2].map(k => SUN[k] + T1[k] * (rnd() - .5) * j * 2 + T2[k] * (rnd() - .5) * j * 2)); lit = trace(S, l, 1e9, true, x.p) ? 0 : 1; }
+  for (let i = 0; i < 2; i++) amb += trace(S, hemi(n), a * .45, true, x.p) ? 0 : .5;
   const nl = Math.max(0, dot(n, SUN)), nv = Math.max(0, -dot(n, d));
   if (x.m === 0) {
-    const p = x.p, ax = sub(p.b, p.a), tt = dot(sub(P, p.a), ax) / dot(ax, ax);
-    // soft facets, as real seeds have from being pressed together
-    const e = norm(cross(ax, [.3, .5, .8])), f = cross(norm(ax), e), g = Math.atan2(dot(n, f), dot(n, e)) + p.u * 6, al = dot(n, norm(ax)), fk = Math.sin(g * 5) * .34 * sm(.35, .9, Math.sqrt(Math.max(0, 1 - al * al)));
-    n = norm([0, 1, 2].map(k => n[k] + (e[k] * -Math.sin(g) + f[k] * Math.cos(g)) * fk));
-    const base = mix([.36, .004, .016], [.62, .014, .034], p.t), wrap = Math.max(0, (dot(n, SUN) + .45) / 1.45);
-    let c = base.map(v => v * (.34 * amb + .08 + 1.05 * wrap * (.3 + .7 * lit)));
-    // light glowing through the juicy flesh, and the paler kernel inside
-    const glow = Math.pow(1 - nv, 2) * (.34 + .75 * lit) * (.35 + .65 * amb); c = [c[0] + glow * .85, c[1] + glow * .07, c[2] + glow * .11];
-    const core = sm(.55, .97, nv) * sm(-.7, .5, tt) * .2 * (.35 + .65 * lit); c = mix(c, [.9, .3, .27], core);
-    const r = [0, 1, 2].map(k => d[k] - 2 * dot(d, n) * n[k]), F = .045 + .7 * Math.pow(1 - nv, 5), s = sky(r), vis = .25 + .75 * (lit * .6 + amb * .4);
-    return c.map((v, k) => v * (1 - F) + s[k] * (F + .05) * vis * 1.7);
+    const p = x.p, F = .03 + .97 * Math.pow(1 - nv, 5);
+    // mirrored light: the lamps, or the neighbour seeds
+    const r = [0, 1, 2].map(k => d[k] + 2 * nv * n[k]), rb = trace(S, r, a * .6, true, p), mir = rb ? (rb.m === 0 ? [.16, .008, .016] : [.05, .16, .17]) : sky(r);
+    // the ray bends into the juice, runs to the far side, and may pass the pale kernel
+    const et = 1 / 1.35, cs = Math.sqrt(1 - et * et * (1 - nv * nv)), w = norm([0, 1, 2].map(k => et * d[k] + (et * nv - cs) * n[k]));
+    const far = p.rad * 2.4, B = [0, 1, 2].map(k => P[k] + w[k] * far), bt = hitSeed(B, w.map(v => -v), p), len = bt < 0 ? .05 : Math.max(.03, far - bt);
+    const E = [0, 1, 2].map(k => P[k] + w[k] * len), hit = trace(E, w, a * .5, false, p);
+    const back = !hit ? [.55, .55, .5] : hit.m === 0 ? [.34, .02, .035] : hit.m === 3 ? [.1, .42, .44] : [.4, .3, .15];
+    const sg = [.16, 2.5, 1.9].map(v => v * p.dens), wrap = Math.max(0, (dot(n, SUN) + .55) / 1.55), li = .16 + .84 * lit;
+    const thru = Math.max(0, -dot(w, SUN) * .5 + .5) , body = mix([.5, .004, .018], [.8, .018, .042], p.hue);
+    const glow = .3 * amb + .07 + li * (.5 * wrap + .42 * Math.pow(Math.max(0, dot(w, SUN) * .5 + .5), 1.5)), fill = 1 - Math.exp(-len * 1.15);
+    let c = [0, 1, 2].map(k => back[k] * Math.exp(-sg[k] * len) * (.35 + .65 * amb) * .8 + body[k] * fill * glow * (1 - .22 * thru));
+    // the kernel: a small ellipsoid along the seed
+    const kc = [0, 1, 2].map(k => p.a[k] + p.z[k] * p.L * .42 - P[k]), ra = p.ra * .44, rl = p.L * .5 + p.ra * .22;
+    const loc = v => [dot(v, p.x) / ra, dot(v, p.y) / ra, dot(v, p.z) / rl], q0 = loc(kc), q1 = loc(w), qa = dot(q1, q1), qb = dot(q0, q1), qd = qb * qb - qa * (dot(q0, q0) - 1);
+    if (qd > 0) {
+      const tk = (qb - Math.sqrt(qd)) / qa, soft = sm(0, .8, Math.sqrt(qd / qa) ), kn = norm([0, 1, 2].map(k => (q1[0] * tk - q0[0]) * p.x[k] / ra + (q1[1] * tk - q0[1]) * p.y[k] / ra + (q1[2] * tk - q0[2]) * p.z[k] / rl));
+      const kl = .3 * amb + .1 + li * Math.max(0, (dot(kn, SUN) + .4) / 1.4) * .95;
+      const kcx = [1, .74, .56].map((v, k) => v * kl * Math.exp(-sg[k] * Math.max(0, tk) * .62)); c = mix(c, kcx, soft * .44);
+    }
+    // the pale tip where the seed was joined to the fruit
+    const tip = sm(.86, 1.12, dot(sub(P, p.a), p.z) / (p.L + p.rb * .6)); c = mix(c, [.95, .5, .42].map(v => v * (.3 * amb + .12 + .6 * wrap * li)), tip * .5);
+    const vis = rb ? 1 : .3 + .7 * Math.max(lit, amb);
+    return c.map((v, k) => v * (1 - F) + mir[k] * (F + .025) * vis * 1.5);
   }
   if (x.m === 4) {
     const dd = Math.hypot(P[0], P[2]) / a, cl = mix([.014, .085, .06], [.004, .022, .017], sm(.8, 3.6, dd));
@@ -152,7 +212,7 @@ function shade(o, d) {
   return col.map((v, k) => v * (.42 * amb + .1 + .95 * nl * lit) * (1 - F * .5) + s[k] * F * (x.m === 1 ? v * 1.3 : 1) * (.3 + .7 * lit));
 }
 const EYE = [0, a * 2.35, a * 3.0], LOOK = [0, -a * .2, 0], fw = norm(sub(LOOK, EYE)), rt = norm(cross(fw, [0, 1, 0])), up = cross(rt, fw), FOV = .245;
-const SPP = 9, aces = v => { v *= .62; v = v * (2.51 * v + .03) / (v * (2.43 * v + .59) + .14); return Math.pow(Math.min(1, Math.max(0, v)), 1 / 2.2); };
+const SPP = +(process.env.SPP || 9), aces = v => { v *= .62; v = v * (2.51 * v + .03) / (v * (2.43 * v + .59) + .14); return Math.pow(Math.min(1, Math.max(0, v)), 1 / 2.2); };
 if (isMainThread) {
   const sab = new SharedArrayBuffer(W * H * 3), n = Math.max(1, Math.min(12, require("os").cpus().length - 2)); let left = n;
   for (let y0 = 0; y0 < n; y0++) new Worker(__filename, { argv: process.argv.slice(2), workerData: { sab, seeds, y0, step: n } }).on("exit", () => { if (!--left) save(Buffer.from(sab)); });
